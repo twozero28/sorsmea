@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { Minus, Plus } from 'lucide-react';
+import { CalendarDays, Minus, Plus } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { Button, I18nProvider } from 'react-aria-components';
 import styles from './SiteLayout.module.css';
@@ -7,17 +7,34 @@ import styles from './SiteLayout.module.css';
 const sizes = [100, 115, 130];
 const storageKey = 'sorsmea.textSize';
 
-export default function SiteLayout({ children }: { children: ReactNode }) {
+interface Props {
+    children: ReactNode;
+    dateLabel?: string;
+    centered?: boolean;
+}
+
+export default function SiteLayout({ children, dateLabel, centered = false }: Props) {
     return (
         <I18nProvider locale="ko-KR">
             <div className={styles.page}>
-                <header className={styles.header}>
+                <a className={styles.skip} href="#main">
+                    본문으로 건너뛰기
+                </a>
+                <header id="page-top" tabIndex={-1} className={styles.header}>
                     <Link className={styles.logo} href="/" aria-label="Sorsmea 홈">
                         Sorsmea
                     </Link>
+                    {dateLabel && (
+                        <div className={styles.date}>
+                            <CalendarDays size={22} aria-hidden />
+                            {dateLabel}
+                        </div>
+                    )}
                     <TextSize />
                 </header>
-                <main className={styles.content}>{children}</main>
+                <main id="main" tabIndex={-1} className={centered ? styles.content : undefined}>
+                    {children}
+                </main>
             </div>
         </I18nProvider>
     );
@@ -37,6 +54,7 @@ function TextSize() {
 
     useEffect(() => {
         document.documentElement.style.fontSize = sizes[level] + '%';
+        document.documentElement.dataset.textSize = String(sizes[level]);
     }, [level]);
 
     function change(delta: number) {

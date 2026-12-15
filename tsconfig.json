@@ -6,6 +6,7 @@
         "jsx": "react-jsx",
         "strict": true,
         "noEmit": true,
+        "allowImportingTsExtensions": true,
         "isolatedModules": true,
         "esModuleInterop": true,
         "skipLibCheck": true,
@@ -15,5 +16,5 @@
             "@/*": ["./resources/js/*"]
         }
     },
-    "include": ["resources/js/**/*.ts", "resources/js/**/*.tsx", "vite.config.ts"]
+    "include": ["resources/js/**/*.ts", "resources/js/**/*.tsx", "tests/*.test.ts", "vite.config.ts"]
 }

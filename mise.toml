@@ -28,6 +28,7 @@ set -eu
 cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
+pnpm run test
 pnpm run types:check
 pnpm run check
 pnpm run build:ssr
