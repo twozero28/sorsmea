@@ -1,0 +1,113 @@
+.page {
+    width: min(91%, 1232px);
+    margin: auto;
+}
+
+.header,
+.controls,
+.controls button {
+    display: flex;
+    align-items: center;
+}
+
+.header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 1rem 0;
+    min-height: 106px;
+    border-bottom: 3px solid var(--primary);
+}
+
+.logo {
+    font:
+        bold clamp(30px, 7vw, 48px)/1 Georgia,
+        serif;
+    letter-spacing: -0.07em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+}
+
+.logo::after {
+    content: '';
+    width: 0.23em;
+    height: 0.23em;
+    border-radius: 50%;
+    background: var(--mark);
+    margin: 0.55em 0 0 0.1em;
+}
+
+.controls {
+    font-weight: 650;
+    gap: 7px;
+}
+
+.controls span {
+    margin-right: 0.5rem;
+}
+
+.controls button {
+    color: var(--primary);
+    background: transparent;
+    border: 1.5px solid;
+    border-radius: 7px;
+    justify-content: center;
+    padding: 4px;
+    min-width: 48px;
+    min-height: 48px;
+}
+
+.controls button[aria-disabled='true'] {
+    color: #52645a;
+    cursor: default;
+}
+
+.controls button:not([aria-disabled='true'])[data-hovered] {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.controls output {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.content {
+    padding: clamp(3rem, 12vh, 9rem) 0;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+}
+
+.content svg {
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.content p {
+    margin: 1rem auto 0;
+    text-wrap: balance;
+}
+
+@media (max-width: 480px) {
+    .controls span {
+        font-size: 1rem;
+        margin: 0;
+    }
+    .controls {
+        gap: 4px;
+    }
+    .header {
+        min-height: 80px;
+    }
+}
+
+@media (max-width: 379px) {
+    .controls span {
+        display: none;
+    }
+}

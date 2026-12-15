@@ -1,0 +1,66 @@
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import '@fontsource/nanum-myeongjo/800.css';
+
+:root {
+    --paper: #fcf9ee;
+    --primary: #103f33;
+    --body: #294c40;
+    --description: #355348;
+    --accent: #b33816;
+    --mark: #de4923;
+    --emphasis: #943217;
+    --rule: #bdc5b5;
+    --field: #fffdf6;
+    --field-border: #637d6e;
+    --focus: #0c568c;
+    --result: #f8edd7;
+    --hover: #f3efde;
+    --peach: #f4d7b9;
+    --sage: #d5e6ce;
+    --on-primary: #ffffff;
+
+    font-family: 'Pretendard Variable', sans-serif;
+    color: var(--body);
+    background: var(--paper);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.022em;
+}
+
+h1 {
+    font:
+        800 clamp(1.95rem, 4vw, 3.35rem) / 1.26 'Nanum Myeongjo',
+        serif;
+    letter-spacing: -0.065em;
+    color: var(--primary);
+    margin: 0;
+}
+
+a {
+    color: var(--primary);
+    text-underline-offset: 0.25em;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+:focus-visible,
+[data-focus-visible] {
+    outline: 4px solid var(--focus);
+    outline-offset: 4px;
+}
