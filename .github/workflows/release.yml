@@ -60,6 +60,7 @@ jobs:
                   pnpm run build:ssr
             - name: Test and build server
               run: |
+                  export RUSTFLAGS="--remap-path-prefix=$PWD=. --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}/registry/src=registry"
                   cargo test --release --locked
                   cargo build --release --locked
             - name: Package Linux ARM64
