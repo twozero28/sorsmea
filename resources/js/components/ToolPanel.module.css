@@ -748,3 +748,133 @@
             background-color 0.16s;
     }
 }
+.calculator {
+    .area,
+    select {
+        display: block;
+        width: 100%;
+        min-height: 56px;
+        padding: 0.6rem 0.8rem;
+        border: 1.5px solid var(--field-border);
+        background: var(--field);
+        color: inherit;
+        border-radius: 7px;
+        font: inherit;
+        resize: vertical;
+    }
+    .area[aria-invalid='true'] {
+        border-color: var(--emphasis);
+    }
+    .field[data-disabled] {
+        opacity: 0.7;
+    }
+    .group {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+        gap: 0.55rem 1rem;
+        align-items: end;
+    }
+    .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1rem;
+    }
+    .controls button {
+        min-width: 48px;
+        padding: 0 0.65rem;
+        border: 1px solid var(--field-border);
+        border-radius: 6px;
+    }
+    button:disabled {
+        opacity: 0.6;
+        cursor: default;
+    }
+    .item {
+        margin: 0;
+        min-width: 0;
+        padding: 0.65rem 0 1rem;
+        border: none;
+        border-top: 1px solid var(--rule);
+    }
+    .item legend {
+        font-weight: 700;
+        color: var(--accent);
+        padding-right: 1rem;
+    }
+    .result {
+        min-width: 0;
+        align-self: start;
+        min-height: 18rem;
+        container-type: inline-size;
+    }
+    .result .num[data-clock] {
+        font-size: clamp(1.25rem, 16cqi, 3.25rem);
+    }
+    .result .num:not([data-date], [data-clock]) {
+        font-size: clamp(1.75rem, 11cqi, 3rem);
+    }
+    .timeFields {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+    .timeFields .picker:has(input) {
+        padding-inline: 0.3rem;
+    }
+    .timeFields input {
+        text-align: center;
+    }
+    .timeFields .field {
+        display: contents;
+    }
+    .timeFields .caption {
+        grid-row: 1;
+    }
+    .timeFields .picker {
+        grid-row: 2;
+    }
+    .timeFields .error {
+        grid-column: 1/-1;
+    }
+
+    .include[data-disabled] {
+        opacity: 0.7;
+        cursor: default;
+    }
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--description);
+        opacity: 1;
+    }
+
+    .include span {
+        flex: none;
+    }
+    .actions .go {
+        flex-basis: max-content;
+    }
+    .actions button {
+        max-width: 100%;
+    }
+    .result .num,
+    .result dd {
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+}
+@media (max-width: 600px) {
+    .calculator .actions button:is(.go, .reset) {
+        flex-basis: 100%;
+    }
+    .calculator .result {
+        min-height: 0;
+    }
+}
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}

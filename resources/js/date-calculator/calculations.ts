@@ -1,5 +1,7 @@
 import { CalendarDate, fromDate, getDayOfWeek, toCalendarDate } from '@internationalized/date';
 
+import type { Result } from '../types/tools.ts';
+
 export const timeZone = 'Asia/Seoul';
 
 export function seoulDate(instant: Date) {
@@ -14,13 +16,6 @@ export interface Inputs {
     include: boolean;
     offset: string;
     direction: 'add' | 'subtract';
-}
-
-export interface Result {
-    value: string;
-    label: string;
-    note?: string;
-    rows: [string, string][];
 }
 
 export interface InputError {

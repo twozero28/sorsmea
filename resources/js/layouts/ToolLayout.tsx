@@ -1,37 +1,63 @@
-import { ArrowUp, Sunrise } from 'lucide-react';
+import { Link, router } from '@inertiajs/react';
+import { ArrowLeft, ArrowUp, Bookmark, Sunrise } from 'lucide-react';
 import type { ReactNode } from 'react';
-import SiteLayout from './SiteLayout';
+import { ToggleButton } from 'react-aria-components';
+import valley from '../../images/valley.webp';
+import market from '../../images/market.webp';
+import desk from '../../images/desk.webp';
+import festival from '../../images/festival.webp';
+import { categoryKey, useBookmarks } from '../tools/directory';
+import type { ToolProps } from '../types/tools';
+import SiteLayout, { jumpToSection } from './SiteLayout';
 import styles from './ToolLayout.module.css';
 
-interface Props {
-    title: string;
-    category: string;
-    description: string;
-    illustration: string;
+const pictures = { 계산기: market, '생활 도구': desk, 재미: festival };
+interface Props extends ToolProps {
     dateLabel?: string;
+    description?: string;
     children: ReactNode;
 }
 
-export default function ToolLayout({ title, category, description, illustration, dateLabel, children }: Props) {
+function returnToList() {
+    // 목록에서 열었던 도구만 그 방문 기록으로 돌아간다. 직접 접속한 경우에는 홈으로 이동한다.
+    if (!router.restore<boolean>('fromDirectory')) return;
+    window.history.back();
+    return false;
+}
+
+export default function ToolLayout({ tool, dateLabel, description, children }: Props) {
+    const { saved, toggle, volatile } = useBookmarks();
+    const bookmarked = saved.includes(tool.slug);
     return (
-        <SiteLayout dateLabel={dateLabel}>
+        <SiteLayout active={categoryKey(tool.category)}>
             <div className={styles.hero}>
                 <div className={styles.intro}>
                     <div className={styles.category}>
                         <Sunrise aria-hidden />
-                        {category}
+                        {tool.category}
                     </div>
-                    <h1>{title}</h1>
-                    <p>{description}</p>
+                    <h1>{tool.name}</h1>
+                    <p>{description ?? tool.description}</p>
                 </div>
-                <img src={illustration} alt="" />
+                <img src={tool.slug === 'date-calculator' ? valley : pictures[tool.category]} alt="" />
             </div>
+            <div className={styles.bar}>
+                <Link href="/" onBefore={returnToList}>
+                    <ArrowLeft aria-hidden />
+                    목록으로
+                </Link>
+                {dateLabel && <span>{dateLabel}</span>}
+                <ToggleButton isSelected={bookmarked} onChange={() => toggle(tool.slug)} aria-label="보관함에 저장">
+                    <Bookmark aria-hidden fill={bookmarked ? 'currentColor' : 'none'} />
+                    {bookmarked ? '보관 중' : '보관하기'}
+                </ToggleButton>
+            </div>
+            {volatile && <p role="status">이 기기에 저장할 수 없어 새로고침하기 전까지만 보관해요.</p>}
             {children}
             <footer className={styles.footer}>
-                <span>Sorsmea · {title}</span>
-                <a href="#page-top">
-                    맨 위로
-                    <ArrowUp aria-hidden />
+                <span>Sorsmea · {tool.name}</span>
+                <a href="#page-top" onClick={jumpToSection}>
+                    맨 위로 <ArrowUp aria-hidden />
                 </a>
             </footer>
         </SiteLayout>

@@ -17,7 +17,7 @@ import {
     Text,
 } from 'react-aria-components';
 import { timeZone, weekday } from './calculations';
-import styles from './DateCalculator.module.css';
+import styles from '../components/ToolPanel.module.css';
 
 interface Props {
     name: 'start' | 'end';

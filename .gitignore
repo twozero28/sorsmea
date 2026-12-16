@@ -21,3 +21,5 @@
 /storage/framework/sessions/
 /target
 Thumbs.db
+
+/dist

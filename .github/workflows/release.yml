@@ -1,0 +1,108 @@
+name: Release
+
+on:
+    push:
+        tags: ['v*']
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: sorsmea-production
+    cancel-in-progress: false
+
+jobs:
+    release:
+        if: startsWith(github.ref, 'refs/tags/v')
+        runs-on: ubuntu-24.04-arm
+        timeout-minutes: 60
+        environment: production
+        permissions:
+            contents: write
+        services:
+            postgres:
+                image: postgres:16
+                env:
+                    POSTGRES_DB: sorsmea_test
+                    POSTGRES_PASSWORD: password
+                ports:
+                    - 5432:5432
+                options: >-
+                    --health-cmd "pg_isready -U postgres"
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 12
+        env:
+            DATABASE_URL: postgres://postgres:password@127.0.0.1:5432/sorsmea_test
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - name: Check release tag
+              run: |
+                  [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+                  test "$(uname -m)" = aarch64
+                  rustup show active-toolchain
+                  cargo fmt --check
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 26
+            - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+              with:
+                  version: 12
+            - name: Test and build frontend
+              run: |
+                  pnpm install --frozen-lockfile
+                  pnpm run test
+                  pnpm run types:check
+                  pnpm run check
+                  pnpm run build:ssr
+            - name: Test and build server
+              run: |
+                  cargo test --release --locked
+                  cargo build --release --locked
+            - name: Package Linux ARM64
+              run: bash deploy/package.sh "$GITHUB_REF_NAME"
+            - name: Sign and publish release
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+              run: |
+                  node --input-type=module <<'JS'
+                  import { readFileSync, writeFileSync } from 'node:fs';
+                  import { sign } from 'node:crypto';
+                  const file = 'dist/SHA256SUMS';
+                  writeFileSync(file + '.sig', sign(null, readFileSync(file), process.env.RELEASE_SIGNING_KEY));
+                  JS
+                  unset RELEASE_SIGNING_KEY
+                  gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes --title "Sorsmea $GITHUB_REF_NAME"
+
+    verify:
+        needs: release
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 26
+            - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+              with:
+                  version: 12
+            - run: pnpm install --frozen-lockfile
+            - name: Wait for Oracle deployment
+              run: |
+                  for attempt in {1..60}; do
+                      if curl --max-time 8 -fsS "https://sorsmea.com/release.txt?run=$GITHUB_RUN_ID-$attempt" | grep -Fxq "$GITHUB_REF_NAME $GITHUB_SHA"; then
+                          exit 0
+                      fi
+                      sleep 10
+                  done
+                  exit 1
+            - name: Verify live pages
+              run: |
+                  pnpm run seo:check https://sorsmea.com/
+                  BROWSER_BASE_URL=https://sorsmea.com pnpm run test:browser

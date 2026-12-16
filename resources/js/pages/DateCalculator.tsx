@@ -2,13 +2,13 @@ import { parseDate } from '@internationalized/date';
 import { ArrowRightLeft, CakeSlice, CalendarRange, Flag, Heart, type LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Tab, TabList, TabPanel, Tabs } from 'react-aria-components';
-import valley from '../../images/valley.webp';
+import type { ToolProps } from '../types/tools';
 import { formatDate, seoulDate, weekday, type Mode } from '../date-calculator/calculations';
 import CalculatorPanel from '../date-calculator/CalculatorPanel';
-import styles from '../date-calculator/DateCalculator.module.css';
+import styles from '../components/ToolPanel.module.css';
 import ToolLayout from '../layouts/ToolLayout';
 
-interface Props {
+interface Props extends ToolProps {
     today: string;
 }
 
@@ -87,7 +87,7 @@ const tools: Tool[] = [
     },
 ];
 
-export default function DateCalculator({ today }: Props) {
+export default function DateCalculator({ today, tool: page }: Props) {
     const [tool, select] = useState(tools[0]);
     const [opened, setOpened] = useState<Mode[]>([tools[0].id]);
     const [date, setDate] = useState(() => parseDate(today));
@@ -107,13 +107,7 @@ export default function DateCalculator({ today }: Props) {
     }, [today]);
 
     return (
-        <ToolLayout
-            title="날짜 계산기"
-            category="생활 계산기"
-            description={tool.description}
-            illustration={valley}
-            dateLabel={formatDate(date) + ' ' + weekday(date)}
-        >
+        <ToolLayout tool={page} description={tool.description} dateLabel={formatDate(date) + ' ' + weekday(date)}>
             <Tabs
                 className={styles.calculator}
                 selectedKey={tool.id}

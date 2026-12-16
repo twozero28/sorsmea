@@ -21,7 +21,7 @@ export default defineConfig({
             // The Rust server uses HTTP by default.
             detectTls: false,
         }),
-        inertia(),
+        inertia({ ssr: { host: '127.0.0.1' } }),
         react(),
     ]),
     server: {

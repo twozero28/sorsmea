@@ -8,8 +8,11 @@
         "dev:vite": "vp dev",
         "build": "vp build",
         "build:ssr": "vp build && vp build --ssr",
+        "seo:assets": "node scripts/seo-assets.mjs",
+        "seo:check": "node scripts/check-seo.mjs",
         "ssr": "node bootstrap/ssr/app.js",
         "test": "node --test tests/*.test.ts",
+        "test:browser": "node --test tests/browser/*.test.mjs",
         "types:check": "tsc --noEmit",
         "check": "vp check",
         "check:fix": "vp check --fix"
@@ -33,6 +36,7 @@
         "concurrently": "^10.0.6",
         "laravel-vite-plugin": "^3.2.0",
         "nodemon": "3.1.11",
+        "playwright-core": "^1.66.0",
         "typescript": "^5.9.3",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
         "vite-plus": "1.8.0"

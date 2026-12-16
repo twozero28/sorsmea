@@ -1,35 +1,50 @@
 import { Link } from '@inertiajs/react';
-import { CalendarDays, Minus, Plus } from 'lucide-react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { Minus, Plus } from 'lucide-react';
+import { type MouseEvent, type ReactNode, useEffect, useState } from 'react';
 import { Button, I18nProvider } from 'react-aria-components';
+import { categories, type Category } from '../types/tools';
+import { directoryUrl } from '../tools/directory';
 import styles from './SiteLayout.module.css';
 
 const sizes = [100, 115, 130];
 const storageKey = 'sorsmea.textSize';
 
+// 화면 안에서 초점을 옮길 때 목록과 도구 사이에 방문 기록을 추가하지 않는다.
+export function jumpToSection(event: MouseEvent<HTMLAnchorElement>) {
+    const target = document.getElementById(event.currentTarget.hash.slice(1));
+    if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
+}
+
 interface Props {
     children: ReactNode;
-    dateLabel?: string;
+    active?: Category;
     centered?: boolean;
 }
 
-export default function SiteLayout({ children, dateLabel, centered = false }: Props) {
+export default function SiteLayout({ children, active, centered = false }: Props) {
+    const logo = (
+        <Link className={styles.logo} href="/" aria-label="Sorsmea 홈">
+            Sorsmea
+        </Link>
+    );
     return (
         <I18nProvider locale="ko-KR">
             <div className={styles.page}>
-                <a className={styles.skip} href="#main">
+                <a className={styles.skip} href="#main" onClick={jumpToSection}>
                     본문으로 건너뛰기
                 </a>
                 <header id="page-top" tabIndex={-1} className={styles.header}>
-                    <Link className={styles.logo} href="/" aria-label="Sorsmea 홈">
-                        Sorsmea
-                    </Link>
-                    {dateLabel && (
-                        <div className={styles.date}>
-                            <CalendarDays size={22} aria-hidden />
-                            {dateLabel}
-                        </div>
-                    )}
+                    {active === 'home' ? <h1 aria-label="Sorsmea · 생활 계산기와 일상 도구">{logo}</h1> : logo}
+                    <nav aria-label="도구 분류">
+                        {(Object.keys(categories) as Category[]).map((key) => (
+                            <Link key={key} href={directoryUrl(key)} aria-current={key === active ? 'page' : undefined}>
+                                {categories[key]}
+                            </Link>
+                        ))}
+                    </nav>
                     <TextSize />
                 </header>
                 <main id="main" tabIndex={-1} className={centered ? styles.content : undefined}>

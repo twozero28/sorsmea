@@ -1,11 +1,12 @@
 import type { CalendarDate } from '@internationalized/date';
-import { BookOpen, Calculator, Check, RotateCcw, TriangleAlert } from 'lucide-react';
+import { Check, TriangleAlert } from 'lucide-react';
 import { useCallback, useId, useRef, useState, type FormEvent } from 'react';
-import { Button, Checkbox, Form, Radio, RadioGroup } from 'react-aria-components';
+import { Checkbox, Form, Radio, RadioGroup } from 'react-aria-components';
 import { calculate, initialInputs, type InputError, type Inputs, type Mode } from './calculations';
 import DateField from './DateField';
-import ResultPanel from './ResultPanel';
-import styles from './DateCalculator.module.css';
+import ResultPanel from '../components/ResultPanel';
+import { Actions, Guide, showResult } from '../components/ToolPanel';
+import styles from '../components/ToolPanel.module.css';
 
 interface Props {
     mode: Mode;
@@ -68,10 +69,7 @@ export default function CalculatorPanel({ mode, today, startLabel, endLabel, gui
                 focusError(form, response.field);
                 return;
             }
-            const panel = resultRef.current;
-            if (panel && panel.getBoundingClientRect().bottom > window.innerHeight) {
-                panel.scrollIntoView({ block: 'nearest' });
-            }
+            showResult(resultRef.current);
         });
     }
 
@@ -153,34 +151,11 @@ export default function CalculatorPanel({ mode, today, startLabel, endLabel, gui
                     ) : (
                         <p className={styles.hint}>{hint}</p>
                     )}
-                    <div className={styles.actions}>
-                        <Button type="submit" className={styles.go}>
-                            <Calculator aria-hidden />
-                            계산하기
-                        </Button>
-                        <Button type="button" className={styles.reset} onPress={reset}>
-                            <RotateCcw aria-hidden />
-                            초기화
-                        </Button>
-                    </div>
+                    <Actions action="계산하기" onReset={reset} />
                 </Form>
                 <ResultPanel ref={resultRef} result={result} isDate={needsNumber} />
             </div>
-            {import.meta.env.DEV && (
-                <aside aria-label="광고 예시">
-                    <span>광고</span>
-                    <span>광고 영역 미리보기</span>
-                </aside>
-            )}
-            <section className={styles.guide}>
-                <h2>
-                    <BookOpen aria-hidden />
-                    계산 방법
-                </h2>
-                {guide.map((text) => (
-                    <p key={text}>{text}</p>
-                ))}
-            </section>
+            <Guide title="계산 방법" lines={guide} />
         </>
     );
 }

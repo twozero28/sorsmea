@@ -40,7 +40,8 @@ body {
     letter-spacing: -0.022em;
 }
 
-h1 {
+h1,
+.display-title {
     font:
         800 clamp(1.95rem, 4vw, 3.35rem) / 1.26 'Nanum Myeongjo',
         serif;
