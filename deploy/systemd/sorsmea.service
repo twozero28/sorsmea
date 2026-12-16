@@ -1,0 +1,25 @@
+[Unit]
+Description=Sorsmea Laravel Rust
+After=network.target postgresql.service sorsmea-ssr.service
+Wants=postgresql.service sorsmea-ssr.service
+
+[Service]
+User=sorsmea
+Group=sorsmea
+WorkingDirectory=/srv/sorsmea/current
+EnvironmentFile=/etc/sorsmea/app.env
+EnvironmentFile=/etc/sorsmea/verification.env
+ExecStartPre=/srv/sorsmea/current/sorsmea migrate --force
+ExecStart=/srv/sorsmea/current/sorsmea
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=180
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/sorsmea/storage
+ProtectHome=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

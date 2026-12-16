@@ -1,0 +1,14 @@
+[Unit]
+Description=Install the latest signed Sorsmea release
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/sorsmea-update
+TimeoutStartSec=10min
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/sorsmea
+NoNewPrivileges=true

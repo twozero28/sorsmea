@@ -46,14 +46,29 @@ SSR 서버는 `127.0.0.1:13714`에서만 연결을 받습니다. 서버를 실�
 - 도구 이름이나 삽화, [공유 카드](scripts/share.html)를 바꾼 뒤에는 로컬 서버와 Chrome이 있는 환경에서 `mise exec -- pnpm run seo:assets`를 실행합니다. 기본 홈 주소는 `http://localhost:8000/`이며 마지막 인수로 변경할 수 있습니다. 생성한 [공유 이미지](public/share/)와 아이콘은 저장소에 포함합니다.
 - 운영에서는 `APP_URL=https://sorsmea.com`, `APP_ENV=production`, `APP_DEBUG=false`, `INERTIA_SSR=true`를 설정합니다. `public/`에 개발용 `hot` 파일이 없어야 합니다.
 - DNS로 소유권을 확인한 경우 기존 TXT 레코드를 유지합니다. HTML 인증을 쓸 때만 [환경 변수](.env.example) `GOOGLE_SITE_VERIFICATION`, `NAVER_SITE_VERIFICATION`에 각 서비스의 공개 메타 태그 `content` 값을 넣고 앱을 재시작합니다. 비어 있으면 태그를 생략합니다.
-- `sorsmea.com`은 구글 DNS 인증을 유지합니다. 운영 배포 시 Rust 앱의 systemd 서비스 `[Service]` 섹션에 `EnvironmentFile=/etc/sorsmea/verification.env`를 추가해 네이버 인증 값을 불러옵니다. 홈 HTML에 `naver-site-verification`이 한 번만 출력되는지 확인합니다.
+- `sorsmea.com`은 구글 DNS 인증을 유지합니다. [Rust 앱 서비스](deploy/systemd/sorsmea.service)가 `/etc/sorsmea/verification.env`에서 네이버 인증 값을 읽습니다. 홈 HTML에 `naver-site-verification`이 한 번만 출력되는지 확인합니다.
 
 Chrome이 설치된 환경에서 `mise exec -- pnpm run seo:check`를 실행하면 현재 로컬 사이트맵의 모든 페이지와 공유 이미지, 아이콘, Inertia 이동을 검사합니다. 배포 후에는 `mise exec -- pnpm run seo:check https://sorsmea.com/`으로 실제 응답을 확인합니다.
 
-### 도메인 전환
+## 운영 배포
 
-앱이 같은 서버의 `127.0.0.1:8000`에서 준비되면 기존 불멍 블록에 `care.sorsmea.com`만 남기고 [Caddy 설정](deploy/Caddyfile.sorsmea)을 별도 사이트 블록으로 가져옵니다. 기존 불멍의 `X-Robots-Tag`와 전체 경로를 `index.html`로 보내는 규칙은 새 사이트에 적용하지 않습니다. Caddy 설정을 검증한 뒤 전환합니다.
+`mise run check`를 통과한 커밋에 `v메이저.마이너.패치` 형식의 새 태그를 붙여 푸시합니다. 예를 들어 다음 패치가 `v0.1.1`이면 아래와 같이 배포합니다.
 
-1. `www` 주소는 경로와 쿼리를 유지해 대표 도메인으로 이동합니다. 이전 언어별 홈은 `/`로 이동하고 대체 콘텐츠가 없는 주소는 404로 응답합니다.
-2. 홈과 도구의 초기 HTML에서 본문, 대표 주소, 공유 이미지와 JSON-LD를 확인합니다. HTTP 헤더와 HTML에 `noindex`가 없어야 합니다.
-3. `/robots.txt`는 텍스트, `/sitemap.xml`은 XML로 응답하는지 확인한 뒤 [Google Search Console](https://search.google.com/search-console)과 [네이버 서치어드바이저](https://searchadvisor.naver.com/)에서 소유권을 확인하고 `https://sorsmea.com/sitemap.xml`을 제출합니다.
+```sh
+git tag -a v0.1.1 -m 'Sorsmea v0.1.1'
+git push --atomic origin main refs/tags/v0.1.1
+```
+
+1. [Release 워크플로](.github/workflows/release.yml)가 Ubuntu ARM64에서 테스트와 빌드를 실행합니다. [배포 패키지](deploy/package.sh)의 SHA-256 체크섬에 GitHub `production` 환경의 `RELEASE_SIGNING_KEY`로 서명하고 GitHub Releases에 게시합니다. 서명 키는 Ed25519 PKCS#8 PEM 형식입니다.
+2. [서버 타이머](deploy/systemd/sorsmea-update.timer)가 약 2분마다 최신 릴리스를 확인합니다. [업데이트 스크립트](deploy/sorsmea-update)는 `/etc/sorsmea/release.pub`로 서명을 검증하고 더 높은 버전만 설치합니다. 앱과 SSR을 다시 시작한 뒤 버전과 홈의 초기 HTML을 검사합니다.
+3. 활성화에 실패하면 직전 앱 버전이 있을 때 해당 버전으로 복귀합니다. DB 마이그레이션은 자동으로 되돌리지 않으므로 직전 버전과 호환되도록 작성합니다. 문제가 있는 릴리스를 중지하려면 서버에서 `sudo systemctl stop sorsmea-update.timer`를 실행하고 수정 버전을 게시한 뒤 타이머를 다시 시작합니다.
+4. 워크플로가 [운영 버전](https://sorsmea.com/release.txt)의 태그와 커밋을 확인하고 SEO 및 브라우저 테스트를 실행합니다. 공개 사이트 검사에서 실패한 경우 서버 로그를 확인합니다.
+
+서버는 Ubuntu 24.04 ARM64, PostgreSQL 16, Node 26을 사용합니다. 앱은 `/srv/sorsmea/current`에서 일반 사용자 `sorsmea`로 실행합니다. `/etc/sorsmea/app.env`에 운영 환경과 DB 연결 정보를 두고 `/srv/sorsmea/storage`를 릴리스 간 공유합니다. [Caddy](deploy/Caddyfile.sorsmea)는 `127.0.0.1:8000`으로 요청을 전달하고 `www`와 `care`를 경로와 쿼리를 보존해 대표 도메인으로 리디렉션합니다.
+
+서버의 서비스 정의와 프록시 설정은 앱 패키지와 분리합니다. [systemd 파일](deploy/systemd/)은 `/etc/systemd/system/`, 업데이트 스크립트는 `/usr/local/sbin/sorsmea-update`, Caddy 설정은 `/etc/caddy/Caddyfile`에 설치합니다. 서비스 정의를 변경하면 `sudo systemctl daemon-reload`를 실행합니다.
+
+```sh
+sudo systemctl status sorsmea sorsmea-ssr sorsmea-update.timer
+sudo journalctl -u sorsmea-update -u sorsmea -u sorsmea-ssr -n 80 --no-pager
+```

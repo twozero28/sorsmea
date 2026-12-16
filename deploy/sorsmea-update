@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=/srv/sorsmea
+repo=https://github.com/twozero28/sorsmea/releases
+cd "$root"
+exec 9>"$root/update.lock"
+flock -n 9 || exit 0
+work=$(mktemp -d "$root/.download.XXXXXXXX")
+trap 'rm -r -- "$work"' EXIT
+cd "$work"
+
+download() {
+    curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location \
+        --connect-timeout 10 --max-time 150 --retry 2 "$1" --output "$2"
+}
+
+download "$repo/latest/download/SHA256SUMS" SHA256SUMS
+if cmp -s SHA256SUMS "$root/current/SHA256SUMS"; then
+    exit 0
+fi
+download "$repo/latest/download/SHA256SUMS.sig" SHA256SUMS.sig
+openssl pkeyutl -verify -pubin -inkey /etc/sorsmea/release.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
+
+# 서명에 묶인 태그와 파일명만 사용하고 이미 적용한 버전보다 낮은 릴리스는 무시한다.
+[[ $(cat SHA256SUMS) =~ ^[0-9a-f]{64}\ \ (sorsmea-(v[0-9]+\.[0-9]+\.[0-9]+)-linux-arm64\.tar\.gz)$ ]]
+archive=${BASH_REMATCH[1]}
+tag=${BASH_REMATCH[2]}
+previous=$(readlink -f "$root/current" || true)
+if [[ -f "$previous/public/release.txt" ]]; then
+    read -r installed _ < "$previous/public/release.txt"
+    dpkg --compare-versions "${tag#v}" gt "${installed#v}" || exit 0
+else
+    previous=
+fi
+
+download "$repo/download/$tag/$archive" "$archive"
+sha256sum --strict --check SHA256SUMS
+mkdir app
+python3 - "$archive" <<'PY'
+import sys
+import tarfile
+
+with tarfile.open(sys.argv[1], 'r:gz') as archive:
+    archive.extractall('app', filter='data')
+PY
+chmod 755 app
+test -x app/sorsmea
+test -s app/bootstrap/ssr/app.js
+test -s app/public/build/manifest.json
+test ! -e app/public/hot
+test ! -e app/.env
+read -r version commit < app/public/release.txt
+[[ "$version" = "$tag" && "$commit" =~ ^[a-f0-9]{40}$ ]]
+cp SHA256SUMS app/
+ln -s "$root/storage" app/storage
+release="$root/releases/$tag"
+test ! -e "$release"
+mv app "$release"
+
+activate() {
+    ln -s "$1" "$work/next" || return 1
+    mv -Tf "$work/next" "$root/current" || return 1
+    systemctl restart sorsmea-ssr.service sorsmea.service
+}
+
+healthy() {
+    local base=http://127.0.0.1:8000
+    for attempt in {1..30}; do
+        if curl -fs --max-time 3 -H 'Host: sorsmea.com' "$base/release.txt" -o version &&
+            cmp -s version "$release/public/release.txt" &&
+            curl -fs --max-time 3 -H 'Host: sorsmea.com' "$base/" -o homepage &&
+            grep -q '<h1' homepage && grep -q 'naver-site-verification' homepage; then
+            return 0
+        fi
+        sleep 1
+    done
+    return 1
+}
+
+if ! activate "$release" || ! healthy; then
+    echo "Activation failed for $tag" >&2
+    if [[ -n "$previous" ]]; then
+        activate "$previous"
+    else
+        systemctl stop sorsmea.service sorsmea-ssr.service
+        if [[ -L "$root/current" ]]; then unlink "$root/current"; fi
+    fi
+    mv "$release" "$work/failed"
+    exit 1
+fi
+echo "Activated $tag $commit"
+
+# 현재 버전과 직전 버전만 보관한다.
+for dir in "$root"/releases/v*; do
+    [[ "$dir" = "$release" || "$dir" = "$previous" ]] && continue
+    [[ $(basename "$dir") =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] && mv "$dir" "$work/"
+done
+exit 0

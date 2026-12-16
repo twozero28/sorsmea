@@ -1,0 +1,19 @@
+[Unit]
+Description=Sorsmea Inertia SSR
+After=network.target
+
+[Service]
+User=sorsmea
+Group=sorsmea
+WorkingDirectory=/srv/sorsmea/current
+Environment=NODE_ENV=production
+ExecStart=/usr/local/bin/node bootstrap/ssr/app.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
