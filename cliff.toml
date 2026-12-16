@@ -1,0 +1,33 @@
+[changelog]
+trim = true
+body = '''
+{% set repo = "https://github.com/twozero28/sorsmea" -%}
+{% for group, items in commits | group_by(attribute="group") -%}
+### {{ group | split(pat="|") | last }}
+
+{% for commit in items -%}
+- {% if commit.breaking %}**호환성 변경** {% endif %}{{ commit.message | split(pat="\n") | first }} ([{{ commit.id | truncate(length=7, end="") }}]({{ repo }}/commit/{{ commit.id }}))
+{% endfor %}
+{% endfor -%}
+{% if previous.version -%}
+[전체 변경 내역]({{ repo }}/compare/{{ previous.version }}...{{ version }})
+{% else -%}
+[전체 커밋]({{ repo }}/commits/{{ version }})
+{% endif %}
+'''
+
+[git]
+tag_pattern = '^v[0-9]+\.[0-9]+\.[0-9]+$'
+conventional_commits = true
+filter_unconventional = false
+sort_commits = "newest"
+commit_parsers = [
+    { message = '^feat[(!:]', group = "1|✨ 새로운 기능" },
+    { message = '^fix[(!:]', group = "2|🐛 버그 수정" },
+    { message = '^perf[(!:]', group = "3|⚡ 성능 개선" },
+    { message = '^refactor[(!:]', group = "4|♻️ 코드 개선" },
+    { message = '^(build|ci|ops)[(!:]', group = "5|📦 빌드 및 배포" },
+    { message = '^docs[(!:]', group = "6|📝 문서" },
+    { message = '^test[(!:]', group = "7|🧪 테스트" },
+    { message = '.*', group = "8|기타 변경" },
+]

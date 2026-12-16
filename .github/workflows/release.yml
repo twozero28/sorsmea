@@ -38,6 +38,7 @@ jobs:
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
+                  fetch-depth: 0
                   persist-credentials: false
             - name: Check release tag
               run: |
@@ -58,6 +59,12 @@ jobs:
                   pnpm run types:check
                   pnpm run check
                   pnpm run build:ssr
+            - name: Generate release notes
+              run: |
+                  notes="$RUNNER_TEMP/release-notes.md"
+                  pnpm exec git-cliff --no-exec --latest --use-branch-tags --output "$notes"
+                  grep -Fq "/commit/$GITHUB_SHA)" "$notes"
+                  grep -Fq -e "...$GITHUB_REF_NAME)" -e "/commits/$GITHUB_REF_NAME)" "$notes"
             - name: Test and build server
               run: |
                   export RUSTFLAGS="--remap-path-prefix=$PWD=. --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}/registry/src=registry"
@@ -77,7 +84,8 @@ jobs:
                   writeFileSync(file + '.sig', sign(null, readFileSync(file), process.env.RELEASE_SIGNING_KEY));
                   JS
                   unset RELEASE_SIGNING_KEY
-                  gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes --title "Sorsmea $GITHUB_REF_NAME"
+                  gh release create "$GITHUB_REF_NAME" dist/* --verify-tag \
+                      --notes-file "$RUNNER_TEMP/release-notes.md" --title "Sorsmea $GITHUB_REF_NAME"
 
     deploy:
         needs: release

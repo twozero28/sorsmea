@@ -52,11 +52,12 @@ Chrome이 설치된 환경에서 `mise exec -- pnpm run seo:check`를 실행하�
 
 ## 운영 배포
 
-`mise run check`를 통과한 커밋에 `v메이저.마이너.패치` 형식의 새 태그를 붙여 푸시합니다. 예를 들어 다음 패치가 `v0.1.2`이면 아래와 같이 배포합니다.
+`mise run check`를 통과한 커밋에 `v메이저.마이너.패치` 형식의 새 태그를 붙입니다. [git-cliff 설정](cliff.toml)에 따라 직전 태그 이후의 커밋 제목을 유형별로 묶어 [GitHub Releases](https://github.com/twozero28/sorsmea/releases)에 게시합니다. 태그를 푸시하기 전에 릴리스 노트를 미리 확인할 수 있습니다.
 
 ```sh
-git tag -a v0.1.2 -m 'Sorsmea v0.1.2'
-git push --atomic origin main refs/tags/v0.1.2
+git tag -a v0.1.3 -m 'Sorsmea v0.1.3'
+mise exec -- pnpm exec git-cliff --no-exec --latest --use-branch-tags
+git push --atomic origin main refs/tags/v0.1.3
 ```
 
 1. [Release 워크플로](.github/workflows/release.yml)가 Ubuntu ARM64에서 테스트와 빌드를 실행합니다. [배포 패키지](deploy/package.sh)의 SHA-256 체크섬에 GitHub `production` 환경의 `RELEASE_SIGNING_KEY`로 서명하고 GitHub Releases에 게시합니다. 서명 키는 Ed25519 PKCS#8 PEM 형식입니다.

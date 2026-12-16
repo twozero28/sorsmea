@@ -4,4 +4,4 @@ Sorsmea는 날짜 계산기, 글자 수 세기, 타이머, 랜덤 뽑기 등을 
 
 글자 크기를 조절하고 자주 쓰는 도구를 보관함에 담을 수 있습니다.
 
-[코드 라이선스와 브랜드 이용 안내](BRAND.md)
+[변경 이력](https://github.com/twozero28/sorsmea/releases) · [코드 라이선스와 브랜드 이용 안내](BRAND.md)
