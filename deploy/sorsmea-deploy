@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+
+# SSH로 전달된 문자열을 셸 명령으로 실행하지 않는다.
+if [[ ! ${SSH_ORIGINAL_COMMAND:-} =~ ^deploy\ (v[0-9]+\.[0-9]+\.[0-9]+)\ ([0-9a-f]{40})$ ]]; then
+    echo 'Expected deploy <version> <commit>' >&2
+    exit 64
+fi
+instance="${BASH_REMATCH[1]}-${BASH_REMATCH[2]}"
+exec /usr/bin/sudo -n /usr/bin/systemctl start "sorsmea-update@$instance.service"

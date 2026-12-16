@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+[[ ${1:-} =~ ^(v[0-9]+\.[0-9]+\.[0-9]+)-([0-9a-f]{40})$ ]] || exit 64
+tag=${BASH_REMATCH[1]}
+commit=${BASH_REMATCH[2]}
 root=/srv/sorsmea
-repo=https://github.com/twozero28/sorsmea/releases
+repo=https://github.com/twozero28/sorsmea/releases/download/$tag
 cd "$root"
 exec 9>"$root/update.lock"
-flock -n 9 || exit 0
+flock -w 30 9
 work=$(mktemp -d "$root/.download.XXXXXXXX")
 trap 'rm -r -- "$work"' EXIT
 cd "$work"
@@ -15,26 +18,30 @@ download() {
         --connect-timeout 10 --max-time 150 --retry 2 "$1" --output "$2"
 }
 
-download "$repo/latest/download/SHA256SUMS" SHA256SUMS
-if cmp -s SHA256SUMS "$root/current/SHA256SUMS"; then
-    exit 0
-fi
-download "$repo/latest/download/SHA256SUMS.sig" SHA256SUMS.sig
+download "$repo/SHA256SUMS" SHA256SUMS
+download "$repo/SHA256SUMS.sig" SHA256SUMS.sig
 openssl pkeyutl -verify -pubin -inkey /etc/sorsmea/release.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
 
-# 서명에 묶인 태그와 파일명만 사용하고 이미 적용한 버전보다 낮은 릴리스는 무시한다.
-[[ $(cat SHA256SUMS) =~ ^[0-9a-f]{64}\ \ (sorsmea-(v[0-9]+\.[0-9]+\.[0-9]+)-linux-arm64\.tar\.gz)$ ]]
-archive=${BASH_REMATCH[1]}
-tag=${BASH_REMATCH[2]}
+# 서명된 파일명과 패키지 내부 버전이 Actions에서 요청한 릴리스와 일치해야 한다.
+archive="sorsmea-$tag-linux-arm64.tar.gz"
+[[ $(cat SHA256SUMS) =~ ^[0-9a-f]{64}\ \ (.+)$ && ${BASH_REMATCH[1]} = "$archive" ]]
+printf '%s %s\n' "$tag" "$commit" > expected
 previous=$(readlink -f "$root/current" || true)
 if [[ -f "$previous/public/release.txt" ]]; then
+    if cmp -s expected "$previous/public/release.txt" && cmp -s SHA256SUMS "$previous/SHA256SUMS"; then
+        echo "Already deployed $tag $commit"
+        exit 0
+    fi
     read -r installed _ < "$previous/public/release.txt"
-    dpkg --compare-versions "${tag#v}" gt "${installed#v}" || exit 0
+    if ! dpkg --compare-versions "${tag#v}" gt "${installed#v}"; then
+        echo "Refusing $tag $commit over $installed" >&2
+        exit 1
+    fi
 else
     previous=
 fi
 
-download "$repo/download/$tag/$archive" "$archive"
+download "$repo/$archive" "$archive"
 sha256sum --strict --check SHA256SUMS
 mkdir app
 python3 - "$archive" <<'PY'
@@ -50,8 +57,7 @@ test -s app/bootstrap/ssr/app.js
 test -s app/public/build/manifest.json
 test ! -e app/public/hot
 test ! -e app/.env
-read -r version commit < app/public/release.txt
-[[ "$version" = "$tag" && "$commit" =~ ^[a-f0-9]{40}$ ]]
+cmp expected app/public/release.txt
 cp SHA256SUMS app/
 ln -s "$root/storage" app/storage
 release="$root/releases/$tag"
