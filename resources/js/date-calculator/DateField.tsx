@@ -51,7 +51,7 @@ export default function DateField({ name, label, value, today, onChange, onIncom
                 <Button
                     slot={null}
                     className={styles.todayButton}
-                    aria-label={label + ' 오늘로 설정'}
+                    aria-label={'오늘 (' + label + ')'}
                     onPress={selectToday}
                 >
                     오늘

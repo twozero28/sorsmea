@@ -18,4 +18,5 @@ export interface Result {
     label: string;
     note?: string;
     rows: [string, string][];
+    dividers?: number[];
 }

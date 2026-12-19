@@ -1,9 +1,10 @@
-import { parseDate } from '@internationalized/date';
 import { ArrowRightLeft, CakeSlice, CalendarRange, Flag, Heart, type LucideIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Tab, TabList, TabPanel, Tabs } from 'react-aria-components';
+import { useToday } from '../date-calculator/useToday';
+import { coverage } from '../date-calculator/business';
 import type { ToolProps } from '../types/tools';
-import { formatDate, seoulDate, weekday, type Mode } from '../date-calculator/calculations';
+import { formatDate, weekday, type Mode } from '../date-calculator/calculations';
 import CalculatorPanel from '../date-calculator/CalculatorPanel';
 import styles from '../components/ToolPanel.module.css';
 import ToolLayout from '../layouts/ToolLayout';
@@ -37,6 +38,18 @@ const tools: Tool[] = [
             '시작일을 빼고 종료일까지 셉니다. 시작일도 포함하면 하루가 늘어납니다.',
             '12월 1일부터 3일까지는 2일, 시작일도 포함하면 3일이에요.',
             '개월 수는 시작일과 같은 날까지 채운 달을 셉니다. 해당 날짜가 없는 달은 말일을 기준으로 하고, 남은 날은 따로 표시합니다.',
+        ],
+    },
+    {
+        id: 'business',
+        title: '영업일',
+        icon: CalendarRange,
+        description: '주말과 국내 공휴일을 제외한 날짜를 세어 보세요.',
+        start: '시작일',
+        end: '종료일',
+        guide: [
+            coverage,
+            '종료일까지 세며 주말과 겹치는 공휴일은 한 번만 뺍니다. 공휴일 자료가 없는 기간이 섞이면 전체 기간의 월~금 일수만 표시해요.',
         ],
     },
     {
@@ -90,21 +103,7 @@ const tools: Tool[] = [
 export default function DateCalculator({ today, tool: page }: Props) {
     const [tool, select] = useState(tools[0]);
     const [opened, setOpened] = useState<Mode[]>([tools[0].id]);
-    const [date, setDate] = useState(() => parseDate(today));
-
-    useEffect(() => {
-        function refresh() {
-            const now = seoulDate(new Date());
-            setDate((previous) => (previous.compare(now) === 0 ? previous : now));
-        }
-        refresh();
-        const timer = window.setInterval(refresh, 60_000);
-        window.addEventListener('focus', refresh);
-        return () => {
-            window.clearInterval(timer);
-            window.removeEventListener('focus', refresh);
-        };
-    }, [today]);
+    const date = useToday(today);
 
     return (
         <ToolLayout tool={page} description={tool.description} dateLabel={formatDate(date) + ' ' + weekday(date)}>

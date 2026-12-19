@@ -14,6 +14,7 @@ test -x target/release/sorsmea
 stage=$(mktemp -d)
 trap 'rm -r -- "$stage"' EXIT
 git -c tar.umask=0022 archive HEAD public resources/views | tar -x -C "$stage"
+cp public/sw.js "$stage/public/"
 cp target/release/sorsmea LICENSE.md BRAND.md "$stage/"
 printf '%s\n' '{"private":true,"type":"module"}' > "$stage/package.json"
 mkdir -p "$stage"/{bootstrap/ssr,public/build}

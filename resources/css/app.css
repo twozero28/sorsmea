@@ -65,3 +65,23 @@ button {
     outline: 4px solid var(--focus);
     outline-offset: 4px;
 }
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --paper: #192520;
+    --primary: #e6eedc;
+    --body: #dce6d9;
+    --description: #bfcebf;
+    --accent: #ffac88;
+    --mark: #ff8660;
+    --emphasis: #ffb08c;
+    --rule: #56695f;
+    --field: #202e28;
+    --field-border: #91a697;
+    --focus: #8ccbff;
+    --result: #372e24;
+    --hover: #324439;
+    --peach: #603a2d;
+    --sage: #394f3b;
+    --on-primary: #12261e;
+}

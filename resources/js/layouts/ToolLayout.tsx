@@ -1,12 +1,12 @@
 import { Link, router } from '@inertiajs/react';
 import { ArrowLeft, ArrowUp, Bookmark, Sunrise } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { ToggleButton } from 'react-aria-components';
 import valley from '../../images/valley.webp';
 import market from '../../images/market.webp';
 import desk from '../../images/desk.webp';
 import festival from '../../images/festival.webp';
-import { categoryKey, useBookmarks } from '../tools/directory';
+import { categoryKey, rememberTool, useBookmarks } from '../tools/directory';
 import type { ToolProps } from '../types/tools';
 import SiteLayout, { jumpToSection } from './SiteLayout';
 import styles from './ToolLayout.module.css';
@@ -27,6 +27,7 @@ function returnToList() {
 
 export default function ToolLayout({ tool, dateLabel, description, children }: Props) {
     const { saved, toggle, volatile } = useBookmarks();
+    useEffect(() => rememberTool(tool.slug), [tool.slug]);
     const bookmarked = saved.includes(tool.slug);
     return (
         <SiteLayout active={categoryKey(tool.category)}>
@@ -47,9 +48,9 @@ export default function ToolLayout({ tool, dateLabel, description, children }: P
                     목록으로
                 </Link>
                 {dateLabel && <span>{dateLabel}</span>}
-                <ToggleButton isSelected={bookmarked} onChange={() => toggle(tool.slug)} aria-label="보관함에 저장">
+                <ToggleButton isSelected={bookmarked} onChange={() => toggle(tool.slug)}>
                     <Bookmark aria-hidden fill={bookmarked ? 'currentColor' : 'none'} />
-                    {bookmarked ? '보관 중' : '보관하기'}
+                    {bookmarked ? '보관 중' : '보관함에 저장'}
                 </ToggleButton>
             </div>
             {volatile && <p role="status">이 기기에 저장할 수 없어 새로고침하기 전까지만 보관해요.</p>}

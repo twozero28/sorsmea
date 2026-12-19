@@ -22,7 +22,7 @@ export default function UnitPrice({ tool }: ToolProps) {
                 }}
                 guide={[
                     '상품을 2개 이상 입력하세요. 선택한 기준에 따라 100g, 100mL 또는 1개당 가격을 비교해요.',
-                    '500g에 4,000원인 상품은 100g당 800원이에요. 1kg에 7,000원인 상품은 100g당 700원으로 더 저렴해요.',
+                    '증정분은 빼고 결제할 묶음 수만 입력하세요. 2+1은 두 묶음마다 한 묶음을 더해요. 배송비는 상품별로 한 번만 더해요.',
                 ]}
             >
                 <Choice
@@ -43,11 +43,19 @@ export default function UnitPrice({ tool }: ToolProps) {
                                 kind="text"
                                 placeholder={'상품 ' + (index + 1)}
                             />
-                            <Field name={'price' + id} label="가격(원)" kind="numeric" />
+                            <Field name={'price' + id} label="한 묶음 가격(원)" kind="numeric" />
                         </div>
                         <div className={styles.group}>
-                            <Field name={'amount' + id} label={group} />
+                            <Field name={'amount' + id} label={group === '수량' ? '묶음당 수량' : '한 개 ' + group} />
                             <Choice key={group} name={'unit' + id} label="단위" options={units} />
+                        </div>
+                        <div className={styles.group}>
+                            {group !== '수량' && (
+                                <Field name={'pack' + id} label="묶음당 개수" initial="1" kind="numeric" />
+                            )}
+                            <Field name={'count' + id} label="결제 묶음 수" initial="1" kind="numeric" />
+                            <Choice name={'event' + id} label="묶음 행사" options={['없음', '1+1', '2+1']} />
+                            <Field name={'shipping' + id} label="배송비(원)" initial="0" kind="numeric" />
                         </div>
                     </fieldset>
                 ))}

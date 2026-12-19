@@ -9,7 +9,6 @@ pub(crate) struct Tool {
     keywords: &'static str,
     #[serde(skip)]
     pub summary: &'static str,
-    #[serde(skip)]
     pub component: &'static str,
 }
 
@@ -21,7 +20,7 @@ pub(crate) const TOOLS: &[Tool] = &[
         component: "DateCalculator",
         description: "두 날짜 사이의 기간과 기념일 계산하기",
         summary: "두 날짜의 차이와 디데이를 계산하고, 며칠 전후의 날짜와 100일 기념일, 생일 기준 만 나이를 확인하세요.",
-        keywords: "디데이 D-day 나이 생일 일수 며칠 만 나이 더하기 빼기",
+        keywords: "영업일 공휴일 디데이 D-day 나이 생일 일수 며칠 만 나이 더하기 빼기",
     },
     Tool {
         slug: "character-counter",
@@ -66,7 +65,7 @@ pub(crate) const TOOLS: &[Tool] = &[
         component: "Timer",
         description: "시간을 정하고 끝나면 알림 받기",
         summary: "시·분·초를 설정하거나 1분, 3분, 5분, 10분, 25분을 선택하세요. 시간이 끝나면 화면과 선택한 알림음으로 알려 드려요.",
-        keywords: "카운트다운 알람 분 초 요리",
+        keywords: "멀티 뽀모도로 카운트다운 알람 분 초 요리",
     },
     Tool {
         slug: "split-bill",
@@ -102,7 +101,7 @@ pub(crate) const TOOLS: &[Tool] = &[
         component: "UnitPrice",
         description: "같은 양으로 가격을 비교해 최저가 찾기",
         summary: "무게나 용량이 다른 상품을 100g, 100mL 또는 한 개당 가격으로 비교하세요. 최저가와 공동 최저가를 확인할 수 있어요.",
-        keywords: "가성비 단위 가격 용량 장보기 100g",
+        keywords: "가성비 단위 가격 1+1 2+1 배송비 용량 장보기 100g",
     },
     Tool {
         slug: "average-calculator",
@@ -130,6 +129,78 @@ pub(crate) const TOOLS: &[Tool] = &[
         description: "정한 범위에서 무작위 숫자 뽑기",
         summary: "최솟값부터 최댓값까지 원하는 개수의 정수를 무작위로 뽑으세요. 중복 허용과 오름차순 정렬을 선택할 수 있어요.",
         keywords: "번호 추첨 난수 랜덤 로또",
+    },
+    Tool {
+        slug: "time-calculator",
+        name: "시간 계산기",
+        category: "계산기",
+        component: "TimeCalculator",
+        description: "출퇴근 시간과 여러 시간 더하기",
+        summary: "자정을 넘는 출퇴근 시간에서 휴게시간을 빼고 여러 날의 근무 시간을 합산하세요.",
+        keywords: "근무 야간 휴게 합계 시간 분",
+    },
+    Tool {
+        slug: "d-day",
+        name: "D-day 보관함",
+        category: "생활 도구",
+        component: "Countdowns",
+        description: "기념일과 시험일까지 남은 날 모아 보기",
+        summary: "여러 디데이를 기기에 저장하고 한국 날짜를 기준으로 남은 날과 지난 날을 확인하세요.",
+        keywords: "디데이 달력 기념일 시험일 생일",
+    },
+    Tool {
+        slug: "age-calculator",
+        name: "만 나이·띠 계산기",
+        category: "계산기",
+        component: "AgeCalculator",
+        description: "생일로 나이와 띠, 별자리 알아보기",
+        summary: "생년월일과 기준일로 만 나이, 연 나이, 출생연도 기준 띠와 별자리를 확인하세요.",
+        keywords: "몇살 생일 별자리 나이",
+    },
+    Tool {
+        slug: "lunar-calendar",
+        name: "음력·양력 변환기",
+        category: "생활 도구",
+        component: "LunarCalendar",
+        description: "평달과 윤달을 구분해 날짜 바꾸기",
+        summary: "양력 1900년부터 2050년까지 한국 음력과 양력 날짜를 서로 변환하세요.",
+        keywords: "달력 음력 양력 생일 제사 윤달",
+    },
+    Tool {
+        slug: "ladder",
+        name: "사다리 타기",
+        category: "재미",
+        component: "Ladder",
+        description: "사다리 길을 따라 추첨 결과 확인하기",
+        summary: "참가자와 결과를 입력한 뒤 사다리를 타고 순서나 당첨자를 정하세요.",
+        keywords: "랜덤 간식 당번 뽑기 사다리타기",
+    },
+    Tool {
+        slug: "qr-code",
+        name: "QR 코드 생성기",
+        category: "생활 도구",
+        component: "QrCode",
+        description: "링크와 와이파이 정보를 QR로 만들기",
+        summary: "주소, 텍스트, 와이파이 정보를 기기에서 QR 코드로 만들어 이미지로 저장하세요.",
+        keywords: "큐알 QR코드 URL wifi 와이파이",
+    },
+    Tool {
+        slug: "photo-resizer",
+        name: "사진 용량 줄이기",
+        category: "생활 도구",
+        component: "PhotoResizer",
+        description: "사진 크기와 파일 형식 바꾸기",
+        summary: "사진을 업로드하지 않고 브라우저에서 해상도와 화질을 조절하거나 형식을 변환하세요.",
+        keywords: "이미지 압축 jpg png webp 리사이즈",
+    },
+    Tool {
+        slug: "korean-amount",
+        name: "한글 금액 변환기",
+        category: "계산기",
+        component: "KoreanAmount",
+        description: "숫자로 쓴 금액을 한글로 읽기",
+        summary: "숫자로 입력한 원화 금액을 한글로 바꿔 읽고 복사하세요.",
+        keywords: "돈 숫자 원 한글 표기 일금",
     },
 ];
 

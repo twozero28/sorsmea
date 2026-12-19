@@ -39,6 +39,14 @@ SSR 서버는 `127.0.0.1:13714`에서만 연결을 받습니다. 서버를 실�
 
 [디자인 가이드](DESIGN.md) · [Laravel Rust 설치](https://laravel.com/rust/docs/installation) · [Inertia SSR](https://laravel.com/rust/docs/inertia#server-side-rendering)
 
+## 오프라인과 날짜 자료
+
+운영용 빌드에서 [생성 스크립트](scripts/offline.mjs)가 빌드 목록과 [서비스 워커](resources/offline.js)를 합쳐 `public/sw.js`를 만듭니다. 이 파일은 Git에서 제외하고 [배포 패키지](deploy/package.sh)에 포함합니다. 공개 파일과 도구 목록만 캐시합니다. 서버가 보낸 HTML이나 세션 정보는 저장하지 않습니다.
+
+- 운영용 빌드를 띄운 뒤 `mise exec -- pnpm run test:browser`로 [오프라인 동작](tests/browser/offline.test.mjs)과 [접근성](tests/browser/accessibility.test.mjs)을 검사합니다. 개발용 Vite 서버에서는 오프라인 검사를 건너뜁니다. 검증용 브라우저 프로필을 분리하면 개발 서버와 캐시가 섞이지 않습니다.
+- 공휴일이 추가되거나 변경되면 `@hyunbinseo/holidays-kr`의 연도별 자료를 확인하고 pnpm으로 갱신합니다. [영업일 계산](resources/js/date-calculator/business.ts)의 적용 범위와 기준일, README와 경계일 테스트를 함께 갱신합니다. 현재 자료 기준일은 2026년 9월 11일입니다.
+- `korean-lunar-calendar`를 변경하면 [한국천문연구원 월별 음양력](https://astro.kasi.re.kr/kor/life/pageView/5)과 [연도별 표본](tests/fixtures/kasi-lunar.txt)을 대조합니다. 오른쪽 음력 날짜의 `L`은 윤달입니다. [계산 테스트](tests/expansion.test.ts)는 표본 151건과 지원 기간의 모든 날짜에 대한 양방향 변환을 검사합니다.
+
 ## 검색과 링크 미리보기
 
 [도구 목록](src/tools.rs)에 도구를 추가하면 홈과 `/sitemap.xml`에 함께 반영됩니다. 도구의 짧은 설명은 목록과 공유 이미지에, 상세 설명은 검색·공유 메타 태그와 구조화 데이터에 쓰입니다. 검색어와 분류는 대표 주소에서 제외합니다.

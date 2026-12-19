@@ -11,7 +11,7 @@ pub async fn show(Params(slug): Params<String>) -> laravel::Result<Page> {
 
     seo::tool(tool);
 
-    if tool.slug == "date-calculator" {
+    if matches!(tool.slug, "date-calculator" | "d-day" | "age-calculator") {
         let today = laravel::now().in_tz("Asia/Seoul")?.date().to_string();
         return Ok(inertia::render(tool.component, props! { tool, today }));
     }

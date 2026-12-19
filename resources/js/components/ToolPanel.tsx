@@ -104,7 +104,7 @@ interface FieldProps {
     label: string;
     initial?: string;
     placeholder?: string;
-    kind?: 'decimal' | 'numeric' | 'text' | 'textarea';
+    kind?: 'decimal' | 'numeric' | 'text' | 'textarea' | 'time' | 'password';
     value?: string;
     onChange?: (value: string) => void;
     disabled?: boolean;
@@ -120,7 +120,7 @@ export function Field({ name, label, initial, placeholder, kind = 'decimal', val
             name={name}
             isDisabled={disabled}
             isInvalid={invalid}
-            aria-describedby={invalid ? id : undefined}
+            aria-errormessage={invalid ? id : undefined}
             defaultValue={initial}
             value={value}
             onChange={onChange}
@@ -130,7 +130,11 @@ export function Field({ name, label, initial, placeholder, kind = 'decimal', val
                 <TextArea className={styles.area} rows={5} placeholder={placeholder} />
             ) : (
                 <div className={styles.picker}>
-                    <Input inputMode={kind} placeholder={placeholder} />
+                    <Input
+                        type={kind === 'time' || kind === 'password' ? kind : 'text'}
+                        inputMode={kind === 'time' || kind === 'password' ? undefined : kind}
+                        placeholder={placeholder}
+                    />
                 </div>
             )}
             {invalid && (
@@ -196,12 +200,14 @@ export function Option({
     disabled,
     name,
     children,
+    initial,
     selected,
     onChange,
 }: {
     name: string;
     children: ReactNode;
     disabled?: boolean;
+    initial?: boolean;
     selected?: boolean;
     onChange?: (v: boolean) => void;
 }) {
@@ -211,6 +217,7 @@ export function Option({
             isDisabled={disabled}
             className={styles.include}
             name={name}
+            defaultSelected={initial}
             isSelected={selected}
             onChange={(value) => {
                 invalidate?.();

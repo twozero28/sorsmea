@@ -1,7 +1,8 @@
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Share2 } from 'lucide-react';
 import { useEffect, useRef, useState, type Ref } from 'react';
 import { Button } from 'react-aria-components';
 import type { Result } from '../types/tools';
+import { download, resultFiles } from '../tools/share';
 import styles from './ToolPanel.module.css';
 
 interface Props {
@@ -49,7 +50,12 @@ export default function ResultPanel({
                         {result.rows.length > 0 && (
                             <dl>
                                 {result.rows.map(([name, value], index) => (
-                                    <div key={index}>
+                                    <div
+                                        key={index}
+                                        className={
+                                            index > 0 && result.dividers?.includes(index) ? styles.divider : undefined
+                                        }
+                                    >
                                         <dt>{name}</dt>
                                         <dd>{value}</dd>
                                     </div>
@@ -61,6 +67,7 @@ export default function ResultPanel({
                     <p className={styles.pending}>{pending}</p>
                 )}
             </div>
+            {live && result && <ShareResult key={JSON.stringify(result)} result={result} heading={heading} />}
         </section>
     );
 }
@@ -87,7 +94,70 @@ function CopyResult({ result, heading }: { result: Result; heading: string }) {
     return (
         <Button className={styles.copy} onPress={copy} aria-label={heading + ' 복사'}>
             {status === '복사했어요' ? <Check aria-hidden /> : <Copy aria-hidden />}
-            <span aria-live="polite">{status || '복사'}</span>
+            <span>{status || '복사'}</span>
+            <span className={styles.sr} role="status">
+                {status}
+            </span>
         </Button>
+    );
+}
+
+function ShareResult({ result, heading }: { result: Result; heading: string }) {
+    const [files, setFiles] = useState<File[]>([]);
+    const [status, setStatus] = useState('');
+    const [busy, setBusy] = useState(false);
+    const mounted = useRef(false);
+    useEffect(() => {
+        mounted.current = true;
+        return () => {
+            mounted.current = false;
+        };
+    }, []);
+    async function share() {
+        setBusy(true);
+        setStatus('');
+        try {
+            const images = files.length ? files : await resultFiles(result, heading);
+            if (!mounted.current) return;
+            if (navigator.canShare?.({ files: images })) {
+                setFiles(images);
+                try {
+                    await navigator.share({ files: images });
+                    return;
+                } catch (error) {
+                    if (error instanceof Error && error.name === 'AbortError') return;
+                }
+            }
+            if (images.length === 1) download(images[0], images[0].name);
+            else setFiles(images);
+        } catch {
+            setStatus('이미지를 만들 수 없어요. 복사를 이용해 주세요.');
+        } finally {
+            setBusy(false);
+        }
+    }
+    return (
+        <div className={styles.controls}>
+            {files.length ? (
+                <>
+                    {navigator.canShare?.({ files }) && (
+                        <Button isDisabled={busy} onPress={() => void share()}>
+                            다시 공유
+                        </Button>
+                    )}
+                    {files.map((file, i) => (
+                        <Button key={file.name} onPress={() => download(file, file.name)}>
+                            {i + 1}장 저장
+                        </Button>
+                    ))}
+                </>
+            ) : (
+                <Button isDisabled={busy} onPress={() => void share()}>
+                    <Share2 aria-hidden />
+                    이미지 공유·저장
+                </Button>
+            )}
+            {status && <span role="alert">{status}</span>}
+        </div>
     );
 }

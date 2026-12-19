@@ -1,7 +1,10 @@
-import { Link } from '@inertiajs/react';
-import { Minus, Plus } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
+import { Minus, Plus, Sun, Moon, Monitor } from 'lucide-react';
 import { type MouseEvent, type ReactNode, useEffect, useState } from 'react';
 import { Button, I18nProvider } from 'react-aria-components';
+import TimerNotice from '../components/TimerNotice';
+import OfflineStatus from '../components/OfflineStatus';
+import { readLocal, writeLocal } from '../tools/local';
 import { categories, type Category } from '../types/tools';
 import { directoryUrl } from '../tools/directory';
 import styles from './SiteLayout.module.css';
@@ -25,6 +28,7 @@ interface Props {
 }
 
 export default function SiteLayout({ children, active, centered = false }: Props) {
+    const timerPage = usePage().component === 'Timer';
     const logo = (
         <Link className={styles.logo} href="/" aria-label="Sorsmea 홈">
             Sorsmea
@@ -45,11 +49,16 @@ export default function SiteLayout({ children, active, centered = false }: Props
                             </Link>
                         ))}
                     </nav>
-                    <TextSize />
+                    <div className={styles.settings}>
+                        <Theme />
+                        <TextSize />
+                    </div>
                 </header>
+                {!timerPage && <TimerNotice />}
                 <main id="main" tabIndex={-1} className={centered ? styles.content : undefined}>
                     {children}
                 </main>
+                <OfflineStatus />
             </div>
         </I18nProvider>
     );
@@ -94,6 +103,55 @@ function TextSize() {
                 가<Plus size={18} aria-hidden />
             </Button>
             <output>글자 크기 {sizes[level]}%</output>
+        </div>
+    );
+}
+
+function Theme() {
+    const [theme, setTheme] = useState('system');
+    useEffect(() => {
+        const media = matchMedia('(prefers-color-scheme: dark)');
+        function sync() {
+            const saved = readLocal(
+                'sorsmea.theme',
+                'system',
+                (value): value is string => typeof value === 'string' && ['light', 'dark', 'system'].includes(value),
+            );
+            setTheme(saved);
+            document.documentElement.dataset.theme = saved === 'system' ? (media.matches ? 'dark' : 'light') : saved;
+        }
+        sync();
+        media.addEventListener('change', sync);
+        window.addEventListener('storage', sync);
+        window.addEventListener('sorsmea-theme', sync);
+        return () => {
+            media.removeEventListener('change', sync);
+            window.removeEventListener('storage', sync);
+            window.removeEventListener('sorsmea-theme', sync);
+        };
+    }, []);
+    return (
+        <div className={styles.appearance}>
+            {theme === 'system' ? (
+                <Monitor aria-hidden />
+            ) : theme === 'dark' ? (
+                <Moon aria-hidden />
+            ) : (
+                <Sun aria-hidden />
+            )}
+            <select
+                className={styles.theme}
+                aria-label="화면 테마"
+                value={theme}
+                onChange={(event) => {
+                    writeLocal('sorsmea.theme', event.target.value);
+                    window.dispatchEvent(new Event('sorsmea-theme'));
+                }}
+            >
+                <option value="system">기기 테마</option>
+                <option value="light">밝게</option>
+                <option value="dark">어둡게</option>
+            </select>
         </div>
     );
 }

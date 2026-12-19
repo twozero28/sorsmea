@@ -252,3 +252,28 @@ html[data-text-size='130'] .list {
         display: none;
     }
 }
+.recent {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.65rem 0;
+    font-size: 1.125rem;
+}
+.recent strong {
+    color: var(--accent);
+}
+.recent a,
+.recent button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+}
+.recent button {
+    color: var(--description);
+    margin-left: auto;
+    background: none;
+    border: 0;
+    text-decoration: underline;
+}

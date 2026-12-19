@@ -1,111 +1,62 @@
-import { Pause, Play, RotateCcw } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Play } from 'lucide-react';
+import { useRef, useState, type FormEvent } from 'react';
 import { Button, Form } from 'react-aria-components';
-import { ErrorContext, Field, Guide, Option, showResult } from '../components/ToolPanel';
-import ResultPanel from '../components/ResultPanel';
+import { showResult, ErrorContext, Field, Guide, Option } from '../components/ToolPanel';
 import styles from '../components/ToolPanel.module.css';
 import ToolLayout from '../layouts/ToolLayout';
-import { clock, duration, remaining } from '../tools/clock';
+import { clock, duration } from '../tools/clock';
+import { changeTimers, enableSound, timeLeft, useSoundReady, useTimers, type TimerEntry } from '../tools/timers';
 import { InputError } from '../tools/input';
 import type { ToolProps } from '../types/tools';
 
-const fields = ['hours', 'minutes', 'seconds'];
-const labels = ['시간', '분', '초'];
-
-function preview(inputs: string[]) {
-    try {
-        return duration(inputs);
-    } catch {
-        return 0;
-    }
-}
-
-function ring(audio: AudioContext) {
-    const tone = audio.createOscillator();
-    const gain = audio.createGain();
-    tone.connect(gain).connect(audio.destination);
-    const start = audio.currentTime;
-    tone.frequency.value = 880;
-    gain.gain.setValueAtTime(0, start);
-    for (const delay of [0, 0.45, 0.9]) {
-        gain.gain.linearRampToValueAtTime(0.16, start + delay + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + delay + 0.4);
-    }
-    tone.start(start);
-    tone.stop(start + 1.4);
-}
+const presets = [
+    ['라면', 3],
+    ['계란', 10],
+    ['뽀모도로', 25],
+] as const;
 
 export default function Timer({ tool }: ToolProps) {
-    const [inputs, setInputs] = useState(['0', '5', '0']);
-    const [deadline, setDeadline] = useState<number | null>(null);
-    const [left, setLeft] = useState<number | null>(null);
-    const [error, setError] = useState<InputError | null>(null);
-    const [sound, setSound] = useState(false);
-    const [silent, setSilent] = useState(false);
     const panel = useRef<HTMLElement>(null);
-    const audio = useRef<AudioContext | null>(null);
-    const running = deadline !== null;
-    const paused = !running && !!left;
-    const status = running ? '작동 중' : paused ? '일시정지' : left === 0 ? '시간이 다 됐어요!' : '시작 대기';
-
-    useEffect(
-        () => () => {
-            void audio.current?.close();
-        },
-        [],
-    );
-    useEffect(() => {
-        if (deadline === null) return;
-        const end = deadline;
-        function tick() {
-            const ms = remaining(end, Date.now());
-            setLeft(ms);
-            if (!ms) {
-                window.clearInterval(timer);
-                document.removeEventListener('visibilitychange', tick);
-                setDeadline(null);
-                if (sound && audio.current?.state === 'running') ring(audio.current);
-            }
-        }
-        const timer = window.setInterval(tick, 100);
-        document.addEventListener('visibilitychange', tick);
-        return () => {
-            window.clearInterval(timer);
-            document.removeEventListener('visibilitychange', tick);
-        };
-    }, [deadline, sound]);
-
-    function reset() {
-        setDeadline(null);
-        setLeft(null);
+    const { timers, now } = useTimers();
+    const [title, setTitle] = useState('');
+    const [inputs, setInputs] = useState(['0', '5', '0']);
+    const [sound, setSound] = useState(false);
+    const [error, setError] = useState<InputError | null>(null);
+    const [temporary, setTemporary] = useState(false);
+    const [silent, setSilent] = useState(false);
+    const unlocked = useSoundReady();
+    function edit(minutes: number, name = '') {
         setError(null);
+        setInputs(['0', String(minutes), '0']);
+        setTitle(name);
     }
-
-    function edit(values: string[]) {
-        reset();
-        setInputs(values);
+    function unlock() {
+        void enableSound()
+            .then(() => {
+                setSilent(false);
+            })
+            .catch(() => setSilent(true));
     }
-
-    function submit(event: FormEvent<HTMLFormElement>) {
+    function update(fn: (items: TimerEntry[]) => TimerEntry[], reveal = false) {
+        void changeTimers(fn).then((saved) => {
+            setTemporary(!saved);
+            if (reveal) requestAnimationFrame(() => showResult(panel.current));
+        });
+    }
+    function start(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        if (deadline !== null) {
-            setLeft(remaining(deadline, Date.now()));
-            setDeadline(null);
-            return;
-        }
         try {
-            const ms = left || duration(inputs);
-            setLeft(ms);
-            setDeadline(Date.now() + ms);
-            requestAnimationFrame(() => showResult(panel.current));
-            if (sound) {
-                try {
-                    audio.current ??= new AudioContext();
-                    void audio.current.resume().catch(() => setSilent(true));
-                } catch {
-                    setSilent(true);
-                }
-            }
+            const ms = duration(inputs);
+            if (sound) unlock();
+            const item = {
+                id: crypto.randomUUID(),
+                title: title.trim() || clock(ms),
+                deadline: Date.now() + ms,
+                left: ms,
+                sound,
+            };
+            update((list) => [item, ...list], true);
+            setError(null);
         } catch (reason) {
             if (!(reason instanceof InputError)) throw reason;
             setError(reason);
@@ -113,65 +64,120 @@ export default function Timer({ tool }: ToolProps) {
             if (input instanceof HTMLElement) input.focus();
         }
     }
-
+    function toggle(timer: TimerEntry) {
+        if (timer.sound && timer.deadline === null) unlock();
+        const instant = Date.now();
+        update((list) =>
+            list.map((item) => {
+                if (item.id !== timer.id || item.deadline !== timer.deadline || timeLeft(item, instant) === 0)
+                    return item;
+                if (item.deadline !== null) return { ...item, left: timeLeft(item, instant), deadline: null };
+                return { ...item, deadline: instant + item.left };
+            }),
+        );
+    }
     return (
         <ToolLayout tool={tool}>
             <div className={styles.calculator}>
                 <div className={styles.split}>
-                    <Form method="dialog" onSubmit={submit} validationBehavior="aria" autoComplete="off">
+                    <Form method="dialog" onSubmit={start} validationBehavior="aria" autoComplete="off">
+                        <div className={styles.controls + ' ' + styles.presets}>
+                            {presets.map(([name, min]) => (
+                                <Button key={name} onPress={() => edit(min, name)}>
+                                    {name} {min}분
+                                </Button>
+                            ))}
+                        </div>
                         <div className={styles.controls}>
                             {[1, 3, 5, 10, 25].map((n) => (
-                                <Button key={n} isDisabled={running} onPress={() => edit(['0', String(n), '0'])}>
+                                <Button key={n} onPress={() => edit(n)}>
                                     {n}분
                                 </Button>
                             ))}
                         </div>
+                        <Field name="title" label="타이머 이름(선택)" kind="text" value={title} onChange={setTitle} />
                         <div className={styles.timeFields}>
                             <ErrorContext.Provider value={error}>
-                                {fields.map((name, i) => (
+                                {['hours', 'minutes', 'seconds'].map((name, i) => (
                                     <Field
                                         key={name}
                                         name={name}
+                                        label={['시간', '분', '초'][i]}
                                         kind="numeric"
-                                        label={labels[i]}
-                                        disabled={running}
                                         value={inputs[i]}
-                                        onChange={(v) => edit(inputs.with(i, v))}
+                                        onChange={(v) => {
+                                            setInputs(inputs.with(i, v));
+                                            setError(null);
+                                        }}
                                     />
                                 ))}
                             </ErrorContext.Provider>
                         </div>
-                        <Option name="sound" selected={sound} onChange={setSound} disabled={running}>
+                        <Option name="sound" selected={sound} onChange={setSound}>
                             소리로도 알리기
                         </Option>
                         {silent && <p role="alert">소리를 재생할 수 없어 화면으로만 알려 드려요.</p>}
+                        {temporary && <p role="alert">이 기기에 저장할 수 없어 앱을 닫으면 타이머가 사라져요.</p>}
                         <div className={styles.actions}>
                             <Button type="submit" className={styles.go}>
-                                {running ? <Pause aria-hidden /> : <Play aria-hidden />}
-                                {running ? '일시정지' : paused ? '이어서 시작' : '시작'}
+                                <Play aria-hidden />
+                                시작
                             </Button>
-                            <Button className={styles.reset} onPress={reset}>
-                                <RotateCcw aria-hidden />
-                                초기화
+                            <Button
+                                className={styles.reset}
+                                onPress={() => {
+                                    edit(5);
+                                    setSound(false);
+                                }}
+                            >
+                                입력 초기화
                             </Button>
                         </div>
                     </Form>
-                    <div>
-                        <ResultPanel
-                            ref={panel}
-                            heading="남은 시간"
-                            live={false}
-                            result={{ value: clock(left ?? preview(inputs)), label: status, rows: [] }}
-                        />
-                        <span className={styles.sr} role="status">
-                            {status}
-                        </span>
-                    </div>
+                    <section ref={panel} className={styles.result} aria-label="남은 시간">
+                        <h2>남은 시간</h2>
+                        {!timers.length && (
+                            <p className={styles.pending}>시간을 정하고 시작하세요. 여러 개를 함께 쓸 수 있어요.</p>
+                        )}
+                        {timers.map((item) => {
+                            const left = timeLeft(item, now);
+                            const running = item.deadline !== null;
+                            return (
+                                <article aria-label={item.title} key={item.id} className={styles.item}>
+                                    <strong>{item.title}</strong>
+                                    <div className={styles.num} data-clock="true">
+                                        {clock(left)}
+                                    </div>
+                                    <p role="status">
+                                        {!left ? '시간이 다 됐어요!' : running ? '작동 중' : '일시정지'}
+                                    </p>
+                                    <div className={styles.controls}>
+                                        {left > 0 && (
+                                            <Button onPress={() => toggle(item)}>
+                                                {running ? '일시정지' : '이어서 시작'}
+                                            </Button>
+                                        )}
+                                        <Button
+                                            onPress={() => update((list) => list.filter((row) => row.id !== item.id))}
+                                        >
+                                            초기화
+                                        </Button>
+                                    </div>
+                                </article>
+                            );
+                        })}
+                        {!unlocked &&
+                            timers.some((item) => item.sound && timeLeft(item, now) > 0 && item.deadline !== null) && (
+                                <div className={styles.controls}>
+                                    <Button onPress={unlock}>이 탭에서 소리 켜기</Button>
+                                </div>
+                            )}
+                    </section>
                 </div>
                 <Guide
                     lines={[
-                        '3분을 누른 뒤 시작하면 3분 후 화면에 알려 드려요. 초기화하면 진행을 취소하고 설정한 시간을 다시 쓸 수 있어요.',
-                        '이 화면을 열어 두세요. 다른 탭이나 절전 상태에서는 알림이 늦을 수 있어요.',
+                        '시작할 때마다 새 타이머가 추가돼요. 다른 도구에서도 남은 시간과 완료 상태를 볼 수 있어요.',
+                        '앱을 닫아도 종료 시각은 저장돼요. 앱을 닫거나 화면이 잠기면 알림이 늦거나 소리가 나지 않을 수 있어요. 다시 연 뒤에는 소리를 켜 주세요.',
                     ]}
                 />
             </div>

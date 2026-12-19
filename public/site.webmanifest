@@ -3,7 +3,7 @@
     "short_name": "Sorsmea",
     "lang": "ko-KR",
     "start_url": "/",
-    "display": "browser",
+    "display": "standalone",
     "theme_color": "#103f33",
     "background_color": "#fcf9ee",
     "icons": [

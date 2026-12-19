@@ -126,7 +126,7 @@ export default function CalculatorPanel({ mode, today, startLabel, endLabel, gui
                             error={error?.field === 'end' ? error.message : undefined}
                         />
                     )}
-                    {mode === 'interval' ? (
+                    {mode === 'interval' || mode === 'business' ? (
                         <Checkbox
                             className={styles.include}
                             isSelected={inputs.include}

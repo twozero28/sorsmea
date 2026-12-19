@@ -1,3 +1,4 @@
+import { businessDays } from './business.ts';
 import { CalendarDate, fromDate, getDayOfWeek, toCalendarDate } from '@internationalized/date';
 
 import type { Result } from '../types/tools.ts';
@@ -8,7 +9,7 @@ export function seoulDate(instant: Date) {
     return toCalendarDate(fromDate(instant, timeZone));
 }
 
-export type Mode = 'interval' | 'offset' | 'countdown' | 'anniversary' | 'age';
+export type Mode = 'interval' | 'business' | 'offset' | 'countdown' | 'anniversary' | 'age';
 
 export interface Inputs {
     start: CalendarDate | null;
@@ -96,6 +97,8 @@ export function calculate(mode: Mode, inputs: Inputs, today: CalendarDate): Resu
                     : '종료일은 시작일과 같거나 이후여야 해요.',
         };
     }
+
+    if (mode === 'business') return businessDays(start, end, include);
 
     if (mode === 'age') {
         const years = end.year - start.year;

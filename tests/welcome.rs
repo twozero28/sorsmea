@@ -8,7 +8,7 @@ async fn visitors_can_open_the_homepage(app: Application) {
     response
         .assert_inertia()
         .component("Welcome")
-        .has_count("tools", 13)
+        .has_count("tools", 21)
         .etc();
     response
         .assert_head()

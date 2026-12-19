@@ -1,5 +1,13 @@
 import { Link, router, usePage, useRemember } from '@inertiajs/react';
 import {
+    Clock,
+    CalendarHeart,
+    CakeSlice,
+    Moon,
+    GitFork,
+    QrCode,
+    ImageDown,
+    Banknote,
     ArrowRight,
     Sunrise,
     Bookmark,
@@ -25,7 +33,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Button, Input, SearchField, ToggleButton } from 'react-aria-components';
 import valley from '../../images/valley.webp';
 import SiteLayout from '../layouts/SiteLayout';
-import { matches, useBookmarks } from '../tools/directory';
+import { matches, useBookmarks, useRecent } from '../tools/directory';
 import { categories, type Category, type Tool } from '../types/tools';
 import styles from './Welcome.module.css';
 
@@ -39,6 +47,14 @@ const icons: Record<string, LucideIcon> = {
     'random-picker': Dices,
     'character-counter': CaseSensitive,
     'unit-converter': Ruler,
+    'time-calculator': Clock,
+    'd-day': CalendarHeart,
+    'age-calculator': CakeSlice,
+    'lunar-calendar': Moon,
+    ladder: GitFork,
+    'qr-code': QrCode,
+    'photo-resizer': ImageDown,
+    'korean-amount': Banknote,
     timer: Timer,
     stopwatch: TimerReset,
     'number-picker': Hash,
@@ -60,6 +76,7 @@ export default function Welcome({ tools }: { tools: Tool[] }) {
     );
     const filters = { ...(hydrated ? remembered : all), category };
     const { saved } = useBookmarks();
+    const recent = useRecent();
     const search = useRef<HTMLInputElement>(null);
     const filtered = filters.category !== 'home' || filters.savedOnly || !!filters.query.trim();
     const visible = tools.filter((tool) => matches(tool, filters, saved));
@@ -78,6 +95,7 @@ export default function Welcome({ tools }: { tools: Tool[] }) {
             const link = document.getElementById(slug);
             (link ?? search.current)?.focus({ preventScroll: true });
             window.scrollTo(0, link ? y : 0);
+            link?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
         }
         return () => cancelAnimationFrame(frame);
     }, []);
@@ -126,6 +144,32 @@ export default function Welcome({ tools }: { tools: Tool[] }) {
                     </div>
                 </div>
             )}
+            {!filtered && recent.list.length > 0 && (
+                <section className={styles.recent} aria-label="최근 사용한 도구">
+                    <strong>최근 사용</strong>
+                    {recent.list.map((slug) => {
+                        const tool = tools.find((entry) => entry.slug === slug);
+                        return (
+                            tool && (
+                                <Link
+                                    key={slug}
+                                    id={'recent-' + slug}
+                                    href={'/tools/' + slug}
+                                    {...toolVisit('recent-' + slug)}
+                                >
+                                    {tool.name}
+                                </Link>
+                            )
+                        );
+                    })}
+                    <Button onPress={recent.clear}>기록 지우기</Button>
+                    {recent.clearFailed && (
+                        <span role="alert">
+                            기록을 지우지 못했어요. 브라우저의 저장 설정을 확인하고 다시 시도하세요.
+                        </span>
+                    )}
+                </section>
+            )}
             <section className={styles.directory} aria-label="도구 목록">
                 <div className={styles.toolbar}>
                     {filters.category === 'home' ? <h2>{title}</h2> : <h1>{title}</h1>}
@@ -165,7 +209,7 @@ export default function Welcome({ tools }: { tools: Tool[] }) {
                             (visible.length
                                 ? '도구 ' + visible.length + '개'
                                 : filters.savedOnly && !saved.length
-                                  ? '보관한 도구가 없어요. 도구 화면에서 보관하기를 눌러 주세요.'
+                                  ? '보관한 도구가 없어요. 도구 화면에서 ‘보관함에 저장’을 눌러 주세요.'
                                   : '조건에 맞는 도구가 없어요. 검색어나 분류를 바꿔 보세요.')}
                     </span>
                     {filtered && <Button onPress={showAll}>전체 보기</Button>}

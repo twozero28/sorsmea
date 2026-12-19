@@ -15,6 +15,12 @@ async fn each_tool_opens_with_its_own_page_and_title(app: Application) {
         ("random-picker", "RandomPicker", "랜덤 뽑기"),
         ("number-picker", "NumberPicker", "숫자 뽑기"),
         ("team-generator", "TeamGenerator", "팀 나누기"),
+        ("time-calculator", "TimeCalculator", "시간 계산기"),
+        ("lunar-calendar", "LunarCalendar", "음력·양력 변환기"),
+        ("ladder", "Ladder", "사다리 타기"),
+        ("qr-code", "QrCode", "QR 코드 생성기"),
+        ("photo-resizer", "PhotoResizer", "사진 용량 줄이기"),
+        ("korean-amount", "KoreanAmount", "한글 금액 변환기"),
     ] {
         let response = app.get(format!("/tools/{slug}")).await;
         response.assert_ok();

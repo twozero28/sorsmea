@@ -1,3 +1,4 @@
+import { readLocal, writeLocal, useLocalList } from './local.ts';
 import { useEffect, useState } from 'react';
 import { categories, type Category, type Tool } from '../types/tools.ts';
 
@@ -63,4 +64,16 @@ export function useBookmarks() {
         }
     }
     return { saved, toggle, volatile };
+}
+
+const recentKey = 'sorsmea.recent';
+const isSlug = (value: unknown): value is string => typeof value === 'string';
+
+export function rememberTool(slug: string) {
+    const list = readLocal<unknown[]>(recentKey, [], Array.isArray).filter(isSlug);
+    writeLocal(recentKey, [slug, ...list.filter((item) => item !== slug)].slice(0, 5));
+}
+
+export function useRecent() {
+    return useLocalList(recentKey, isSlug);
 }

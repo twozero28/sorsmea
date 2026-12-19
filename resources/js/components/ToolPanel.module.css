@@ -63,9 +63,9 @@
     }
     .tabs {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        border-top: 1px solid #90a293;
-        border-bottom: 1px solid #90a293;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        border-top: 1px solid var(--field-border);
+        border-bottom: 1px solid var(--field-border);
     }
     [role='tab'] {
         min-width: 0;
@@ -306,7 +306,7 @@
         color: var(--on-primary);
     }
     .reset {
-        border: 1.5px solid #587266;
+        border: 1.5px solid var(--field-border);
         flex: 1 1 6rem;
     }
     .reset svg,
@@ -400,7 +400,7 @@
         padding: 2rem 0;
     }
     dl {
-        border-top: 1px solid #bcb69f;
+        border-top: 1px solid var(--rule);
         margin-top: 1.8rem;
         padding-top: 0.72rem;
     }
@@ -429,11 +429,11 @@
     aside {
         height: 126px;
         justify-content: center;
-        border: 1px dashed #bfbfae;
-        background: #f7f5eb;
+        border: 1px dashed var(--rule);
+        background: var(--hover);
         position: relative;
         margin: 0 auto;
-        color: #687265;
+        color: var(--description);
         padding: 1.55rem 0 0;
         font-size: 1.1rem;
     }
@@ -765,6 +765,17 @@
     .area[aria-invalid='true'] {
         border-color: var(--emphasis);
     }
+    .group select {
+        min-height: 62px;
+    }
+    .item .group + .hint {
+        margin-top: 0.5rem;
+    }
+    dl .divider {
+        border-top: 1px solid var(--field-border);
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+    }
     .field[data-disabled] {
         opacity: 0.7;
     }
@@ -779,6 +790,16 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 0.5rem 1rem;
+    }
+    .controls.presets {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+    .presets button {
+        height: 100%;
+        padding: 0.4rem 0.25rem;
+        text-wrap: balance;
     }
     .controls button {
         min-width: 48px;
@@ -877,4 +898,110 @@
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+}
+
+@media (max-width: 700px) {
+    .calculator .tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.calculator .modeFields {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+.calculator .modeFields:not([hidden]) {
+    display: contents;
+}
+.calculator .modeFields[hidden] {
+    display: none;
+}
+.calculator .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+.calculator .result img,
+.calculator .result canvas {
+    max-width: 100%;
+    height: auto;
+    align-self: center;
+    margin-block: 1rem;
+}
+.calculator .result .controls {
+    margin-top: 1rem;
+}
+.calculator .preview {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 16rem;
+    overflow: auto;
+}
+.calculator mark {
+    background: var(--emphasis);
+    color: var(--on-primary);
+}
+.calculator .error {
+    overflow-wrap: anywhere;
+}
+.calculator .field input:is([type='date'], [type='time']) {
+    min-width: 0;
+}
+.calculator .caption {
+    flex-wrap: wrap;
+}
+.calculator .result svg.ladder {
+    width: 100%;
+    height: auto;
+    max-height: 26rem;
+    margin-block: 1rem;
+}
+.calculator .controls button[aria-pressed='true'] {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .ladder polyline {
+        stroke-dasharray: 1;
+        animation: trace 1.5s ease-in-out;
+    }
+}
+@keyframes trace {
+    from {
+        stroke-dashoffset: 1;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.calculator .tabs [role='tab']:nth-child(4):before {
+    @media (max-width: 700px) {
+        display: none;
+    }
+}
+.calculator .controls button {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.calculator .stack > .field {
+    display: block;
+}
+.calculator .controls.presets button {
+    padding-inline: 0.25rem;
+}
+@media (max-width: 600px) {
+    .calculator .group select {
+        min-height: 56px;
+    }
+    .calculator .controls.presets button {
+        font-size: 1.08rem;
+    }
+}
+@media (max-width: 379px) {
+    html[data-text-size='130'] .calculator .controls.presets {
+        grid-template-columns: 100%;
+    }
 }

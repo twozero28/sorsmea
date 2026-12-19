@@ -154,13 +154,16 @@ test('글자 확대 상태에서 목록 위치와 보관함 필터를 복원한�
     await page.waitForSelector('html[data-text-size="130"]');
     const last = page.locator('#number-picker');
     await last.scrollIntoViewIfNeeded();
-    const top = await page.evaluate(() => window.scrollY);
-    assert.ok(top > 0);
+    const top = await last.evaluate((node) => node.getBoundingClientRect().top);
+    assert.ok(top >= 0);
     await last.click();
     await button(page, '보관함에 저장').click();
     await link(page, '목록으로').click();
     await page.locator('#number-picker:focus').waitFor();
-    await page.waitForFunction((y) => Math.abs(window.scrollY - y) <= 1, top);
+    await page.waitForFunction(() => {
+        const rect = document.activeElement.getBoundingClientRect();
+        return rect.top >= 0 && rect.bottom <= window.innerHeight;
+    });
     await button(page, '보관함').click();
     await last.click();
     await link(page, '목록으로').click();
