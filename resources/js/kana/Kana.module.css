@@ -1,0 +1,557 @@
+.panel {
+    padding: 1.7rem 0 2.5rem;
+    scroll-margin-top: 1rem;
+}
+.panel:focus,
+.panel h2:focus {
+    outline: 0;
+}
+.panel h2,
+.panel h3 {
+    font:
+        800 1.8rem/1.4 'Nanum Myeongjo',
+        serif;
+    letter-spacing: -0.055em;
+    margin: 0 0 1.2rem;
+}
+.panel h3 {
+    margin: 0;
+    font-size: 1.75rem;
+}
+.panel p {
+    margin: 0.6rem 0;
+    color: var(--body);
+}
+.panel :lang(ja) {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+    letter-spacing: 0.03em;
+}
+.panel button,
+.panel select {
+    font: inherit;
+    font-size: 1.125rem;
+    font-weight: 650;
+    min-width: 44px;
+    min-height: 48px;
+    max-width: 100%;
+    border: 1px solid var(--field-border);
+    border-radius: 7px;
+    color: var(--primary);
+    background: var(--field);
+    padding: 0.55rem 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    line-height: 1.4;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.panel button svg {
+    flex-shrink: 0;
+    width: 1.25rem;
+}
+.panel button[data-disabled] {
+    cursor: default;
+    color: var(--description);
+    background: var(--hover);
+    border-color: var(--rule);
+}
+.panel button[data-hovered] {
+    background: var(--hover);
+    border-color: var(--primary);
+}
+.panel button:is(.primary, [data-selected]) {
+    color: var(--on-primary);
+    background: var(--primary);
+    border-color: var(--primary);
+}
+.panel button.primary {
+    min-height: 58px;
+    font-size: 1.25rem;
+    padding: 0.65rem 1.4rem;
+}
+.panel button.primary[data-hovered] {
+    background: var(--emphasis);
+    border-color: var(--emphasis);
+    color: var(--paper);
+}
+.panel button.primary[data-disabled] {
+    background: var(--hover);
+    color: var(--description);
+    border-color: var(--rule);
+}
+.panel .back,
+.panel .skip {
+    border: 0;
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+    padding: 0.3rem;
+    margin-bottom: 0.8rem;
+}
+.courses,
+.launch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.6rem;
+    margin-bottom: 2.15rem;
+}
+.course {
+    border-top: 3px solid;
+    padding: 1.35rem 0 0.2rem;
+}
+.identity,
+.buttons,
+.options,
+.pairs,
+.resume,
+.tabs,
+.letters {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+}
+.identity {
+    gap: 1.2rem;
+}
+.identity p {
+    margin: 0.18rem 0 0;
+    font-size: 1.125rem;
+}
+.stamp {
+    --grid: color-mix(in srgb, var(--primary) 20%, transparent);
+    display: grid;
+    place-items: center;
+    flex: none;
+    font: 500 3.5rem/1.15 serif;
+    width: 5.25rem;
+    aspect-ratio: 1;
+    background:
+        linear-gradient(to right, transparent 49%, var(--grid) 49% 51%, transparent 51%),
+        linear-gradient(to bottom, transparent 49%, var(--grid) 49% 51%, transparent 51%), var(--sage);
+    border: 1px solid var(--grid);
+    border-radius: 4px;
+}
+.course:nth-child(2) .stamp {
+    background-color: var(--peach);
+    color: var(--emphasis);
+}
+.track {
+    height: 6px;
+    border-radius: 6px;
+    background: var(--hover);
+    margin: 1.2rem 0;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+}
+.track > div {
+    height: 100%;
+    background: var(--accent);
+}
+.course button {
+    flex: 1;
+    min-height: 58px;
+}
+.launch {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+    margin-bottom: 1.5rem;
+}
+.launch button {
+    border: 0;
+    border-top: 1px solid var(--field-border);
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
+    background: none;
+    justify-content: flex-start;
+    min-height: 76px;
+    gap: 0.9rem;
+    font-size: 1.25rem;
+}
+.launch button svg:first-child {
+    width: 1.7rem;
+    color: var(--accent);
+}
+.launch button svg:last-child {
+    margin-left: auto;
+}
+.resume {
+    justify-content: space-between;
+    background: var(--result);
+    padding: 1rem 1.4rem;
+    margin: 0 0 1.5rem;
+    border-inline-start: 4px solid var(--accent);
+}
+.pairs,
+.options {
+    margin: 1.25rem 0;
+    font-size: 1.05rem;
+    color: var(--description);
+}
+.settings {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.8rem;
+}
+.settings summary {
+    cursor: pointer;
+    line-height: 2.5;
+    font-weight: 650;
+}
+.settings summary svg {
+    vertical-align: middle;
+}
+.settings p {
+    font-size: 1.125rem;
+    margin: 1rem 0;
+}
+.tabs {
+    margin: 1.15rem 0 0.5rem;
+    gap: 0.25rem;
+    border-bottom: 2px solid;
+}
+.tabs button,
+.tabs button[data-selected] {
+    background: transparent;
+    border: 0;
+    border-bottom: 4px solid transparent;
+    border-radius: 0;
+    padding: 0.5rem 0.75rem;
+}
+.tabs button[data-selected] {
+    color: var(--accent);
+    border-color: currentColor;
+}
+.panel .tip {
+    padding: 0.9rem 1.15rem;
+    background: var(--result);
+    margin: 1rem 0 1.35rem;
+    font-size: 1.125rem;
+}
+.row {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 8rem 1fr auto;
+    border-bottom: 1px solid var(--rule);
+    padding: 1rem 0;
+    gap: 1rem;
+}
+.letters {
+    gap: 0.7rem;
+}
+.letters > div {
+    text-align: center;
+    min-width: 5rem;
+}
+.letters small {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--description);
+}
+.letters span,
+.feedback span {
+    font-size: 1.8rem;
+    line-height: 1.45;
+}
+.letters button {
+    min-width: 4.4rem;
+    min-height: 3.9rem;
+    position: relative;
+}
+.letters button svg {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+.tray {
+    position: sticky;
+    bottom: 0;
+    padding: 1rem 0;
+    background: var(--paper);
+    border-block: 2px solid;
+    box-shadow: 0 -10px 12px -10px var(--rule);
+    z-index: 1;
+}
+.tray label,
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.study {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+}
+.study h2 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    font-size: 1.5rem;
+    margin: 0;
+}
+.study h2 small {
+    font:
+        600 1.1rem/1.4 'Pretendard Variable',
+        sans-serif;
+    letter-spacing: normal;
+    color: var(--emphasis);
+}
+.study .buttons,
+.options {
+    justify-content: center;
+}
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.7rem 0;
+    margin: 1rem 0;
+    min-height: 12rem;
+}
+.center p {
+    margin: 0;
+}
+.glyph {
+    font-size: clamp(2.5rem, 10vw, 5.5rem);
+    line-height: 1.35;
+    font-weight: 600;
+}
+.glyph {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+.reading {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--emphasis);
+}
+.reading span {
+    font:
+        italic 1.6rem Georgia,
+        serif;
+    margin-left: 0.3rem;
+}
+.choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem auto;
+}
+.choices button {
+    min-height: 4.5rem;
+    font-size: 1.45rem;
+}
+.choices button span {
+    font-size: 1.85rem;
+}
+.choices button.right[data-disabled] {
+    background: var(--sage);
+    color: var(--primary);
+    border: 2px solid;
+}
+.choices button.wrong[data-disabled] {
+    background: var(--peach);
+    color: var(--emphasis);
+    border: 2px dashed;
+}
+.feedback {
+    margin-top: 1rem;
+    padding: 1.2rem 0.75rem;
+    background: var(--result);
+}
+.feedback .pairs {
+    justify-content: center;
+    color: var(--body);
+}
+.feedback strong {
+    font-size: 1.4rem;
+    color: var(--emphasis);
+}
+@media (max-width: 900px) {
+    .courses {
+        gap: 1.3rem;
+    }
+    .launch {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .launch button {
+        min-height: 60px;
+        border-top: 0;
+    }
+    .launch button:first-child {
+        border-top: 1px solid var(--field-border);
+    }
+    .row {
+        grid-template-columns: 1fr auto;
+    }
+    .letters {
+        grid-area: 2/1/3/3;
+    }
+    .letters > div {
+        min-width: 3.4rem;
+    }
+}
+@media (max-width: 700px) {
+    .courses {
+        grid-template-columns: 1fr;
+    }
+    .panel h2 {
+        font-size: 1.45rem;
+    }
+    .panel h3 {
+        font-size: 1.4rem;
+    }
+    .panel button,
+    .panel button.primary {
+        font-size: 1.08rem;
+        padding: 0.55rem 0.68rem;
+    }
+    .course .buttons,
+    .identity {
+        gap: 0.75rem;
+    }
+    .stamp {
+        width: 4rem;
+        font-size: 2.5rem;
+    }
+    .course {
+        padding: 0.9rem 0 0;
+    }
+    .track {
+        margin: 0.85rem 0;
+    }
+    .panel {
+        padding: 1.25rem 0;
+    }
+    .letters {
+        gap: 0.5rem;
+    }
+    .letters button,
+    .letters > div {
+        min-width: 2.85rem;
+        padding: 0.45rem 0.3rem;
+    }
+    .letters span {
+        font-size: 1.4rem;
+    }
+    .letters small {
+        font-size: 0.82rem;
+    }
+    .center {
+        min-height: 8rem;
+        padding: 0.65rem 0;
+    }
+    .glyph {
+        font-size: clamp(3.6rem, 17vw, 5rem);
+    }
+    .choices {
+        gap: 0.65rem;
+    }
+    .choices button {
+        font-size: 1.2rem;
+    }
+    .choices button span {
+        font-size: 1.5rem;
+    }
+    .study .primary,
+    .resume .primary {
+        width: 100%;
+    }
+    .tray:not([data-active]) {
+        position: static;
+    }
+    .tray {
+        padding: 0.6rem 0;
+        max-height: 39vh;
+        overflow: auto;
+    }
+    .tray .buttons {
+        gap: 0.45rem;
+        justify-content: center;
+    }
+    .tray .buttons strong,
+    .tray .buttons button,
+    .tray .buttons label,
+    .tray .buttons select {
+        font-size: 1rem;
+    }
+    .tray .buttons button {
+        padding: 0.45rem;
+    }
+    .tray .buttons button svg {
+        display: none;
+    }
+    .tray .buttons button.primary {
+        min-height: 48px;
+    }
+    .letters button,
+    .row button {
+        scroll-margin-bottom: 40vh;
+    }
+    .glyph[data-long] {
+        font-size: clamp(1.9rem, 13vw, 3.7rem);
+    }
+    .choices button {
+        overflow-wrap: anywhere;
+    }
+    .panel .transport button {
+        padding: 0.55rem 0.4rem;
+    }
+    .transport button svg {
+        display: none;
+    }
+    .panel .transport button.primary {
+        width: auto;
+    }
+    .center .options {
+        margin: 0.25rem 0;
+    }
+    .study .center {
+        gap: 0.7rem;
+    }
+    .panel .options button,
+    .panel .options select {
+        font-size: 1rem;
+    }
+}
+@media (max-width: 350px) {
+    .course button {
+        flex-basis: 100%;
+    }
+    .panel .choices button {
+        padding: 0.25rem;
+    }
+}
+
+.panel button.beat {
+    background: var(--sage);
+    border: 2px solid var(--primary);
+    text-decoration: underline;
+}
+
+.transport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+@media (min-width: 701px) {
+    .study .center {
+        padding: 1rem 0;
+        gap: 0.8rem;
+    }
+    .center .options {
+        margin: 0.45rem 0;
+    }
+    .letters button {
+        scroll-margin-bottom: 12rem;
+    }
+}

@@ -64,7 +64,7 @@ test('홈만 방문한 뒤 오프라인에서 계산과 추첨 12종을 실행�
     const page = await open(t);
     if (!page) return;
     await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: () => false }));
-    assert.equal(await page.locator('main li a').count(), 21);
+    assert.equal(await page.locator('main li a').count(), 22);
     for (const [slug, values, action, expected] of cases) {
         await t.test(slug, async () => {
             await visit(page, slug);

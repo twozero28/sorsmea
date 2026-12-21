@@ -1,0 +1,7 @@
+Japanese audio for Sorsmea, synthesized with Open JTalk (pyopenjtalk-plus),
+trimmed, level-adjusted and encoded to MP3 at 24 kHz.
+HTS Voice "Mei (Normal)" released by MMDAgent Project Team
+Copyright (c) 2009-2013 Nagoya Institute of Technology, Department of Computer Science
+https://www.mmdagent.jp/
+Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/

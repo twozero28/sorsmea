@@ -1,5 +1,6 @@
 import { Link, router, usePage, useRemember } from '@inertiajs/react';
 import {
+    Languages,
     Clock,
     CalendarHeart,
     CakeSlice,
@@ -55,6 +56,7 @@ const icons: Record<string, LucideIcon> = {
     'qr-code': QrCode,
     'photo-resizer': ImageDown,
     'korean-amount': Banknote,
+    'japanese-kana': Languages,
     timer: Timer,
     stopwatch: TimerReset,
     'number-picker': Hash,

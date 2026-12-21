@@ -202,6 +202,15 @@ pub(crate) const TOOLS: &[Tool] = &[
         summary: "숫자로 입력한 원화 금액을 한글로 바꿔 읽고 복사하세요.",
         keywords: "돈 숫자 원 한글 표기 일금",
     },
+    Tool {
+        slug: "japanese-kana",
+        name: "히라가나·가타카나 학습",
+        category: "언어 공부",
+        component: "JapaneseKana",
+        description: "일본어 글자와 발음을 익히고 퀴즈로 복습하기",
+        summary: "히라가나와 가타카나 오십음도부터 촉음, 장음, 외래어 표기까지 무료로 연습하세요. 일본어 발음 듣기, 깜빡이, 읽기 퀴즈와 오답 복습을 제공합니다.",
+        keywords: "일본어 기초 카타카나 오십음도 문자표 탁음 요음 깜빡이 듣기 ひらがな カタカナ kana",
+    },
 ];
 
 impl Tool {

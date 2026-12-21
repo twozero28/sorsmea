@@ -11,7 +11,7 @@ import type { ToolProps } from '../types/tools';
 import SiteLayout, { jumpToSection } from './SiteLayout';
 import styles from './ToolLayout.module.css';
 
-const pictures = { 계산기: market, '생활 도구': desk, 재미: festival };
+const pictures = { 계산기: market, '생활 도구': desk, 재미: festival, '언어 공부': desk };
 interface Props extends ToolProps {
     dateLabel?: string;
     description?: string;
@@ -31,7 +31,7 @@ export default function ToolLayout({ tool, dateLabel, description, children }: P
     const bookmarked = saved.includes(tool.slug);
     return (
         <SiteLayout active={categoryKey(tool.category)}>
-            <div className={styles.hero}>
+            <div className={styles.hero} data-kana={tool.slug === 'japanese-kana' || undefined}>
                 <div className={styles.intro}>
                     <div className={styles.category}>
                         <Sunrise aria-hidden />

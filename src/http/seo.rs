@@ -53,10 +53,10 @@ pub fn tool(tool: &Tool) {
     let url = absolute(&tool.path());
     let image = absolute(&format!("/share/{}.jpg", tool.slug));
     let title = format!("{} · Sorsmea", tool.name);
-    let category = if tool.category == "재미" {
-        "EntertainmentApplication"
-    } else {
-        "UtilitiesApplication"
+    let category = match tool.category {
+        "재미" => "EntertainmentApplication",
+        "언어 공부" => "EducationalApplication",
+        _ => "UtilitiesApplication",
     };
     let application = Thing::new("WebApplication")
         .set("name", tool.name)

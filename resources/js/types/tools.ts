@@ -1,4 +1,10 @@
-export const categories = { home: '홈', calculators: '계산기', daily: '생활 도구', fun: '재미' } as const;
+export const categories = {
+    home: '홈',
+    calculators: '계산기',
+    daily: '생활 도구',
+    fun: '재미',
+    language: '언어 공부',
+} as const;
 export type Category = keyof typeof categories;
 
 export interface Tool {

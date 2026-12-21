@@ -8,7 +8,7 @@ const home = {
     description: '회원가입 없이 바로 쓰는 계산기, 생활 도구와 뽑기',
 };
 
-const pictures = { 계산기: 'market', '생활 도구': 'desk', 재미: 'festival' };
+const pictures = { 계산기: 'market', '생활 도구': 'desk', 재미: 'festival', '언어 공부': 'desk' };
 
 async function catalog() {
     const response = await fetch(process.argv[2] ?? 'http://localhost:8000/');
