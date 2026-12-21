@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { withLocalLock } from '../tools/local';
 import { items } from './catalog.ts';
 
-const cacheName = 'sorsmea-kana-v1';
-const url = (key: string) => '/kana/v1/' + items[key].sound + '.mp3';
+const previousCache = 'sorsmea-kana-v1';
+const cacheName = 'sorsmea-kana-v2';
+const url = (key: string) => '/kana/v2/' + items[key].sound + '.mp3';
 const files = [...new Set(Object.keys(items).map(url))];
 
 async function load(path: string, signal?: AbortSignal) {
@@ -14,48 +16,71 @@ async function load(path: string, signal?: AbortSignal) {
     return response;
 }
 
+async function hasPreviousAudio() {
+    // 이전 버전은 학습 화면을 열기만 해도 빈 캐시를 만들었다.
+    if (!(await caches.has(previousCache))) return false;
+    const cache = await caches.open(previousCache);
+    return (await cache.keys()).length > 0;
+}
+
 export function useDownload() {
     const [count, setCount] = useState(0);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
-    useEffect(() => {
-        if (!window.caches) return;
-        void caches
-            .open(cacheName)
-            .then((cache) => cache.keys())
-            .then((keys) => {
-                const paths = new Set(keys.map((entry) => new URL(entry.url).pathname));
-                setCount(files.filter((path) => paths.has(path)).length);
-            })
-            .catch(() => setError('이 브라우저에서는 음성을 저장할 수 없어요.'));
-    }, []);
-    async function change(remove: boolean) {
+    const [updating, setUpdating] = useState(false);
+
+    const sync = useCallback(async (mode: 'check' | 'download' | 'remove') => {
+        if (!window.caches) {
+            setError('이 브라우저에서는 음성을 저장할 수 없어요.');
+            return;
+        }
         setBusy(true);
         setError('');
         try {
-            if (remove) {
-                await caches.delete(cacheName);
-                setCount(0);
-                return;
-            }
-            const cache = await caches.open(cacheName);
-            setCount(0);
-            for (let i = 0; i < files.length; i += 5) {
-                const batch = await Promise.allSettled(
-                    files.slice(i, i + 5).map(async (path) => {
-                        if (!(await cache.match(path))) await cache.put(path, await load(path));
-                    }),
-                );
-                setCount((n) => n + batch.filter((r) => r.status === 'fulfilled').length);
-                if (batch.some((r) => r.status === 'rejected')) throw new Error('일부 파일 누락');
-            }
+            await withLocalLock(cacheName, async () => {
+                if (mode === 'remove') {
+                    await caches.delete(previousCache);
+                    await caches.delete(cacheName);
+                    setUpdating(false);
+                    setCount(0);
+                    return;
+                }
+
+                const cache = await caches.open(cacheName);
+                const saved = new Set((await cache.keys()).map((entry) => new URL(entry.url).pathname));
+                const missing = files.filter((path) => !saved.has(path));
+                setCount(files.length - missing.length);
+
+                const previous = await hasPreviousAudio();
+                setUpdating(previous);
+                if (mode === 'check' && (!previous || !navigator.onLine)) return;
+
+                for (let i = 0; i < missing.length; i += 5) {
+                    const batch = await Promise.allSettled(
+                        missing.slice(i, i + 5).map(async (path) => cache.put(path, await load(path))),
+                    );
+                    setCount((n) => n + batch.filter((r) => r.status === 'fulfilled').length);
+                    if (batch.some((r) => r.status === 'rejected')) throw new Error('일부 파일 누락');
+                }
+
+                if (previous) await caches.delete(previousCache);
+                setUpdating(false);
+            });
         } catch {
-            setError(remove ? '음성을 삭제하지 못했어요.' : '저장 공간과 연결을 확인하고 다시 받아 주세요.');
+            setError(mode === 'remove' ? '음성을 삭제하지 못했어요.' : '저장 공간과 연결을 확인하고 다시 받아 주세요.');
         } finally {
             setBusy(false);
         }
-    }
-    return { busy, count, total: files.length, error, change };
+    }, []);
+
+    useEffect(() => {
+        const check = () => void sync('check');
+        check();
+        window.addEventListener('online', check);
+        return () => window.removeEventListener('online', check);
+    }, [sync]);
+
+    return { busy, count, total: files.length, error, updating, sync };
 }
 
 export function useVoice() {

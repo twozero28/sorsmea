@@ -115,7 +115,7 @@ test('자유 학습의 선택을 유지하고 저장이 차단돼도 연습할 �
 
 test('음성 실패를 채점하지 않고 문자 연습으로 전환한다', async (t) => {
     const page = await open(t);
-    await page.route('**/kana/v1/*.mp3', (route) => route.abort());
+    await page.route('**/kana/v2/*.mp3', (route) => route.abort());
     await button(page, '헷갈리는 글자').click();
     await page.getByLabel('유형').selectOption('듣기');
     await button(page, '퀴즈 시작').click();
@@ -133,7 +133,13 @@ test('저장한 발음은 오프라인에서 재생되고 학습 기록과 따�
         return;
     }
     await page.getByText('오프라인 준비 완료').waitFor({ timeout: 45000 });
+    await page.evaluate(async () => {
+        await caches.open('sorsmea-kana-v1');
+    });
+    await page.reload();
+    await page.waitForSelector('html[data-text-size]');
     await page.locator('summary').click();
+    await page.getByRole('link', { name: 'VOICEVOX Nemo' }).waitFor();
     await button(page, '오프라인 발음 받기').click();
     await page.getByText('발음 저장 완료').waitFor({ timeout: 90000 });
     await page.context().setOffline(true);
@@ -151,6 +157,30 @@ test('저장한 발음은 오프라인에서 재생되고 학습 기록과 따�
     await page.getByText('0 / 147개 저장').waitFor();
     await button(page, '학습 홈').click();
     await button(page, '오답 복습하기').waitFor();
+});
+
+test('이전 발음은 자동으로 갱신하고, 실패하면 새 발음을 모두 받은 뒤에만 이전 저장본을 지운다', async (t) => {
+    const page = await open(t);
+    await page.evaluate(async () => {
+        const cache = await caches.open('sorsmea-kana-v1');
+        await cache.put('/kana/v1/i.mp3', new Response('이전 발음'));
+    });
+    await page.route('**/kana/v2/i.mp3', (route) => route.abort(), { times: 1 });
+    await page.reload();
+    await page.waitForSelector('html[data-text-size]');
+    await page.locator('summary').click();
+    await page.getByText(/저장 공간과 연결/).waitFor({ timeout: 30000 });
+    assert.equal(await page.evaluate(() => caches.has('sorsmea-kana-v1')), true);
+    await button(page, '이어서 받기').click();
+    await page.getByText('발음 저장 완료').waitFor({ timeout: 90000 });
+    await page.waitForFunction(async () => !(await caches.has('sorsmea-kana-v1')));
+    const saved = await page.evaluate(async () => {
+        const cache = await caches.open('sorsmea-kana-v2');
+        const response = await cache.match('/kana/v2/i.mp3');
+        return [(await cache.keys()).length, response?.headers.get('content-type')];
+    });
+    assert.equal(saved[0], 147);
+    assert.match(saved[1], /^audio\//);
 });
 
 test('다른 탭에서 자유 퀴즈를 풀어도 커리큘럼의 이어하기와 오답을 보존한다', async (t) => {
@@ -176,7 +206,7 @@ test('듣기 로딩 도중 화면을 가려도 돌아와서 다시 들을 수 �
         release = resolve;
     });
     await page.route(
-        '**/kana/v1/*.mp3',
+        '**/kana/v2/*.mp3',
         async (route) => {
             await delayed;
             await route.continue();
@@ -186,7 +216,7 @@ test('듣기 로딩 도중 화면을 가려도 돌아와서 다시 들을 수 �
     await button(page, '헷갈리는 글자').click();
     await page.getByLabel('유형').selectOption('듣기');
     await button(page, '퀴즈 시작').click();
-    const request = page.waitForRequest('**/kana/v1/*.mp3');
+    const request = page.waitForRequest('**/kana/v2/*.mp3');
     await button(page, '문제 듣기').click();
     await request;
     await page.evaluate(() => {

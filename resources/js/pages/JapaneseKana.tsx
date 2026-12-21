@@ -156,10 +156,14 @@ export default function JapaneseKana({ tool }: ToolProps) {
                             <summary>
                                 <Settings size={20} /> 발음 저장과 학습 기록
                             </summary>
-                            <p>인터넷 없이 발음을 들으려면 음성을 따로 받아 주세요. 약 0.8 MB예요.</p>
+                            <p>
+                                {download.updating
+                                    ? '인터넷에 연결되면 저장한 발음을 새 음성으로 업데이트해요. 약 1.3 MB예요.'
+                                    : '인터넷 없이 발음을 들으려면 음성을 따로 받아 주세요. 약 1.3 MB예요.'}
+                            </p>
                             <div className={s.buttons}>
                                 {!ready && (
-                                    <Button isDisabled={download.busy} onPress={() => void download.change(false)}>
+                                    <Button isDisabled={download.busy} onPress={() => void download.sync('download')}>
                                         <Download />
                                         {download.busy
                                             ? '저장 중'
@@ -168,8 +172,8 @@ export default function JapaneseKana({ tool }: ToolProps) {
                                               : '오프라인 발음 받기'}
                                     </Button>
                                 )}
-                                {download.count > 0 && (
-                                    <Button isDisabled={download.busy} onPress={() => void download.change(true)}>
+                                {(download.count > 0 || download.updating) && (
+                                    <Button isDisabled={download.busy} onPress={() => void download.sync('remove')}>
                                         저장한 발음 삭제
                                     </Button>
                                 )}
@@ -202,9 +206,8 @@ export default function JapaneseKana({ tool }: ToolProps) {
                             )}
                             <p>
                                 <small>
-                                    일본어 합성 음성 · Open JTalk, <a href="/kana/NOTICE.txt">HTS Voice Mei</a> ©
-                                    2009–2013 Nagoya Institute of Technology · 음량 및 여백 조정 ·{' '}
-                                    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>
+                                    일본어 합성 음성 · <a href="/kana/NOTICE.txt">VOICEVOX Nemo</a> 여성 1 ·{' '}
+                                    <a href="https://voicevox.hiroshiba.jp/nemo/term/">음성 이용 약관</a>
                                 </small>
                             </p>
                         </details>

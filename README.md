@@ -15,4 +15,4 @@ Sorsmea는 날짜 계산기, 글자 수 세기, 타이머, 랜덤 뽑기 등을 
 
 [기획과 완료 기준](KANA_LEARNING.md)에 따라 학습 기록은 현재 브라우저에만 저장합니다. 학습 자료와 예시는 [국제교류기금 가나 자료](https://www.irodori.jpf.go.jp/assets/data/Kana_all.pdf)와 대조합니다.
 
-일본어 발음은 Open JTalk와 HTS Voice “Mei (Normal)”으로 합성한 뒤 여백과 음량을 조절한 MP3입니다. © 2009–2013 Nagoya Institute of Technology, [MMDAgent](https://www.mmdagent.jp/) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [음성 고지](public/kana/NOTICE.txt)
+일본어 발음 147개는 [VOICEVOX Nemo](https://voicevox.hiroshiba.jp/nemo/) 여성 1로 합성했습니다. 단독 글자는 모음 길이를 조절하고 낱말은 0.91배속으로 읽습니다. 이전 발음을 저장한 브라우저에서는 인터넷에 연결해 학습 화면을 열면 새 발음으로 업데이트합니다. [음성 고지](public/kana/NOTICE.txt) · [이용 약관](https://voicevox.hiroshiba.jp/nemo/term/)

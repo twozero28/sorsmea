@@ -1,7 +1,10 @@
-Japanese audio for Sorsmea, synthesized with Open JTalk (pyopenjtalk-plus),
-trimmed, level-adjusted and encoded to MP3 at 24 kHz.
-HTS Voice "Mei (Normal)" released by MMDAgent Project Team
-Copyright (c) 2009-2013 Nagoya Institute of Technology, Department of Computer Science
-https://www.mmdagent.jp/
-Creative Commons Attribution 3.0
-https://creativecommons.org/licenses/by/3.0/
+일본어 합성 음성 · VOICEVOX Nemo 女声1（ノーマル）
+https://voicevox.hiroshiba.jp/nemo/
+
+VOICEVOX Nemo Core 0.15.0의 여성 1 목소리로 발음을 합성했습니다.
+글자별 발음 길이와 낱말의 읽기 속도, 앞뒤 여백과 음량을 조절했습니다.
+MP3 · 24 kHz · 112 kbps
+
+음성을 이용할 때는 VOICEVOX Nemo를 사용했다고 표시하고 이용 약관을 지켜 주세요.
+https://voicevox.hiroshiba.jp/nemo/term/
+https://voicevox.hiroshiba.jp/term/

@@ -29,8 +29,8 @@ void test('문자표의 단계별 수량과 읽기 자료 및 오프라인 음�
         if (item.stage === '장음' || item.stage === '촉음') assert.ok(beats[item.glyph].every((n) => item.glyph[n]));
         files.add(item.sound + '.mp3');
     }
-    assert.deepEqual(new Set(readdirSync('public/kana/v1')), files);
-    for (const file of files) assert.ok(statSync('public/kana/v1/' + file).size > 1000);
+    assert.deepEqual(new Set(readdirSync('public/kana/v2')), files);
+    for (const file of files) assert.ok(statSync('public/kana/v2/' + file).size > 1000);
 });
 
 void test('각 행은 소개한 범위에서만 출제하고 모든 문제에 정답이 하나씩 있다', () => {
