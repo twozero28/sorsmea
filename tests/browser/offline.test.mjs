@@ -454,7 +454,10 @@ test('기록 삭제 실패와 손상된 사진 선택 후에도 이전 작업을
 test('업데이트 실패와 대기 상태를 구분하고 새 버전이 활성화될 때까지 기존 화면을 유지한다', async (t) => {
     const home = await (await fetch(baseURL)).text();
     if (home.includes('@vite/client')) return t.skip('운영용 빌드에서 실행합니다.');
-    const worker = await (await fetch(baseURL + '/sw.js')).text();
+    const entry = home.match(/\/build\/assets\/app-[\w.-]+\.js/)?.[0];
+    assert.ok(entry);
+    const worker = await (await fetch(baseURL + '/sw.js?app=' + encodeURIComponent(entry))).text();
+    assert.ok(worker.includes(entry), '서비스 워커와 홈의 앱 스크립트가 일치해야 한다');
     const scripts = [...new Set(Array.from(worker.matchAll(/\/build\/assets\/([\w.-]+\.js)"/g), (match) => match[1]))];
     function versioned(source, version) {
         for (const name of scripts) source = source.replaceAll(name, name.replace(/\.js$/, '-test-' + version + '.js'));
@@ -467,13 +470,18 @@ test('업데이트 실패와 대기 상태를 구분하고 새 버전이 활성�
     const files = new Map();
     const server = createServer(async (req, res) => {
         try {
-            const path = new URL(req.url, baseURL).pathname;
+            const url = new URL(req.url, baseURL);
+            const path = url.pathname;
             if ((interrupted && path === '/icon-512.png') || path === '/tools/timer') {
                 res.writeHead(503).end();
                 return;
             }
             if (path === '/' || path === '/sw.js') {
                 const script = path === '/sw.js';
+                if (script && url.searchParams.get('app') !== versioned(entry, revision)) {
+                    res.writeHead(409).end();
+                    return;
+                }
                 res.writeHead(200, { 'Content-Type': script ? 'text/javascript' : 'text/html; charset=utf-8' });
                 const source = script ? worker.replace(/"version":"\w+"/, '"version":"test-' + revision + '"') : home;
                 res.end(versioned(source, revision));

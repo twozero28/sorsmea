@@ -30,7 +30,9 @@ async function prepare(): Promise<State> {
     );
     if (!script) return 'error';
     const path = new URL(script.src).pathname;
-    const registration = await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
+    // CDN에서도 현재 앱과 같은 빌드의 서비스 워커를 받도록 캐시 주소를 구분한다.
+    const workerUrl = '/sw.js?app=' + encodeURIComponent(path);
+    const registration = await navigator.serviceWorker.register(workerUrl, { updateViaCache: 'none' });
     if (registration.active) {
         const status = await check(registration.active, path);
         if (status !== 'mismatch') return status;

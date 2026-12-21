@@ -41,7 +41,7 @@ SSR 서버는 `127.0.0.1:13714`에서만 연결을 받습니다. 서버를 실�
 
 ## 오프라인과 날짜 자료
 
-운영용 빌드에서 [생성 스크립트](scripts/offline.mjs)가 빌드 목록과 [서비스 워커](resources/offline.js)를 합쳐 `public/sw.js`를 만듭니다. 이 파일은 Git에서 제외하고 [배포 패키지](deploy/package.sh)에 포함합니다. 공개 파일과 도구 목록만 캐시합니다. 서버가 보낸 HTML이나 세션 정보는 저장하지 않습니다.
+운영용 빌드에서 [생성 스크립트](scripts/offline.mjs)가 빌드 목록과 [서비스 워커](resources/offline.js)를 합쳐 `public/sw.js`를 만듭니다. 이 파일은 Git에서 제외하고 [배포 패키지](deploy/package.sh)에 포함합니다. 앱 스크립트 경로를 `/sw.js`의 `app` 쿼리로 전달하므로 CDN 캐시 키에 이 쿼리를 포함합니다. 공개 파일과 도구 목록만 캐시합니다. 서버가 보낸 HTML이나 세션 정보는 저장하지 않습니다.
 
 - 운영용 빌드를 띄운 뒤 `mise exec -- pnpm run test:browser`로 [오프라인 동작](tests/browser/offline.test.mjs)과 [접근성](tests/browser/accessibility.test.mjs)을 검사합니다. 개발용 Vite 서버에서는 오프라인 검사를 건너뜁니다. 검증용 브라우저 프로필을 분리하면 개발 서버와 캐시가 섞이지 않습니다.
 - 공휴일이 추가되거나 변경되면 `@hyunbinseo/holidays-kr`의 연도별 자료를 확인하고 pnpm으로 갱신합니다. [영업일 계산](resources/js/date-calculator/business.ts)의 적용 범위와 기준일, README와 경계일 테스트를 함께 갱신합니다. 현재 자료 기준일은 2026년 9월 11일입니다.
