@@ -7,11 +7,13 @@ export { linkSales } from './link-sales.mjs';
 
 const xml = new XMLParser({ parseTagValue: false, processEntities: false });
 const pad = (n) => String(n).padStart(2, '0');
-export function parseSales(source, region, month) {
+export function parseSales(source, region, month, page = 1) {
     if (XMLValidator.validate(source) !== true) throw Error('실거래가 응답이 완전하지 않습니다.');
     const data = xml.parse(source).response;
     if (!/^0+$/.test(data?.header?.resultCode) || !/^\d+$/.test(data?.body?.totalCount))
         throw Error('국토부 응답 오류. 서비스 키와 호출 한도를 확인하세요.');
+    if (data.body.pageNo !== undefined && Number(data.body.pageNo) !== page)
+        throw Error('실거래가 응답의 페이지 번호가 요청과 다릅니다.');
     const sales = [];
     const items = [data.body.items?.item ?? []].flat();
     for (const row of items) {
@@ -58,7 +60,7 @@ async function districtSales(key, region, month) {
             { signal: AbortSignal.timeout(45000) },
         );
         if (!response.ok) throw Error('실거래가 요청 실패 ' + response.status);
-        const parsed = parseSales(await response.text(), region, month);
+        const parsed = parseSales(await response.text(), region, month, page);
         total ??= parsed.total;
         received += parsed.count;
         if (total !== parsed.total || received > total || (!parsed.count && received < total))
@@ -117,6 +119,11 @@ export function latestByArea(history) {
     return history.filter(({ area, date }) => last.get(area) === date);
 }
 
+export function salesFileMonth(file, districts) {
+    if (!districts.has(file.slice(0, 5))) return;
+    return /^\d{5}-(\d{4}(?:0[1-9]|1[012]))\.json$/.exec(file)?.[1];
+}
+
 export async function historiesFor(dir, buildings) {
     const entries = await readdir(dir + '/sales').catch((error) => {
         if (error.code !== 'ENOENT') throw error;
@@ -124,7 +131,7 @@ export async function historiesFor(dir, buildings) {
     });
     if (entries.includes('pending.json')) throw Error('중단된 실거래가 수집을 먼저 마쳐 주세요.');
     const expected = districtsFor(buildings);
-    const files = entries.filter((f) => expected.has(f.slice(0, 5)) && /^\d{5}-\d{6}\.json$/.test(f)).sort();
+    const files = entries.filter((file) => salesFileMonth(file, expected)).sort();
     const counts = new Map();
     let checked = '';
     const matcher = saleMatcher(buildings);

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -30,7 +30,7 @@ void test('중단 뒤 복귀하면 빠진 계약월과 첫 누락 회차의 정�
     assert.deepEqual(window('2028-05-05'), { from: '202612', to: '202805' });
 });
 
-void test('최초 매매 수집이 실패해도 환경 추천을 제공하고 키 없이 다음 분기까지 갱신한다', async (t) => {
+function scheduledCatalog(t) {
     const dir = mkdtempSync(join(tmpdir(), 'sorsmea-first-'));
     const db = openCatalog(':memory:');
     t.after(() => {
@@ -63,6 +63,11 @@ void test('최초 매매 수집이 실패해도 환경 추천을 제공하고 �
         name: '봄',
         location: [127, 37],
     }));
+    return { dir, db, buildings };
+}
+
+void test('최초 매매 수집이 실패해도 환경 추천을 제공하고 키 없이 다음 분기까지 갱신한다', async (t) => {
+    const { dir, db, buildings } = scheduledCatalog(t);
     let now = new Date('2027-01-05');
     let downloads = 0;
     const run = (key) =>
@@ -92,25 +97,112 @@ void test('최초 매매 수집이 실패해도 환경 추천을 제공하고 �
     assert.equal(downloads, 2);
 });
 
+function emptySales() {
+    return new Response(
+        '<response><header><resultCode>000</resultCode></header><body><totalCount>0</totalCount></body></response>',
+    );
+}
+
+void test('첫 매매 수집 실패 후 장기 중단되어도 이전 작업과 새 기간 사이에 빈 계약월을 남기지 않는다', async (t) => {
+    const { dir, db, buildings } = scheduledCatalog(t);
+    const run = (date) =>
+        scheduledUpdate(db, dir, 'test', () => ({ environment: { downloaded: date }, buildings }), new Date(date));
+    const months = [];
+    let offline = true;
+    t.mock.method(globalThis, 'fetch', async (url) => {
+        if (offline) return new Response('', { status: 503 });
+        months.push(new URL(url).searchParams.get('DEAL_YMD'));
+        return emptySales();
+    });
+    await assert.rejects(run('2027-03-05'), /503/);
+    offline = false;
+    const { sales } = await run('2027-09-05');
+    assert.deepEqual(
+        months.sort((a, b) => a.localeCompare(b)),
+        Array.from({ length: 9 }, (_, i) => String(202701 + i)),
+    );
+    assert.equal(sales.months, 9);
+    assert.equal(sales.partialMonths, 0);
+});
+
+void test('수집이 중단된 채 키가 없어지면 공개한 거래만 유지하고 환경을 갱신한다', async (t) => {
+    const { dir, db, buildings } = scheduledCatalog(t);
+    const sale = { date: '2027-03-01', price: 42000, area: 84 };
+    const published = { from: '202703', to: '202703', months: 1, districts: 1, checked: '2027-03-05' };
+    await updateCatalog(db, () => ({
+        sources: {
+            environment: { downloaded: '2027-03-05' },
+            total: buildings.length,
+            located: buildings.length,
+            priced: 1,
+            sales: published,
+        },
+        buildings,
+        histories: new Map([['0', [sale]]]),
+    }));
+    const folder = join(dir, 'sales');
+    mkdirSync(folder);
+    const pending = JSON.stringify({ from: '202702', to: '202704', resume: false });
+    writeFileSync(join(folder, 'pending.json'), pending);
+    writeFileSync(join(folder, '11110-202703.json'), JSON.stringify({ checked: '2027-04-05', sales: [] }));
+
+    const now = new Date('2027-07-05');
+    buildings[0].park = '새 공원';
+    const next = await scheduledUpdate(
+        db,
+        dir,
+        undefined,
+        () => ({ environment: { downloaded: now.toISOString() }, buildings }),
+        now,
+    );
+    assert.deepEqual(next.sales, published);
+    assert.equal(next.priced, 1);
+    const row = db
+        .prepare("SELECT summary, history FROM apartment_buildings WHERE code='0' ORDER BY revision DESC LIMIT 1")
+        .get();
+    assert.equal(JSON.parse(row.summary).park, '새 공원');
+    assert.deepEqual(JSON.parse(row.summary).latest, [sale]);
+    assert.deepEqual(JSON.parse(row.history), [sale]);
+    assert.equal(readFileSync(join(folder, 'pending.json'), 'utf8'), pending);
+});
+
+void test('초기 수집 재개와 정정 기간이 같아도 이전 회차의 파일은 다시 확인한다', async (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'sorsmea-correction-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const path = join(dir, 'sales');
+    mkdirSync(path);
+    const range = { from: '202307', to: '202309' };
+    writeFileSync(join(path, 'pending.json'), JSON.stringify({ ...range, resume: true }));
+    for (const month of ['202307', '202308']) {
+        writeFileSync(join(path, '11110-' + month + '.json'), JSON.stringify({ checked: '2023-08-01', sales: [] }));
+    }
+    const months = [];
+    t.mock.method(globalThis, 'fetch', async (url) => {
+        months.push(new URL(url).searchParams.get('DEAL_YMD'));
+        return emptySales();
+    });
+    await syncSales(dir, [{ parcel: '1111010100100090002' }], 'test', range);
+    assert.deepEqual(months, ['202309', '202308', '202307']);
+});
+
 void test('초기 수집을 재개할 때는 이미 받은 지역을 재사용하고 최근 계약월은 정정한다', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'sorsmea-resume-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const path = join(dir, 'sales');
     mkdirSync(path);
     const old = JSON.stringify({ checked: '2020-01-01', sales: [] });
+    writeFileSync(join(path, '11110-202306.json'), old);
     writeFileSync(join(path, '11110-202307.json'), old);
     writeFileSync(join(path, '11110-202309.json'), old);
     writeFileSync(join(path, '11110-202312.json'), old);
-    writeFileSync(join(path, 'pending.json'), JSON.stringify({ from: '202307', to: '202309', resume: true }));
+    writeFileSync(join(path, 'pending.json'), JSON.stringify({ from: '202306', to: '202309', resume: true }));
     const months = [];
     t.mock.method(globalThis, 'fetch', async (url) => {
         months.push(new URL(url).searchParams.get('DEAL_YMD'));
-        return new Response(
-            '<response><header><resultCode>000</resultCode></header><body><totalCount>0</totalCount></body></response>',
-        );
+        return emptySales();
     });
     await syncSales(dir, [{ parcel: '1111010100100090002' }], 'test', { from: '202307', to: '202312' });
-    assert.deepEqual(months, ['202308', '202312', '202311', '202310', '202309']);
+    assert.deepEqual(months, ['202308', '202312', '202311', '202310', '202309', '202307']);
 });
 
 void test('갱신 중에도 이전 순위를 제공하고 실패한 버전은 공개하지 않는다', async (t) => {

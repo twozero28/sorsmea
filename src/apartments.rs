@@ -160,7 +160,9 @@ async fn load_buildings(id: i64, stamp: &str, pinned: bool) -> laravel::Result<V
         let mut b: Building =
             serde_json::from_str(&r.try_get::<String>("summary")?).map_err(|_| laravel::abort(503))?;
         let mut terms = std::mem::take(&mut b.aliases);
+        terms.extend(road_address(&b.address, &b.road));
         if let Some(full) = full_address(&b.address) {
+            terms.extend(road_address(&full, &b.road));
             terms.push(full);
         }
         b.keywords = [&b.name, &b.address, &b.road]
@@ -173,6 +175,22 @@ async fn load_buildings(id: i64, stamp: &str, pinned: bool) -> laravel::Result<V
         buildings.push(b);
     }
     Ok(buildings)
+}
+
+// 지번 주소에서 시도·시군구·읍면까지만 남긴다. 도로명 없이 건물번호만 있는 원본은 제외한다.
+fn road_address(address: &str, road: &str) -> Option<String> {
+    if !road.chars().any(char::is_alphabetic) {
+        return None;
+    }
+    let mut parts = address.split_whitespace();
+    let mut full = parts.next()?.to_owned();
+    for part in parts.take_while(|part| part.ends_with(['시', '군', '구', '읍', '면'])) {
+        full.push(' ');
+        full.push_str(part);
+    }
+    full.push(' ');
+    full.push_str(road);
+    Some(full)
 }
 
 // 한국부동산원 주소의 '부천원미구'도 '부천시 원미구'로 찾을 수 있게 한다.

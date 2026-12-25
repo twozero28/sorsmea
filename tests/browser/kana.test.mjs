@@ -63,6 +63,21 @@ async function inspect(page) {
     assert.deepEqual(issues, []);
 }
 
+void test('실력 확인에서 첫 묶음을 다시 푼 뒤에도 다음 열 글자로 넘어간다', async (t) => {
+    const page = await open(t);
+    await button(page, '실력 확인').click();
+    await page.getByLabel('유형').selectOption('읽기');
+    await button(page, '퀴즈 시작').click();
+    for (const action of ['다시 하기', '다음 10개']) {
+        for (let i = 1; i <= 10; i++) {
+            await button(page, '모르겠어요').click();
+            await button(page, i === 10 ? '결과 보기' : '계속하기').click();
+        }
+        await button(page, action).click();
+    }
+    await button(page, '모르겠어요').waitFor();
+});
+
 void test('あ행에서 오답 직후 이어하기, 키보드 진행, 마지막 복습과 기록 초기화', async (t) => {
     const page = await open(t);
     await button(page, '소리 없이 연습').click();

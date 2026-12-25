@@ -1,9 +1,21 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { Button, Input, Label, TextField } from 'react-aria-components';
-import { ArrowRight, ArrowLeft, Compass, MapPin, RotateCcw, Search, Trophy } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Button } from 'react-aria-components';
+import {
+    ArrowRight,
+    ArrowLeft,
+    Compass,
+    MapPin,
+    Check,
+    Triangle,
+    ChevronDown,
+    Search,
+    Crown,
+    Medal,
+} from 'lucide-react';
 import { type Answer, type Preference, model, profile } from './adaptive';
-import { describe, dimensions, facts, money, oldSale } from './describe';
+import { describe, dimensions, facts, matchReason, money, oldSale } from './describe';
 import { jumpToSection } from '../layouts/SiteLayout';
+import ApartmentSearch, { type Filters } from './Filters';
 import s from './Match.module.css';
 
 interface Sale {
@@ -49,7 +61,6 @@ interface Ranking {
     };
     items: Building[];
 }
-type Filters = Record<string, string | number>;
 
 function LatestPrice({ sales, today }: { sales: Sale[]; today: string }) {
     // 서버가 필터에 맞는 면적별 최근 거래를 계약일 내림차순으로 보내 준다.
@@ -139,68 +150,86 @@ function History({ code, revision, today, refresh }: HistoryProps) {
     );
 }
 
+function NationalRank({ rank }: { rank: number | null }) {
+    if (rank === null) return <strong className={s.rank}>순위 보류</strong>;
+    const Icon = rank === 1 ? Crown : rank <= 3 ? Medal : null;
+    return (
+        <strong className={s.rank} data-rank={rank} data-top-ten={rank <= 10 || undefined}>
+            {Icon && <Icon size="1.15em" aria-hidden />}
+            전국 {rank.toLocaleString('ko-KR')}위
+        </strong>
+    );
+}
+
 function Apartment({
     b,
-    position,
     preferences,
     revision,
     today,
     refresh,
 }: Omit<HistoryProps, 'code'> & {
     b: Building;
-    position: number;
     preferences: Preference[];
 }) {
     const known = b.fit.flatMap((fit, i) => (fit === null ? [] : [{ i, fit, weight: preferences[i].weight }]));
     const best = known.filter(({ fit }) => fit >= 75).sort((a, c) => c.fit * c.weight - a.fit * a.weight)[0];
     const weak = known.toSorted((a, c) => (100 - c.fit) * c.weight - (100 - a.fit) * a.weight)[0];
     const reason = (i: number) => facts(i, b.facts[i], b.park);
+    function highlight(i: number, good: boolean) {
+        const value = b.facts[i];
+        if (value === null) return null;
+        const Icon = good ? Check : Triangle;
+        return (
+            <p className={s.highlight} data-good={good}>
+                <Icon aria-label={good ? '잘 맞아요' : '참고하세요'} role="img" size={good ? 21 : 17} />
+                <span>
+                    {matchReason(i, value, preferences[i].target, good)}
+                    <small>{reason(i)}</small>
+                </span>
+            </p>
+        );
+    }
     return (
         <li className={s.apartment}>
-            <div>
-                <strong className={s.accent}>
-                    {b.rank ? (
-                        <>
-                            {position !== b.rank && '결과 ' + position.toLocaleString() + '위 · '}
-                            전국 {b.rank.toLocaleString()}위
-                        </>
-                    ) : (
-                        '순위 산정 보류'
-                    )}
-                </strong>
-                <h3>{b.name}</h3>
-                <LatestPrice sales={b.latest} today={today} />
-                <div className={s.meta}>
-                    {b.address}
-                    {b.year ? ' · ' + b.year + '년 사용승인' : ''}
+            <div className={s.overview}>
+                <NationalRank rank={b.rank} />
+                <div>
+                    <h3>{b.name}</h3>
+                    <div className={s.meta}>{b.address}</div>
+                </div>
+                {b.score !== null && (
+                    <div className={s.score}>
+                        <span>나와의 궁합</span>
+                        <strong>
+                            {b.score}
+                            <span>점</span>
+                        </strong>
+                    </div>
+                )}
+                <div className={s.pricing}>
+                    <LatestPrice sales={b.latest} today={today} />
+                    {b.year && <div className={s.meta}>{b.year}년 사용승인</div>}
                 </div>
             </div>
-            <div className={s.score}>
-                {b.rank && <strong>궁합 {b.score}점</strong>}
-                <span>자료 충실도 {b.coverage}%</span>
-            </div>
             <div className={s.details}>
-                {b.rank && best && (
-                    <p>
-                        잘 맞는 조건 · {dimensions[best.i]} ({reason(best.i)})
-                    </p>
-                )}
+                {b.rank && best && highlight(best.i, true)}
+                {b.rank && weak && weak.fit < 75 && highlight(weak.i, false)}
                 {!b.rank && (
                     <p>
                         {b.location
-                            ? '중요한 환경 자료를 확인하지 못했어요. 미확인 항목은 ' +
-                              dimensions.filter((_, i) => b.facts[i] === null).join(', ') +
-                              '입니다.'
-                            : '단지 좌표를 확인할 수 없어 주변 환경을 비교하지 못했어요.'}
+                            ? '주변 환경을 충분히 확인할 수 없어 순위에서 제외했어요.'
+                            : '단지 위치를 확인할 수 없어 주변 환경을 비교하지 못했어요.'}
                     </p>
                 )}
-                {b.rank && weak && weak.fit < 75 && (
-                    <p>
-                        아쉬운 조건 · {dimensions[weak.i]} ({reason(weak.i)})
-                    </p>
+                {b.location && b.coverage < 100 && (
+                    <small>확인하지 못한 조건 · {dimensions.filter((_, i) => b.facts[i] === null).join(', ')}</small>
                 )}
                 <details>
-                    <summary>주변 환경과 거래 내역</summary>
+                    <summary>
+                        {b.latest.length ? '주변 환경과 실거래 내역 보기' : '주변 환경 보기'}{' '}
+                        <ChevronDown size={20} aria-hidden />
+                    </summary>
+                    <small>중요도를 기준으로 원하는 조건의 {b.coverage}%를 확인했어요.</small>
                     <a
                         href={'https://map.naver.com/p/search/' + encodeURIComponent(b.address)}
                         target="_blank"
@@ -230,133 +259,20 @@ function Apartment({
     );
 }
 
-function FiltersForm({
-    regions,
-    priced,
-    apply,
-}: {
-    regions: string[];
-    priced: boolean;
-    apply: (filters: Filters) => void;
-}) {
-    const [error, setError] = useState('');
-    function submit(e: FormEvent<HTMLFormElement>) {
-        e.preventDefault();
-        const fields = new FormData(e.currentTarget);
-        const values: Filters = {};
-        for (const [key, value] of fields) {
-            if (typeof value !== 'string') continue;
-            const text = value.trim();
-            if (!text) continue;
-            if (key === 'query' || key === 'region') {
-                values[key] = text;
-                continue;
-            }
-            const valid = key.endsWith('year')
-                ? /^[1-9]\d{3}$/
-                : key.endsWith('area')
-                  ? /^\d{1,4}(\.\d{1,4})?$/
-                  : /^\d{1,9}$/;
-            if (!valid.test(text)) {
-                setError('연도는 네 자리, 면적은 소수점 넷째 자리까지, 금액은 9자리 이내의 정수로 입력해 주세요.');
-                return;
-            }
-            values[key] = Number(text);
-        }
-        for (const field of ['area', 'price', 'year']) {
-            if (values['min_' + field] > values['max_' + field]) {
-                setError('최솟값을 최댓값 이하로 입력해 주세요.');
-                return;
-            }
-        }
-        setError('');
-        apply(values);
-    }
-    return (
-        <form
-            id="apartment-search"
-            tabIndex={-1}
-            aria-label="단지 검색"
-            className={s.filters}
-            onSubmit={submit}
-            onReset={() => {
-                setError('');
-                apply({});
-            }}
-        >
-            <TextField name="query" maxLength={64}>
-                <Label>아파트 이름 또는 주소</Label>
-                <Input placeholder="단지명, 동네, 도로명" enterKeyHint="search" />
-            </TextField>
-            <label>
-                시도
-                <select name="region">
-                    <option value="">전국</option>
-                    {regions.map((r) => (
-                        <option key={r}>{r}</option>
-                    ))}
-                </select>
-            </label>
-            <details>
-                <summary>{priced ? '매매가 · 전용면적 · 사용승인 연도' : '사용승인 연도'}</summary>
-                <div className={s.ranges}>
-                    {[
-                        ['price', '매매가', '만 원'],
-                        ['area', '전용면적', '㎡'],
-                        ['year', '사용승인', '년'],
-                    ].map(([key, label, unit]) => (
-                        <fieldset key={key} disabled={!priced && key !== 'year'} hidden={!priced && key !== 'year'}>
-                            <legend>
-                                {label} ({unit})
-                            </legend>
-                            <Input
-                                aria-label={label + ' 최솟값'}
-                                inputMode={key === 'area' ? 'decimal' : 'numeric'}
-                                name={'min_' + key}
-                                placeholder="최소"
-                            />{' '}
-                            ~{' '}
-                            <Input
-                                aria-label={label + ' 최댓값'}
-                                inputMode={key === 'area' ? 'decimal' : 'numeric'}
-                                name={'max_' + key}
-                                placeholder="최대"
-                            />
-                        </fieldset>
-                    ))}
-                </div>
-                {priced && (
-                    <small>면적별 마지막 매매 중 가격과 면적을 동시에 만족하는 거래가 있는 단지만 보여 드려요.</small>
-                )}
-            </details>
-            <div className={s.row}>
-                <Button type="submit" className={s.primary}>
-                    <Search aria-hidden />
-                    검색하기
-                </Button>
-                <Button type="reset">
-                    <RotateCcw aria-hidden />
-                    초기화
-                </Button>
-            </div>
-            {error && <p role="alert">{error}</p>}
-        </form>
-    );
-}
-
 interface RequestState {
     page: number;
     filters: Filters;
     revision?: number;
-    refresh?: boolean;
 }
 export default function Results({ answers, children }: { answers: Answer[]; children: ReactNode }) {
     const preferences = useMemo(() => profile(answers), [answers]);
     const [request, setRequest] = useState<RequestState>({ page: 1, filters: {} });
     const [result, setResult] = useState<Ranking>();
     const [error, setError] = useState('');
+    const [expired, setExpired] = useState(false);
+    const [first, setFirst] = useState<Building>();
     const [loading, setLoading] = useState(true);
-    const heading = useRef<HTMLHeadingElement>(null);
+    const heading = useRef<HTMLDivElement>(null);
     const { title, story } = describe(preferences, answers);
     useEffect(() => {
         const controller = new AbortController();
@@ -375,24 +291,23 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
                     signal: controller.signal,
                 });
                 if (!response.ok) {
-                    if (!controller.signal.aborted)
-                        setError(
-                            response.status === 409
-                                ? '자료가 바뀌었어요. 새 자료로 다시 계산해 주세요.'
-                                : response.status === 503
-                                  ? '단지 자료를 준비 중이에요. 잠시 후 다시 시도해 주세요.'
-                                  : '검색 조건을 확인한 뒤 다시 시도해 주세요.',
-                        );
+                    if (controller.signal.aborted) return;
+                    setExpired(response.status === 409);
+                    setError(
+                        response.status === 409
+                            ? '자료가 바뀌었어요. 새 자료로 다시 계산해 주세요.'
+                            : response.status === 503
+                              ? '단지 자료를 준비 중이에요. 잠시 후 다시 시도해 주세요.'
+                              : '검색 조건을 확인한 뒤 다시 시도해 주세요.',
+                    );
                     return;
                 }
                 const data = (await response.json()) as Ranking;
                 if (controller.signal.aborted) return;
                 setResult(data);
-                if (request.revision || request.refresh)
-                    requestAnimationFrame(() => {
-                        heading.current?.focus({ preventScroll: true });
-                        heading.current?.scrollIntoView({ block: 'start' });
-                    });
+                if (!Object.keys(request.filters).length && request.page === 1)
+                    setFirst(data.items[0]?.rank === 1 ? data.items[0] : undefined);
+                else if (!request.revision) setFirst(undefined);
             } catch {
                 if (!controller.signal.aborted)
                     setError('연결을 확인하고 다시 시도해 주세요. 답변은 그대로 남아 있어요.');
@@ -404,14 +319,23 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
         return () => controller.abort();
     }, [request, preferences]);
 
-    function search(filters: Filters, page = 1, fresh = false) {
+    function run(next: RequestState) {
         setLoading(true);
         setError('');
-        setRequest({ filters, page, revision: fresh ? undefined : result?.revision, refresh: fresh });
+        setExpired(false);
+        setRequest(next);
     }
-    const refresh = () => search(request.filters, 1, true);
+
+    function move(page: number) {
+        // 사용자가 페이지를 바꾼 순간에만 이동한다. 응답을 기다리는 동안의 새 입력은 건드리지 않는다.
+        heading.current?.focus({ preventScroll: true });
+        heading.current?.scrollIntoView({ block: 'start' });
+        run({ page, filters: request.filters, revision: result?.revision });
+    }
+
+    const refresh = () => run({ page: 1, filters: request.filters });
     const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
-    const first = !loading && !error && result?.items[0]?.rank === 1 ? result.items[0] : null;
+
     return (
         <>
             <div className={s.intro}>
@@ -426,7 +350,7 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
                 {first && (
                     <div className={s.destination}>
                         <h3>
-                            <Trophy aria-hidden size={22} /> 전국 1위 · {first.name}
+                            <NationalRank rank={first.rank} /> · {first.name}
                         </h3>
                         <LatestPrice sales={first.latest} today={today} />
                         <span>{first.address}</span>
@@ -446,46 +370,41 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
                     <p className={s.meta}>
                         전국 {result.sources.total.toLocaleString()}개 단지 중 {result.ranked.toLocaleString()}개 비교
                     </p>
-                    {result.sources.sales && (
+                    {!!result.sources.sales?.partialMonths && (
                         <p className={s.meta}>
-                            매매 계약월 {result.sources.sales.from}~{result.sources.sales.to} 중{' '}
-                            {result.sources.sales.months}개월 · {result.sources.sales.districts}개 시군구 · 최근 수집{' '}
-                            {result.sources.sales.checked}
-                            {!!result.sources.sales.partialMonths && (
-                                <span>
-                                    {' '}
-                                    · 이 중 {result.sources.sales.partialMonths}개월은 일부 지역 자료만 있어요.
-                                </span>
-                            )}
+                            실거래 자료 중 {result.sources.sales.partialMonths}개월은 일부 지역만 포함해요.
                         </p>
                     )}
                     {!result.sources.priced && <p className={s.notice}>매매 자료는 아직 준비 중이에요.</p>}
-                    <FiltersForm
+                    <ApartmentSearch
+                        filters={request.filters}
                         priced={!!result.sources.priced}
                         regions={result.sources.regions}
-                        apply={(filters) => search(filters)}
+                        apply={(filters) => run({ page: 1, filters, revision: result.revision })}
                     />
                 </>
             )}
-            {loading && <p role="status">어울리는 단지를 찾고 있어요…</p>}
+            <div ref={heading} tabIndex={-1} className={s.heading} role="status" aria-live="polite">
+                {loading
+                    ? '어울리는 단지를 찾고 있어요…'
+                    : !error && result && <h3>검색 결과 {result.count.toLocaleString()}곳</h3>}
+            </div>
             {error && (
                 <div role="alert">
                     <p>{error}</p>
-                    <Button onPress={refresh}>다시 계산하기</Button>
+                    <Button onPress={expired ? refresh : () => run({ ...request })}>
+                        {expired || !result ? '다시 계산하기' : '다시 시도하기'}
+                    </Button>
                 </div>
             )}
             {result && !error && !loading && (
                 <>
-                    <h3 ref={heading} tabIndex={-1} className={s.heading} aria-live="polite">
-                        검색 결과 {result.count.toLocaleString()}곳
-                    </h3>
                     {result.count === 0 && <p>조건에 맞는 단지가 없어요. 검색어를 줄이거나 조건을 초기화해 보세요.</p>}
                     <ol className={s.list}>
-                        {result.items.map((b, i) => (
+                        {result.items.map((b) => (
                             <Apartment
                                 key={b.code}
                                 b={b}
-                                position={result.offset + i + 1}
                                 preferences={preferences}
                                 today={today}
                                 revision={result.revision}
@@ -501,10 +420,7 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
                     )}
                     {result.count > result.pageSize && (
                         <nav className={s.row} aria-label="순위 페이지">
-                            <Button
-                                isDisabled={!result.offset}
-                                onPress={() => search(request.filters, request.page - 1)}
-                            >
+                            <Button isDisabled={!result.offset} onPress={() => move(request.page - 1)}>
                                 <ArrowLeft aria-hidden />
                                 이전
                             </Button>
@@ -513,7 +429,7 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
                             </span>
                             <Button
                                 isDisabled={result.offset + result.pageSize >= result.count}
-                                onPress={() => search(request.filters, request.page + 1)}
+                                onPress={() => move(request.page + 1)}
                             >
                                 다음
                                 <ArrowRight aria-hidden />
@@ -525,9 +441,17 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
             <details className={s.sources}>
                 <summary>궁합 계산과 자료 출처</summary>
                 <p>
-                    원하는 환경과 단지 주변의 차이를 중요도에 따라 반영했어요. 자료 충실도는 내게 중요한 조건 중 확인한
-                    비중이에요. 80% 미만인 단지는 검색으로만 확인할 수 있어요. 궁합은 취향을 비교하는 재미용 점수예요.
+                    원하는 환경과 단지 주변의 차이를 중요도에 따라 반영했어요. 중요도를 기준으로 조건의 80% 이상을
+                    확인할 수 있을 때만 순위를 매겨요. 그 외 단지는 이름이나 주소로 검색할 수 있어요. 궁합은 취향을
+                    비교하는 재미용 점수예요.
                 </p>
+                {result?.sources.sales && (
+                    <p className={s.meta}>
+                        매매 계약월 {result.sources.sales.from}~{result.sources.sales.to} 중{' '}
+                        {result.sources.sales.months}개월 · {result.sources.sales.districts}개 시군구 · 최근 수집{' '}
+                        {result.sources.sales.checked}
+                    </p>
+                )}
                 {result?.sources.environment && (
                     <ul>
                         {Object.entries(result.sources.environment.files).map(([id, name]) => (

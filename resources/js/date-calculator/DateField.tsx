@@ -41,17 +41,27 @@ function subscribe(notify: () => void) {
 export default function DateField(props: Props) {
     const [partial, setPartial] = useState(false);
     const [focused, setFocused] = useState(false);
+    const [editingNative, setEditingNative] = useState(false);
     const native = useSyncExternalStore(
         subscribe,
         () => window.matchMedia(nativeQuery).matches,
         () => true,
     );
-    // 일부만 지운 날짜는 DatePicker 안에만 남아 있으므로 편집을 마친 뒤 입력기를 바꾼다.
-    if (native && !partial && !focused) return <NativeDateField {...props} />;
+    // 미완성 날짜는 각 입력기 내부에만 남으므로 편집을 마친 뒤에만 입력기를 바꾼다.
+    if (editingNative || (native && !partial && !focused))
+        return <NativeDateField {...props} onEditingChange={setEditingNative} />;
     return <DesktopDateField {...props} onPartialChange={setPartial} onFocusChange={setFocused} />;
 }
 
-function NativeDateField({ name, label, value, today, onChange, error }: Props) {
+function NativeDateField({
+    name,
+    label,
+    value,
+    today,
+    onChange,
+    error,
+    onEditingChange,
+}: Props & { onEditingChange: (editing: boolean) => void }) {
     const id = useId();
     return (
         <div className={styles.field} data-invalid={!!error || undefined}>
@@ -60,7 +70,10 @@ function NativeDateField({ name, label, value, today, onChange, error }: Props) 
                 <Button
                     className={styles.todayButton}
                     aria-label={'오늘 (' + label + ')'}
-                    onPress={() => onChange(today)}
+                    onPress={() => {
+                        onChange(today);
+                        onEditingChange(false);
+                    }}
                 >
                     오늘
                 </Button>
@@ -76,6 +89,8 @@ function NativeDateField({ name, label, value, today, onChange, error }: Props) 
                     aria-invalid={!!error}
                     aria-describedby={error ? id + '-error' : undefined}
                     value={value?.toString() ?? ''}
+                    onFocus={() => onEditingChange(true)}
+                    onBlur={({ currentTarget }) => onEditingChange(currentTarget.validity.badInput)}
                     onChange={({ currentTarget }) => {
                         const date = currentTarget.value;
                         onChange(date && currentTarget.validity.valid ? parseDate(date) : null);

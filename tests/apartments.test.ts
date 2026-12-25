@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { nextStep, profile, type Answer } from '../resources/js/apartments/adaptive.ts';
-import { describe, oldSale } from '../resources/js/apartments/describe.ts';
+import { describe, matchReason, oldSale } from '../resources/js/apartments/describe.ts';
 import { questions } from '../resources/js/apartments/questions.ts';
 
 function finish(seed: number, choose: (axis: number, index: number) => 1 | -1) {
@@ -66,4 +66,10 @@ void test('다른 성향이 상권 목표를 높여도 소수 모임을 고른 �
 void test('계약일로부터 한 해가 지난 날부터 오래된 거래로 안내한다', () => {
     assert.equal(oldSale('2025-12-25', '2026-12-24'), false);
     assert.equal(oldSale('2025-12-25', '2026-12-25'), true);
+});
+
+void test('상권이 기대보다 조용한 경우와 붐비는 경우를 구분해 안내한다', () => {
+    assert.match(matchReason(2, 973, 40, false), /번잡/);
+    assert.match(matchReason(2, 18, 80, false), /한산/);
+    assert.match(matchReason(2, 136, 40, true), /잘 맞아요/);
 });

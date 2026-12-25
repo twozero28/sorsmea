@@ -1,6 +1,6 @@
 import { Link, router } from '@inertiajs/react';
 import { ArrowLeft, ArrowUp, Bookmark, Sunrise } from 'lucide-react';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, type FocusEvent, type ReactNode } from 'react';
 import { ToggleButton } from 'react-aria-components';
 import valley from '../../images/valley.webp';
 import market from '../../images/market.webp';
@@ -25,19 +25,42 @@ function returnToList() {
     return false;
 }
 
+// 화면 폭이 바뀌어 조작이 숨겨지면 새 위치의 같은 조작으로 초점을 이어 준다.
+function preserveActionFocus({ currentTarget, relatedTarget }: FocusEvent<Element>) {
+    if (relatedTarget || currentTarget.getClientRects().length) return;
+    const selector = `[data-tool-action="${currentTarget.getAttribute('data-tool-action')}"]`;
+    const actions = document.querySelectorAll<HTMLElement>(selector);
+    for (const action of actions) {
+        if (action.getClientRects().length) action.focus();
+    }
+}
+
 export default function ToolLayout({ tool, dateLabel, description, children }: Props) {
     const { saved, toggle, volatile } = useBookmarks();
     useEffect(() => rememberTool(tool.slug), [tool.slug]);
     const bookmarked = saved.includes(tool.slug);
     const back = (
-        <Link href="/" onBefore={returnToList} aria-label="목록으로" title="목록으로">
+        <Link
+            href="/"
+            onBefore={returnToList}
+            data-tool-action="back"
+            onBlur={preserveActionFocus}
+            aria-label="목록으로"
+            title="목록으로"
+        >
             <ArrowLeft aria-hidden />
             <span>목록으로</span>
         </Link>
     );
     const action = bookmarked ? '보관 중' : '보관함에 저장';
     const bookmark = (
-        <ToggleButton isSelected={bookmarked} onChange={() => toggle(tool.slug)} aria-label={action}>
+        <ToggleButton
+            isSelected={bookmarked}
+            onChange={() => toggle(tool.slug)}
+            data-tool-action="bookmark"
+            onBlur={preserveActionFocus}
+            aria-label={action}
+        >
             <Bookmark aria-hidden fill={bookmarked ? 'currentColor' : 'none'} />
             <span>{action}</span>
         </ToggleButton>

@@ -113,7 +113,6 @@ export async function surroundings(dir, buildings) {
     const parks = new Nearby(),
         stops = new Nearby(),
         shops = new Nearby();
-    const districts = new Set();
     const header = JSON.parse(await readFile(dir + '/header.json', 'utf8'));
     let parkCount = 0;
     for (let i = 1; i <= Math.ceil(header.totalCount / 10000); i++) {
@@ -127,10 +126,9 @@ export async function surroundings(dir, buildings) {
     }
     if (parkCount !== Number(header.totalCount)) throw Error('공원 자료가 불완전합니다.');
     const seenStops = new Set();
-    for await (const [, name, y, x, , , , city] of rows(createReadStream(dir + '/15067528.data'), 'euc-kr')) {
+    for await (const [, name, y, x] of rows(createReadStream(dir + '/15067528.data'), 'euc-kr')) {
         const location = point(x, y);
-        if (!location) continue;
-        districts.add(region(city));
+        if (!location || !name?.trim() || /미\s*정\s*차/.test(name)) continue;
         // 관할이 겹치는 노선은 같은 정류장이 관리기관마다 다른 번호로 수록된다.
         const key = location.join(',') + ':' + name.trim();
         if (seenStops.has(key)) continue;
@@ -203,7 +201,8 @@ export async function surroundings(dir, buildings) {
         });
         building.facts = [
             nearest === null ? null : Math.round(nearest),
-            transit || districts.has(region(building.address)) ? transit : null,
+            // 시외버스 경유지만 있는 시군구도 있어 주변 자료가 없으면 0곳으로 단정하지 않는다.
+            transit || null,
             buzz,
             types.size,
             leisure,

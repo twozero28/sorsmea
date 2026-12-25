@@ -92,6 +92,13 @@ export function startQuiz(selection: string[], direction: Direction, silent = fa
     return buildSession(keys.slice(0, 10), direction, silent, undefined, keys.slice(10), pool);
 }
 
+export function continueQuiz(session: Session, action: 'repeat' | 'next', silent = false) {
+    const { keys, direction, rest, steps } = session;
+    const pool = steps[0].range;
+    if (action === 'next') return startQuiz(rest, direction, silent, pool);
+    return buildSession(keys, direction, silent, undefined, rest, pool);
+}
+
 export function switchToReading(session: Session, remaining = false): Session {
     return {
         ...session,

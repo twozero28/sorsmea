@@ -255,11 +255,11 @@ function Question({ session, voice, silent, update, next, last }: QuestionProps)
 interface ResultProps {
     session: Session;
     begin: (lesson: Lesson) => void;
-    practice: (keys: string[], mode: Session['direction'], pool?: string[]) => void;
+    continueQuiz: (action: 'repeat' | 'next') => void;
     review: (keys: string[]) => void;
     exit: () => void;
 }
-export function Result({ session, begin, practice, review, exit }: ResultProps) {
+export function Result({ session, begin, continueQuiz, review, exit }: ResultProps) {
     const { correct, total, missed, recovered } = score(session);
     const rows = course(items[session.keys[0]].script);
     const index = rows.findIndex((l) => l.id === session.lesson);
@@ -287,13 +287,7 @@ export function Result({ session, begin, practice, review, exit }: ResultProps) 
             </div>
             <div className={s.buttons}>
                 {!!missed.length && <Button onPress={() => review(missed)}>틀린 글자 복습</Button>}
-                <Button
-                    onPress={() =>
-                        lesson ? begin(lesson) : practice(session.keys, session.direction, session.steps[0].range)
-                    }
-                >
-                    다시 하기
-                </Button>
+                <Button onPress={() => (lesson ? begin(lesson) : continueQuiz('repeat'))}>다시 하기</Button>
                 {next && (
                     <Button className={s.primary} onPress={() => begin(next)}>
                         다음 · {next.title}
@@ -301,10 +295,7 @@ export function Result({ session, begin, practice, review, exit }: ResultProps) 
                     </Button>
                 )}
                 {!!session.rest.length && (
-                    <Button
-                        className={s.primary}
-                        onPress={() => practice(session.rest, session.direction, session.steps[0].range)}
-                    >
+                    <Button className={s.primary} onPress={() => continueQuiz('next')}>
                         다음 {Math.min(10, session.rest.length)}개<ArrowRight />
                     </Button>
                 )}

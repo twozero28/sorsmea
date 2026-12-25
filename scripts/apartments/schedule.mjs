@@ -1,7 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { buildCatalog, latestSources, updateCatalog } from './publish.mjs';
 import { districtsFor } from './districts.mjs';
-import { collect } from './sales.mjs';
+import { collect, salesFileMonth } from './sales.mjs';
 
 function seoulMonth(date) {
     const { year, month } = Object.fromEntries(
@@ -46,9 +46,9 @@ export async function syncSales(dir, buildings, key, sales) {
     if (pending) {
         const { from, to, resume = from < monthsBefore(to, 2) } = pending;
         await collect(dir, buildings, key, from, to, resume);
-        if (from === sales.from && to === sales.to) return;
-        // 한도를 다 써서 다음 회차에 끝낸 기간은 정정에 필요한 부분만 다시 받는다.
-        if (from <= start && to >= start) {
+        // --resume은 오래된 파일도 재사용하므로 월별 정정을 대신하지 못한다.
+        if (!resume && from <= start && to >= start) {
+            if (to === sales.to) return;
             const next = correctionStart(to, sales.to);
             if (next > start) start = next;
         }
@@ -58,9 +58,15 @@ export async function syncSales(dir, buildings, key, sales) {
 
 // 행정구역이 바뀌면 이미 수집한 과거 계약월도 새 코드로 빠진 지역만 보완한다.
 export async function fillMissingSales(dir, buildings, key, from, to) {
-    if (!from || from > to) return;
     const files = new Set(await readdir(dir + '/sales'));
-    const expected = [...districtsFor(buildings)];
+    const districts = districtsFor(buildings);
+    // 첫 수집 실패 후에는 복구한 계약월이 아직 공개본에 없다.
+    for (const file of files) {
+        const month = salesFileMonth(file, districts);
+        if (month && (!from || month < from)) from = month;
+    }
+    if (!from || from > to) return;
+    const expected = [...districts];
     for (let month = to; month >= from; month = monthsBefore(month, 1)) {
         if (expected.some((district) => !files.has(district + '-' + month + '.json'))) {
             await collect(dir, buildings, key, month, month, true);
@@ -73,7 +79,7 @@ export async function scheduledUpdate(db, dir, key, loadEnvironment, now = new D
     if (key && !latestSources(db)) {
         await updateCatalog(db, async (previous) => {
             if (previous) return;
-            return buildCatalog(dir, await loadEnvironment(true), { environmentOnly: true });
+            return buildCatalog(dir, await loadEnvironment(true), { retainSalesFrom: db });
         });
     }
 
@@ -85,7 +91,7 @@ export async function scheduledUpdate(db, dir, key, loadEnvironment, now = new D
             await syncSales(dir, data.buildings, key, sales);
             await fillMissingSales(dir, data.buildings, key, previous?.sales?.from, monthsBefore(sales.from, 1));
         }
-        const environmentOnly = !sales && !previous?.sales && !!(await pendingSales(dir));
-        return buildCatalog(dir, data, { environmentOnly });
+        if (!sales && (await pendingSales(dir))) return buildCatalog(dir, data, { retainSalesFrom: db });
+        return buildCatalog(dir, data);
     });
 }

@@ -15,13 +15,30 @@ export function latestSources(db) {
     return current && JSON.parse(current.sources);
 }
 
-export async function buildCatalog(dir, { environment, buildings }, { environmentOnly = false } = {}) {
+// 매매 수집 도중 환경만 갱신할 때는 부분적으로 교체된 파일 대신 직전 공개본을 쓴다.
+function publishedSales(db, buildings) {
+    const coverage = latestSources(db)?.sales ?? null;
+    const histories = new Map();
+    if (!coverage) return { histories, coverage };
+
+    const codes = new Set(buildings.map((building) => building.code));
+    const rows = db.prepare(
+        `SELECT code, history FROM apartment_buildings
+         WHERE revision = (SELECT MAX(revision) FROM apartment_catalogs) AND history <> '[]'`,
+    );
+    for (const { code, history } of rows.iterate()) {
+        if (codes.has(code)) histories.set(code, JSON.parse(history));
+    }
+    return { histories, coverage };
+}
+
+export async function buildCatalog(dir, { environment, buildings }, { retainSalesFrom } = {}) {
     const regions = new Set(buildings.map((b) => b.address.split(' ')[0]));
     const located = buildings.filter((b) => b.location);
     if (!coversNation(regions) || buildings.length < 30000 || located.length < buildings.length * 0.7)
         throw Error('전국 단지 원본과 좌표 연결률을 확인하세요.');
-    const { histories, coverage } = environmentOnly
-        ? { histories: new Map(), coverage: null }
+    const { histories, coverage } = retainSalesFrom
+        ? publishedSales(retainSalesFrom, buildings)
         : await historiesFor(dir, buildings);
     const sources = {
         environment,

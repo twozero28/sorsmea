@@ -94,6 +94,23 @@ void test('승강기 좌표, 도로명, 지번 순으로 위치를 정하고 같
     assert.deepEqual(withLift.location, [127.01, 36.77]);
 });
 
+void test('미정차 지점은 제외하고 다른 동네의 정류장만 확인된 경우 교통 자료를 미확인으로 둔다', async (t) => {
+    const dir = await environment(t, []);
+    const stops = [
+        'A,고가도로(미정차),36.77,127,,,,충청남도 아산시,경기BIS',
+        'B,교차로(미 정차),36.77,127,,,,충청남도 아산시,경기BIS',
+        'C,,36.77,127,,,,충청남도 아산시,경기BIS',
+        'D,시외버스터미널,36.77,127.1,,,,충청남도 아산시,경기BIS',
+        'E,터미널사거리(미정차),36.77,127.1,,,,충청남도 아산시,경기BIS',
+    ];
+    await writeFile(join(dir, '15067528.data'), iconv.encode(stops.join('\n'), 'cp949'));
+    const unknown = { ...apartment, location: [127, 36.77] };
+    const terminal = { ...apartment, location: [127.1, 36.77] };
+    await surroundings(dir, [unknown, terminal]);
+    assert.equal(unknown.facts[1], null);
+    assert.equal(terminal.facts[1], 1);
+});
+
 void test('통합 전후의 전국 범위를 인정하되 시도가 빠진 원본은 거부한다', () => {
     const regions = new Set([
         '서울특별시',

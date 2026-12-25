@@ -6,6 +6,7 @@ import type { ToolProps } from '../types/tools';
 import { readLocal, writeLocal, withLocalLock } from '../tools/local';
 import { items, type Lesson, type Script } from '../kana/catalog';
 import {
+    continueQuiz,
     fresh,
     startLesson,
     startQuiz,
@@ -78,8 +79,8 @@ export default function JapaneseKana({ tool }: ToolProps) {
         update(startLesson(lesson, silent));
         focus();
     }
-    function practice(keys: string[], mode: Direction, pool?: string[]) {
-        setSession(startQuiz(keys, mode, silent, pool));
+    function practice(keys: string[], mode: Direction) {
+        setSession(startQuiz(keys, mode, silent));
         focus();
     }
     function open(script: Script, free: boolean, initial: string[] = []) {
@@ -127,7 +128,16 @@ export default function JapaneseKana({ tool }: ToolProps) {
                     <Flash keys={deck} {...sound} exit={back} />
                 ) : session ? (
                     session.index === session.steps.length ? (
-                        <Result {...actions} review={review} session={session} exit={home} />
+                        <Result
+                            begin={begin}
+                            review={review}
+                            session={session}
+                            exit={home}
+                            continueQuiz={(action) => {
+                                setSession(continueQuiz(session, action, silent));
+                                focus();
+                            }}
+                        />
                     ) : (
                         <Study session={session} {...sound} update={update} flash={flash} />
                     )

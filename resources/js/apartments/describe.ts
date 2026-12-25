@@ -43,9 +43,9 @@ export function facts(index: number, value: number | null, park?: string) {
         case 0:
             return (park ?? '공원') + ' 약 ' + value.toLocaleString('ko-KR') + 'm';
         case 1:
-            return '600m 안에 정류장 ' + value + '곳';
+            return '반경 600m 안에 정류장 ' + value + '곳';
         case 2:
-            return '350m 안에 상가 ' + value + '곳';
+            return '반경 350m 안에 상가 ' + value + '곳';
         case 3:
             return '800m 안에 ' + value + '개 업종';
         case 4:
@@ -63,4 +63,29 @@ export function money(amount: number) {
 }
 export function oldSale(date: string, today: string) {
     return String(Number(date.slice(0, 4)) + 1) + date.slice(4) <= today;
+}
+
+// 상권은 원하는 정도보다 붐빌 때와 한산할 때를 구분한다.
+export function matchReason(index: number, value: number, target: number, good: boolean) {
+    if (index === 2 && !good) {
+        return value > 850 * (target / 100) ** 2 ? '기대한 것보다 번잡할 수 있어요' : '기대한 것보다 한산할 수 있어요';
+    }
+    const messages = good
+        ? [
+              '공원까지 거리가 취향에 잘 맞아요',
+              '가까운 곳에서 버스를 탈 수 있어요',
+              '동네의 활기가 취향에 잘 맞아요',
+              '다양한 가게를 둘러보기 좋아요',
+              '가까이에서 즐길 거리를 찾기 좋아요',
+              '주변에 주점이 적은 편이에요',
+          ]
+        : [
+              '산책할 공원이 조금 멀 수 있어요',
+              '가까운 버스 정류장이 적을 수 있어요',
+              '',
+              '가게 종류가 기대보다 적을 수 있어요',
+              '여가 시설이 조금 부족할 수 있어요',
+              '근처에 주점이 생각보다 많을 수 있어요',
+          ];
+    return messages[index];
 }

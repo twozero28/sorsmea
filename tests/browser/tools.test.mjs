@@ -251,6 +251,35 @@ void test('날짜 일부를 지우고 화면을 좁혀도 이전 값으로 계�
     assert.match(await field(page, 'end').inputValue(), /-12$/);
 });
 
+void test('작은 화면에서 연도만 지운 뒤 화면을 넓혀도 월과 일을 이어서 편집한다', async (t) => {
+    const page = await open(t, '/tools/date-calculator');
+    const start = field(page, 'start');
+    await start.fill('2024-02-29');
+    await start.blur();
+    await start.focus();
+    await start.press('Backspace');
+    await page.setViewportSize({ width: 1000, height: 800 });
+    await page.locator('[data-date-input="end"] [role="spinbutton"]').first().waitFor();
+    assert.ok(await start.evaluate((el) => el === document.activeElement && el.validity.badInput));
+    await start.pressSequentially('2020');
+    assert.equal(await start.inputValue(), '2020-02-29');
+    await start.blur();
+    await page.locator('[data-date-input="start"] [role="spinbutton"]').first().waitFor();
+    await page.setViewportSize({ width: 390, height: 800 });
+    assert.equal(await start.inputValue(), '2020-02-29');
+});
+
+void test('도구의 목록과 보관 버튼이 이동할 때 같은 조작에 초점이 남는다', async (t) => {
+    const page = await open(t, '/tools/timer');
+    for (const control of [link(page, '목록으로'), button(page, '보관함에 저장')]) {
+        await control.focus();
+        for (const width of [801, 390]) {
+            await page.setViewportSize({ width, height: 800 });
+            await control.and(page.locator(':focus')).waitFor();
+        }
+    }
+});
+
 void test('머리글의 탭 순서가 화면 너비와 글자 크기에 맞춰 바뀐다', async (t) => {
     const page = await open(t, '/');
     const logo = link(page, 'Sorsmea 홈');

@@ -7,6 +7,9 @@
     --body: #294c40;
     --description: #355348;
     --accent: #b33816;
+    --rank-gold: #805c00;
+    --rank-silver: #526376;
+    --rank-bronze: #925325;
     --mark: #de4923;
     --emphasis: #943217;
     --rule: #bdc5b5;
@@ -73,6 +76,9 @@ button {
     --body: #dce6d9;
     --description: #bfcebf;
     --accent: #ffac88;
+    --rank-gold: #ffda69;
+    --rank-silver: #c4d2e3;
+    --rank-bronze: #e5a05c;
     --mark: #ff8660;
     --emphasis: #ffb08c;
     --rule: #56695f;

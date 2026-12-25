@@ -5,6 +5,15 @@ VOICEVOX Nemo Core 0.15.0의 여성 1 목소리로 발음을 합성했습니다.
 글자별 발음 길이와 낱말의 읽기 속도, 앞뒤 여백과 음량을 조절했습니다.
 MP3 · 24 kHz · 112 kbps
 
-음성을 이용할 때는 VOICEVOX Nemo를 사용했다고 표시하고 이용 약관을 지켜 주세요.
+이 음성에는 Sorsmea 코드의 MIT 라이선스가 적용되지 않습니다.
+상업적·비상업적 용도 모두 VOICEVOX Nemo를 사용했다고 표시하고 아래 약관을 지켜야 합니다.
+이 음성을 기계학습에 사용할 수 없습니다.
+
+다른 사람에게 음성 이용을 허락할 때는 그 사람도 VOICEVOX Nemo 이용 약관을 지키고,
+다시 이용을 허락할 때 같은 의무를 부과하도록 해야 합니다.
+
+VOICEVOX Nemo 이용 약관
 https://voicevox.hiroshiba.jp/nemo/term/
+
+VOICEVOX 소프트웨어 이용 약관 중 이용 허락 제2항 및 제3항
 https://voicevox.hiroshiba.jp/term/

@@ -1,7 +1,14 @@
-import { saleDistricts } from './districts.mjs';
+import { formerLocalityCode, saleDistricts } from './districts.mjs';
 
 const canonical = (name) => name.normalize('NFKC').replaceAll(/아파트|[\s()·-]/g, '');
 const localName = (text) => text.replaceAll(/\s/g, '');
+const xmlCharacters = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+
+// 기존 수집 파일에도 XML 표기가 남아 있다. 원본 거래명에서 기본 문자만 한 번 복원한다.
+function saleName(name) {
+    if (!name.includes('&')) return name;
+    return name.replace(/&(amp|lt|gt|quot|apos);/g, (_, entity) => xmlCharacters[entity]);
+}
 
 function addCandidate(index, key, building) {
     if (!index.has(key)) index.set(key, building);
@@ -37,13 +44,14 @@ export function saleMatcher(buildings) {
     function add(sale) {
         const { seq, address, name, locality, date, area, price } = sale;
         const district = address.slice(0, 5);
-        const identity = address.slice(10) + ':' + canonical(name);
-        const key = address.slice(0, 10) + identity;
-        const building = exact.has(key)
-            ? exact.get(key)
-            : locality
-              ? changed.get(district + ':' + localName(locality) + identity)
-              : undefined;
+        const identity = address.slice(10) + ':' + canonical(saleName(name));
+        const code = address.slice(0, 10);
+        let building = exact.get(code + identity);
+        if (building === undefined && locality) {
+            const town = localName(locality);
+            const former = formerLocalityCode(code, town);
+            building = former ? exact.get(former + identity) : changed.get(district + ':' + town + identity);
+        }
         if (building === null) return;
 
         let group = sequences.get(seq);
@@ -57,8 +65,8 @@ export function saleMatcher(buildings) {
             else if (group.building !== building) group.building = null;
             group.confirmed.add(identity);
             group.sales.push(entry);
-        } else if (!seq.startsWith(district + '-')) {
-            // 경계에 걸친 단지는 다른 시군구로 신고된 거래 중 같은 지번·명칭만 보완한다.
+        } else if (!seq.startsWith(district + '-') && !saleDistricts(seq.slice(0, 5)).includes(district)) {
+            // 개편 전후의 같은 관할은 제외하고 실제 경계를 넘은 신고만 같은 지번·명칭으로 보완한다.
             if (!group.unmatched.has(identity)) group.unmatched.set(identity, []);
             group.unmatched.get(identity).push(entry);
         }

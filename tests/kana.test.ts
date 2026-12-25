@@ -4,6 +4,7 @@ import test from 'node:test';
 import { beats, course, items, lessons, scripts, soundGroup, stages } from '../resources/js/kana/catalog.ts';
 import {
     answer,
+    continueQuiz,
     fresh,
     restore,
     score,
@@ -114,6 +115,24 @@ void test('두 연습의 첫 정답만 익힘으로 세며 진도와 복습은 �
     stored.resume!.steps[0].range = [];
     assert.equal(restore(stored).resume, undefined);
     assert.deepEqual(restore(stored).levels, record.levels);
+});
+
+void test('자유 학습에서 다시 풀어도 나머지 글자와 처음 선택한 보기 범위를 유지한다', () => {
+    const selection = course('히라가나')
+        .flatMap((lesson) => lesson.keys)
+        .slice(0, 21);
+    const first = startQuiz(selection, '읽기');
+    const repeated = continueQuiz(answer(first, ''), 'repeat');
+    assert.deepEqual(new Set(repeated.steps.map((step) => step.key)), new Set(first.keys));
+    assert.equal(score(repeated).total, 0);
+    assert.deepEqual(repeated.rest, first.rest);
+    const second = continueQuiz(repeated, 'next');
+    const last = continueQuiz(continueQuiz(second, 'repeat'), 'next');
+    assert.deepEqual([second.keys.length, last.keys.length, last.rest.length], [10, 1, 0]);
+    assert.deepEqual(new Set([...first.keys, ...second.keys, ...last.keys]), new Set(selection));
+    assert.equal(last.steps[0].kind, 'quiz');
+    assert.equal(last.steps[0].mode, '읽기');
+    assert.deepEqual(last.steps[0].range, selection);
 });
 
 void test('읽기 전환은 재생에 실패한 문제를 채점하지 않고 선택 범위를 지킨다', () => {

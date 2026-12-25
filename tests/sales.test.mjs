@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { collect, historiesFor, linkSales, latestByArea, parseSales } from '../scripts/apartments/sales.mjs';
@@ -38,6 +38,36 @@ void test('같은 날 같은 면적의 거래를 보존하고 해제 및 이전 
     assert.equal(linkSales([{ ...homes[0], address: '나동 11' }], sales).size, 0);
     assert.throws(() => parseSales(source, '11111', '202309'));
     assert.throws(() => parseSales('<response/>', '11110', '202309'));
+});
+
+void test('페이지가 중복되면 기존 파일을 보존하고 올바른 두 페이지를 받았을 때만 반영한다', async (t) => {
+    const dir = await mkdtemp(join(tmpdir(), 'sorsmea-pages-'));
+    t.after(() => rm(dir, { recursive: true, force: true }));
+    const file = join(dir, 'sales', '11110-202309.json');
+    const previous = JSON.stringify({ checked: '2023-09-01', sales: [] });
+    await mkdir(join(dir, 'sales'));
+    await writeFile(file, previous);
+    let repeat = true;
+    t.mock.method(globalThis, 'fetch', async (url) => {
+        const page = repeat ? 1 : Number(new URL(url).searchParams.get('pageNo'));
+        return new Response(
+            xml(['42,000', 59, page]).replace(
+                '<totalCount>1</totalCount>',
+                `<pageNo>${page}</pageNo><totalCount>2</totalCount>`,
+            ),
+        );
+    });
+    const run = () => collect(dir, homes, 'test', '202309', '202309');
+    await assert.rejects(run(), /페이지 번호/);
+    assert.equal(await readFile(file, 'utf8'), previous);
+    await assert.rejects(historiesFor(dir, homes), /중단/);
+    repeat = false;
+    await run();
+    const { histories } = await historiesFor(dir, homes);
+    assert.deepEqual(
+        histories.get('A').map(({ date }) => date),
+        ['2023-09-02', '2023-09-01'],
+    );
 });
 
 void test('수집 중단 후 완료 지역은 재사용하고 남은 지역의 정정 결과를 다시 연결한다', async (t) => {

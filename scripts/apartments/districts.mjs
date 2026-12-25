@@ -38,6 +38,11 @@ export function saleDistricts(code) {
     return successors[code] ?? [code];
 }
 
+// 화성시 분구 때 법정동 명칭도 바뀐 곳만 새 코드와 이름을 함께 확인한다.
+export function formerLocalityCode(code, name) {
+    if (code === '4159711500' && name === '여울동') return '4159012900'; // 오산동
+}
+
 export function districtsFor(buildings) {
     return new Set(buildings.flatMap((b) => saleDistricts(b.parcel.slice(0, 5))));
 }

@@ -115,6 +115,64 @@ async fn filters_keep_national_positions_and_use_one_matching_latest_sale(app: A
 }
 
 #[laravel::test]
+async fn road_address_search_matches_the_district_and_preserves_townships(app: Application) -> laravel::Result<()> {
+    let connection = db::connection("apartments")?;
+    let cases = [
+        ("A", "서울특별시 강북구 수유동 279-74", "한천로 1174"),
+        ("B", "서울특별시 도봉구 창동 10", "한천로 1174"),
+        ("C", "경기도 용인처인구 포곡읍 삼계리 115-2", "백옥대로1910번길 11"),
+        ("D", "세종특별자치시  반곡동 851", "반곡로 14"),
+        ("E", "세종특별자치시  연동면 명학리 255", "태산로 58"),
+        ("F", "부산광역시 연제구 거제동 739-10", "124"),
+    ];
+    let sources = json!({"total":cases.len()}).to_string();
+    db::query!(
+        connection,
+        "INSERT INTO apartment_catalogs (revision,sources) VALUES (17,{sources})"
+    )
+    .statement()
+    .await?;
+    for (code, address, road) in cases {
+        let summary = json!({
+            "code":code, "name":"테스트마을", "address":address, "road":road, "year":2020,
+            "location":[127.0,37.0], "facts":[50,45,550,70,155,0], "latest":[]
+        })
+        .to_string();
+        db::query!(
+            connection,
+            "INSERT INTO apartment_buildings (revision,code,summary,history) VALUES (17,{code},{summary},'[]')"
+        )
+        .statement()
+        .await?;
+    }
+
+    for (keyword, expected) in [
+        ("한천로 1174", vec!["A", "B"]),
+        ("서울특별시 강북구 한천로 1174", vec!["A"]),
+        ("도봉구한천로1174", vec!["B"]),
+        ("경기도 용인시 처인구 포곡읍 백옥대로1910번길 11", vec!["C"]),
+        ("용인처인구 포곡읍 백옥대로1910번길", vec!["C"]),
+        ("세종특별자치시 반곡로 14", vec!["D"]),
+        ("세종특별자치시 연동면 태산로 58", vec!["E"]),
+        ("부산광역시 연제구 124", vec![]),
+    ] {
+        let mut query = request();
+        query["query"] = json!(keyword);
+        let result = app.post(PATH).json(query).await;
+        result.assert_ok();
+        let body = result.json();
+        let codes: Vec<_> = body["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|b| b["code"].as_str().unwrap())
+            .collect();
+        assert_eq!(codes, expected, "{keyword}");
+    }
+    Ok(())
+}
+
+#[laravel::test]
 async fn searches_share_each_published_catalog_until_it_expires(app: Application) -> laravel::Result<()> {
     let connection = db::connection("apartments")?;
     let sources = json!({"total":1, "located":1, "priced":0, "regions":["경기도"]}).to_string();
