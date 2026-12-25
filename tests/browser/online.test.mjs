@@ -12,7 +12,7 @@ before(async () => {
 });
 after(async () => browser?.close());
 
-async function open(t, path = '/', origin = baseURL) {
+async function open(t, path = '/', origin = baseURL, init) {
     const context = await browser.newContext({
         baseURL: origin,
         locale: 'ko-KR',
@@ -25,6 +25,7 @@ async function open(t, path = '/', origin = baseURL) {
         await context.close();
         assert.deepEqual(errors, []);
     });
+    if (init) await context.addInitScript(init);
     const page = await context.newPage();
     await page.goto(path);
     await page.waitForSelector('html[data-text-size]');
@@ -341,18 +342,102 @@ void test('소리를 켤 수 없어도 타이머를 시작하고 안내한다', 
     await page.getByText('작동 중').waitFor();
 });
 
-void test('두 탭의 동시 시작을 모두 보존하고 삭제한 디데이를 되살리지 않는다', async (t) => {
-    const page = await open(t);
+void test('두 탭에서 동시에 시작한 타이머가 모두 남고 새로고침 후에도 일치한다', async (t) => {
+    const page = await open(t, '/tools/timer');
     const other = await page.context().newPage();
     const tabs = [page, other];
-    await Promise.all(tabs.map((tab) => visit(tab, 'timer')));
+    await visit(other, 'timer');
     await fill(page, { title: '라면' });
     await fill(other, { title: '계란' });
     for (let n = 1; n <= 3; n++) {
         await Promise.all(tabs.map((tab) => tab.locator('form').evaluate((form) => form.requestSubmit())));
-        for (const tab of tabs)
+        for (const tab of tabs) {
             await tab.waitForFunction((count) => document.querySelectorAll('article').length === count, n * 2);
+        }
     }
+    await other.reload();
+    for (const tab of tabs) {
+        await tab.locator('article').nth(5).waitFor();
+        for (const name of ['계란', '라면']) {
+            assert.equal(await tab.getByRole('article', { name }).count(), 3);
+        }
+    }
+});
+
+void test('다른 탭의 저장이 localStorage에 늦게 반영돼도 먼저 시작한 타이머를 덮어쓰지 않는다', async (t) => {
+    const page = await open(t, '/tools/timer');
+    const other = await page.context().newPage();
+    await visit(other, 'timer');
+    await fill(page, { title: '라면' });
+    await fill(other, { title: '계란' });
+
+    // 두 번째 탭에서 첫 번째 탭이 쓰기 전의 목록을 읽는 상황을 재현한다.
+    await other.evaluate(() => {
+        const key = 'sorsmea.timers';
+        const previous = localStorage.getItem(key);
+        const read = Object.getOwnPropertyDescriptor(Storage.prototype, 'getItem').value;
+        Storage.prototype.getItem = function (name) {
+            if (this === localStorage && name === key) return previous;
+            return read.call(this, name);
+        };
+    });
+    await button(page, '시작').click();
+    await page.getByRole('article', { name: '라면' }).waitFor();
+    await button(other, '시작').click();
+    await page.getByRole('article', { name: '계란' }).waitFor();
+    await other.reload();
+    await other.getByRole('article', { name: '계란' }).waitFor();
+    for (const tab of [page, other]) {
+        assert.deepEqual((await tab.locator('article strong').allTextContents()).sort(), ['계란', '라면']);
+    }
+});
+
+void test('기존 타이머를 한 번만 옮기고 다른 탭에서 삭제한 타이머를 되살리지 않는다', async (t) => {
+    const page = await open(t, '/tools/timer', baseURL, () => {
+        if (location.pathname !== '/tools/timer') return;
+        Object.defineProperty(window, 'BroadcastChannel', { value: undefined });
+        const timer = { id: 'old', title: '차', deadline: null, left: 90000, sound: false };
+        localStorage.setItem('sorsmea.timers', JSON.stringify([timer, null]));
+    });
+    const tea = page.getByRole('article', { name: '차' });
+    await tea.getByText('00:01:30').waitFor();
+    assert.equal(await page.evaluate(() => localStorage.getItem('sorsmea.timers')), null);
+    await tea.getByRole('button', { name: '이어서 시작' }).click();
+    await tea.getByText('작동 중').waitFor();
+    const other = await page.context().newPage();
+    await visit(other, 'timer');
+    await other.getByText('작동 중').waitFor();
+    await button(other, '초기화').click();
+    await tea.waitFor({ state: 'detached' });
+    await fill(other, { title: '계란' });
+    await button(other, '시작').click();
+    await page.getByRole('article', { name: '계란' }).waitFor();
+    await page.reload();
+    await page.getByRole('article', { name: '계란' }).waitFor();
+    assert.equal(await tea.count(), 0);
+});
+
+void test('타이머 저장소가 차단되면 탭 안에서 계속 사용하고 저장 한계를 알린다', async (t) => {
+    const page = await open(t, '/tools/timer', baseURL, () => {
+        Object.defineProperty(window, 'indexedDB', {
+            get: () => {
+                throw new DOMException('차단', 'SecurityError');
+            },
+        });
+    });
+    await button(page, '라면 3분').click();
+    await button(page, '시작').click();
+    await page.getByText(/이 기기에 저장할 수 없어/).waitFor();
+    await button(page, '일시정지').click();
+    await button(page, '이어서 시작').click();
+    await page.getByText('작동 중').waitFor();
+    await button(page, '초기화').click();
+    await page.locator('article').waitFor({ state: 'detached' });
+});
+
+void test('다른 탭에서 삭제한 디데이를 수정해도 되살리지 않는다', async (t) => {
+    const page = await open(t);
+    const other = await page.context().newPage();
     await visit(page, 'd-day');
     await fill(page, { name: '기념일', date: '2028-03-01' });
     await button(page, '디데이 추가').click();

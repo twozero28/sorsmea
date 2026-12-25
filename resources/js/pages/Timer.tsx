@@ -5,7 +5,8 @@ import { showResult, ErrorContext, Field, Guide, Option } from '../components/To
 import styles from '../components/ToolPanel.module.css';
 import ToolLayout from '../layouts/ToolLayout';
 import { clock, duration } from '../tools/clock';
-import { changeTimers, enableSound, timeLeft, useSoundReady, useTimers, type TimerEntry } from '../tools/timers';
+import { changeTimers, type TimerEntry } from '../tools/timerStore';
+import { enableSound, timeLeft, useSoundReady, useTimers } from '../tools/timers';
 import { InputError } from '../tools/input';
 import type { ToolProps } from '../types/tools';
 
@@ -17,12 +18,11 @@ const presets = [
 
 export default function Timer({ tool }: ToolProps) {
     const panel = useRef<HTMLElement>(null);
-    const { timers, now } = useTimers();
+    const { timers, now, temporary } = useTimers();
     const [title, setTitle] = useState('');
     const [inputs, setInputs] = useState(['0', '5', '0']);
     const [sound, setSound] = useState(false);
     const [error, setError] = useState<InputError | null>(null);
-    const [temporary, setTemporary] = useState(false);
     const [silent, setSilent] = useState(false);
     const unlocked = useSoundReady();
     function edit(minutes: number, name = '') {
@@ -38,8 +38,7 @@ export default function Timer({ tool }: ToolProps) {
             .catch(() => setSilent(true));
     }
     function update(fn: (items: TimerEntry[]) => TimerEntry[], reveal = false) {
-        void changeTimers(fn).then((saved) => {
-            setTemporary(!saved);
+        void changeTimers(fn).then(() => {
             if (reveal) requestAnimationFrame(() => showResult(panel.current));
         });
     }

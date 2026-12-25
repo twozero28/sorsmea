@@ -1,46 +1,11 @@
 import { useEffect, useState } from 'react';
 import { remaining } from './clock.ts';
-import { readLocal, writeLocal, withLocalLock } from './local.ts';
+import { changeTimers, observeTimers, type TimerEntry } from './timerStore.ts';
 
-export interface TimerEntry {
-    id: string;
-    title: string;
-    sound: boolean;
-    deadline: number | null;
-    left: number;
-}
-const key = 'sorsmea.timers';
-const eventName = 'sorsmea-timers';
 let soundContext: AudioContext | undefined;
 
 export function timeLeft(item: TimerEntry, now: number) {
     return item.deadline === null ? item.left : remaining(item.deadline, now);
-}
-
-function isTimer(value: unknown): value is TimerEntry {
-    if (!value || typeof value !== 'object') return false;
-    const item = value as Partial<TimerEntry>;
-    return (
-        typeof item.id === 'string' &&
-        typeof item.title === 'string' &&
-        typeof item.sound === 'boolean' &&
-        (item.deadline === null || Number.isFinite(item.deadline)) &&
-        typeof item.left === 'number' &&
-        item.left >= 0
-    );
-}
-
-function load() {
-    return readLocal<unknown[]>(key, [], Array.isArray).filter(isTimer);
-}
-function persist(items: TimerEntry[]) {
-    const saved = writeLocal(key, items);
-    window.dispatchEvent(new Event(eventName));
-    return saved;
-}
-
-export function changeTimers(update: (previous: TimerEntry[]) => TimerEntry[]) {
-    return withLocalLock(key, () => persist(update(load())));
 }
 
 const soundEvent = 'sorsmea-sound';
@@ -65,19 +30,16 @@ export function useSoundReady() {
 export function useTimers() {
     const [timers, setTimers] = useState<TimerEntry[]>([]);
     const [now, setNow] = useState(0);
-    useEffect(() => {
-        function sync() {
-            setNow(Date.now());
-            setTimers(load());
-        }
-        sync();
-        window.addEventListener('storage', sync);
-        window.addEventListener(eventName, sync);
-        return () => {
-            window.removeEventListener('storage', sync);
-            window.removeEventListener(eventName, sync);
-        };
-    }, []);
+    const [temporary, setTemporary] = useState(false);
+    useEffect(
+        () =>
+            observeTimers((items, inMemory) => {
+                setNow(Date.now());
+                setTimers(items);
+                setTemporary(inMemory);
+            }),
+        [],
+    );
     useEffect(() => {
         if (!timers.some((item) => item.deadline !== null)) return;
         function tick() {
@@ -95,7 +57,7 @@ export function useTimers() {
             document.removeEventListener('visibilitychange', tick);
         };
     }, [timers]);
-    return { timers, now };
+    return { timers, now, temporary };
 }
 
 // 소리를 낼 수 없는 탭은 다른 탭의 알림 기한이 끝날 때까지 완료 표시만 한다.
@@ -105,17 +67,18 @@ function canFinish(item: TimerEntry, now: number) {
 }
 
 function finishTimers() {
-    void withLocalLock(key, () => {
+    let audible = false;
+    void changeTimers((items) => {
         const now = Date.now();
-        const items = load();
-        const expired = items.filter((item) => canFinish(item, now));
-        if (!expired.length) return;
-        persist(items.map((item) => (canFinish(item, now) ? { ...item, deadline: null, left: 0 } : item)));
-        if (
-            soundContext?.state === 'running' &&
-            expired.some((item) => item.sound && item.deadline !== null && now - item.deadline < grace)
-        )
-            ring(soundContext);
+        if (!items.some((item) => canFinish(item, now))) return null;
+        return items.map((item) => {
+            if (!canFinish(item, now)) return item;
+            if (item.sound && item.deadline !== null && now - item.deadline < grace) audible = true;
+            return { ...item, deadline: null, left: 0 };
+        });
+    }).then((changed) => {
+        // 완료 처리를 실제로 저장한 탭만 알린다.
+        if (changed && audible && soundContext?.state === 'running') ring(soundContext);
     });
 }
 
