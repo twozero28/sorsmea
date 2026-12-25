@@ -166,7 +166,7 @@ function focusError(form: HTMLFormElement, field: InputError['field']) {
         field === 'offset'
             ? form.querySelector('input[inputmode="numeric"]')
             : (group?.querySelector('[role="spinbutton"][data-placeholder]') ??
-              group?.querySelector('[role="spinbutton"]'));
+              group?.querySelector('input[type="date"], [role="spinbutton"]'));
     if (!(target instanceof HTMLElement)) return;
 
     target.focus({ preventScroll: true });

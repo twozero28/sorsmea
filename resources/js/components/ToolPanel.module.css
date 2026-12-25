@@ -164,6 +164,37 @@
         flex: 1;
         outline: none;
     }
+    .nativeDate {
+        position: relative;
+        justify-content: flex-end;
+    }
+    .nativeDate input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding-left: inherit;
+        padding-right: 5.5em;
+        text-align: left;
+    }
+    .nativeDate:not(:has(.weekday)) input {
+        padding-right: 2.5em;
+    }
+    .nativeDate input::-webkit-date-and-time-value {
+        text-align: left;
+    }
+    .nativeDate input::-webkit-calendar-picker-indicator {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        opacity: 0;
+    }
+    .nativeDate > :is(span, svg) {
+        pointer-events: none;
+    }
     .parts {
         flex-wrap: wrap;
         min-width: 0;
@@ -397,7 +428,7 @@
         margin: auto;
         text-align: center;
         line-height: 1.65;
-        padding: 2rem 0;
+        padding: 1rem 0;
     }
     dl {
         border-top: 1px solid var(--rule);
@@ -712,12 +743,6 @@
     }
 }
 @media (max-width: 380px) {
-    .calculator .actions .go {
-        flex-basis: 8rem;
-    }
-    .calculator .actions .reset {
-        flex-basis: 6rem;
-    }
     .calculator .actions button {
         padding: 0.35rem 0.25rem;
     }
@@ -727,6 +752,9 @@
     }
     html:is([data-text-size='115'], [data-text-size='130']) .calculator .weekday {
         display: none;
+    }
+    html:is([data-text-size='115'], [data-text-size='130']) .calculator .nativeDate input {
+        padding-right: 2.5em;
     }
     html:is([data-text-size='115'], [data-text-size='130']) .calculator .picker {
         padding-left: 0.4rem;
@@ -833,7 +861,10 @@
         font-size: clamp(1.25rem, 16cqi, 3.25rem);
     }
     .result .num:not([data-date], [data-clock]) {
-        font-size: clamp(1.75rem, 11cqi, 3rem);
+        font-size: clamp(1.75rem, 13cqi, 3.5rem);
+    }
+    .result .num[data-short]:not([data-date], [data-clock]) {
+        font-size: clamp(2.3rem, 17cqi, 4.25rem);
     }
     .timeFields {
         display: grid;
@@ -885,8 +916,8 @@
     }
 }
 @media (max-width: 600px) {
-    .calculator .actions button:is(.go, .reset) {
-        flex-basis: 100%;
+    .calculator .actions .reset {
+        flex-basis: max-content;
     }
     .calculator .result {
         min-height: 0;
@@ -902,7 +933,7 @@
 
 @media (max-width: 700px) {
     .calculator .tabs {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: none;
     }
 }
 .calculator .modeFields {
@@ -977,8 +1008,20 @@
     }
 }
 
-.calculator .tabs [role='tab']:nth-child(4):before {
-    @media (max-width: 700px) {
+/* 글자를 키우거나 폭이 좁아져 세 글자가 안 들어가는 경우만 두 행으로 나눈다. */
+@media (max-width: 359px) {
+    .calculator .tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .calculator .tabs [role='tab']:nth-child(4):before {
+        display: none;
+    }
+}
+@media (max-width: 464px) {
+    html:is([data-text-size='115'], [data-text-size='130']) .calculator .tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    html:is([data-text-size='115'], [data-text-size='130']) .calculator .tabs [role='tab']:nth-child(4):before {
         display: none;
     }
 }

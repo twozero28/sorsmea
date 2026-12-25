@@ -1,4 +1,4 @@
-import { ArrowLeft, Download, Settings, Trash2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Settings, Trash2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button, ToggleButton } from 'react-aria-components';
 import ToolLayout from '../layouts/ToolLayout';
@@ -15,7 +15,7 @@ import {
     type Direction,
     type Session,
 } from '../kana/practice';
-import { useDownload, useVoice } from '../kana/audio';
+import { useVoice } from '../kana/audio';
 import { Home, Directory } from '../kana/Directory';
 import { Study, Result, Flash } from '../kana/Study';
 import s from '../kana/Kana.module.css';
@@ -39,7 +39,6 @@ export default function JapaneseKana({ tool }: ToolProps) {
     const [silent, setSilent] = useState(false);
     const [confirm, setConfirm] = useState(false);
     const panel = useRef<HTMLDivElement>(null);
-    const download = useDownload();
     const voice = useVoice();
     useEffect(() => {
         setProgress(readProgress());
@@ -108,7 +107,6 @@ export default function JapaneseKana({ tool }: ToolProps) {
     }
     const actions = { progress, begin, resume, open, practice, flash, review };
     const sound = { voice, silent };
-    const ready = download.count === download.total;
     return (
         <ToolLayout tool={tool}>
             <div className={s.panel} ref={panel} tabIndex={-1}>
@@ -154,36 +152,8 @@ export default function JapaneseKana({ tool }: ToolProps) {
                         </div>
                         <details className={s.settings}>
                             <summary>
-                                <Settings size={20} /> 발음 저장과 학습 기록
+                                <Settings size={20} /> 학습 기록과 발음 정보
                             </summary>
-                            <p>
-                                {download.updating
-                                    ? '인터넷에 연결되면 저장한 발음을 새 음성으로 업데이트해요. 약 1.3 MB예요.'
-                                    : '인터넷 없이 발음을 들으려면 음성을 따로 받아 주세요. 약 1.3 MB예요.'}
-                            </p>
-                            <div className={s.buttons}>
-                                {!ready && (
-                                    <Button isDisabled={download.busy} onPress={() => void download.sync('download')}>
-                                        <Download />
-                                        {download.busy
-                                            ? '저장 중'
-                                            : download.count
-                                              ? '이어서 받기'
-                                              : '오프라인 발음 받기'}
-                                    </Button>
-                                )}
-                                {(download.count > 0 || download.updating) && (
-                                    <Button isDisabled={download.busy} onPress={() => void download.sync('remove')}>
-                                        저장한 발음 삭제
-                                    </Button>
-                                )}
-                                <span role="status">
-                                    {download.error ||
-                                        (ready
-                                            ? '발음 저장 완료'
-                                            : download.count + ' / ' + download.total + '개 저장')}
-                                </span>
-                            </div>
                             <p>학습 기록은 이 브라우저에만 저장돼요. 최근 사용 목록과는 별개예요.</p>
                             {confirm ? (
                                 <div className={s.buttons}>

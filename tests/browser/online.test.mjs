@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
 import { after, before, test } from 'node:test';
 import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
 import { chromium } from 'playwright-core';
 import jsQR from 'jsqr';
 
@@ -12,8 +12,12 @@ before(async () => {
 });
 after(async () => browser?.close());
 
-async function open(t, path = '/') {
-    const context = await browser.newContext({ baseURL, locale: 'ko-KR', viewport: { width: 390, height: 844 } });
+async function open(t, path = '/', origin = baseURL) {
+    const context = await browser.newContext({
+        baseURL: origin,
+        locale: 'ko-KR',
+        viewport: { width: 390, height: 844 },
+    });
     const errors = [];
     context.on('page', (page) => page.on('pageerror', (error) => errors.push(error.message)));
     context.setDefaultTimeout(6000);
@@ -24,12 +28,6 @@ async function open(t, path = '/') {
     const page = await context.newPage();
     await page.goto(path);
     await page.waitForSelector('html[data-text-size]');
-    if (await page.locator('script[src*="@vite/client"]').count()) {
-        t.skip('오프라인 검사는 운영용 빌드에서 실행합니다.');
-        return;
-    }
-    await page.getByText('오프라인 준비 완료').waitFor({ timeout: 45000 });
-    await context.setOffline(true);
     return page;
 }
 
@@ -40,7 +38,7 @@ const fill = async (page, values) => {
 };
 async function visit(page, slug) {
     const response = await page.goto('/tools/' + slug);
-    assert.equal(response.fromServiceWorker(), true, slug);
+    assert.equal(response.fromServiceWorker(), false, slug);
     await page.waitForSelector('html[data-text-size]');
     assert.equal(await page.locator('main h1').count(), 1, slug);
 }
@@ -60,11 +58,10 @@ const cases = [
     ['unit-price', { price1: '1500', amount1: '100', price2: '1000', amount2: '100' }, '단가 비교하기', '상품 2'],
 ];
 
-test('홈만 방문한 뒤 오프라인에서 계산과 추첨 12종을 실행하고 이미지를 저장한다', async (t) => {
+void test('계산과 추첨 12종을 실행하고 이미지를 저장한다', async (t) => {
     const page = await open(t);
-    if (!page) return;
     await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: () => false }));
-    assert.equal(await page.locator('main li a').count(), 22);
+    assert.equal(await page.locator('main li a').count(), 23);
     for (const [slug, values, action, expected] of cases) {
         await t.test(slug, async () => {
             await visit(page, slug);
@@ -83,9 +80,8 @@ test('홈만 방문한 뒤 오프라인에서 계산과 추첨 12종을 실행�
     }
 });
 
-test('첫 도구에서 홈으로 돌아와 영업일, 글자 수, 차수별 정산, 사다리와 스톱워치를 쓴다', async (t) => {
+void test('첫 도구에서 홈으로 돌아와 영업일, 글자 수, 차수별 정산, 사다리와 스톱워치를 쓴다', async (t) => {
     const page = await open(t, '/tools/character-counter');
-    if (!page) return;
     await page.reload();
     await page.waitForSelector('html[data-text-size]');
     await fill(page, { target: '4', content: '안녕 세상' });
@@ -128,9 +124,8 @@ test('첫 도구에서 홈으로 돌아와 영업일, 글자 수, 차수별 정�
         .waitFor();
 });
 
-test('디데이와 타이머는 이동·재실행 뒤에도 유지되고 최근 기록은 따로 지울 수 있다', async (t) => {
+void test('디데이와 타이머는 이동·재실행 뒤에도 유지되고 최근 기록은 따로 지울 수 있다', async (t) => {
     const page = await open(t);
-    if (!page) return;
     await page.clock.install({ time: new Date('2026-12-31T14:59:40Z') });
     await visit(page, 'd-day');
     await fill(page, { name: '새해', date: '2027-01-01' });
@@ -192,9 +187,8 @@ async function decode(page, bytes) {
     }, bytes.toString('base64'));
 }
 
-test('QR 파일을 판독하고 사진을 변환해 저장한 실제 파일을 확인한다', async (t) => {
+void test('QR 파일을 판독하고 사진을 변환해 저장한 실제 파일을 확인한다', async (t) => {
     const page = await open(t);
-    if (!page) return;
     await visit(page, 'qr-code');
     for (const [type, values, expected] of [
         ['URL', { content: 'https://sorsmea.com' }, 'https://sorsmea.com'],
@@ -228,9 +222,8 @@ test('QR 파일을 판독하고 사진을 변환해 저장한 실제 파일을 �
     assert.equal(await button(page, 'JPEG 저장').count(), 0);
 });
 
-test('공유를 취소한 뒤에도 원래 결과와 PNG 저장이 유지된다', async (t) => {
+void test('공유를 취소한 뒤에도 원래 결과와 PNG 저장이 유지된다', async (t) => {
     const page = await open(t);
-    if (!page) return;
     await page.addInitScript(() => {
         Object.defineProperty(navigator, 'canShare', { value: () => true });
         Object.defineProperty(navigator, 'share', {
@@ -251,9 +244,8 @@ test('공유를 취소한 뒤에도 원래 결과와 PNG 저장이 유지된다'
     assert.equal((await download(page, '1장 저장')).readUInt32BE(16), 1080);
 });
 
-test('저장소가 차단돼도 테마 조절과 디데이 추가가 가능하고 한계를 알린다', async (t) => {
+void test('저장소가 차단돼도 테마 조절과 디데이 추가가 가능하고 한계를 알린다', async (t) => {
     const page = await open(t);
-    if (!page) return;
     await page.addInitScript(() =>
         Object.defineProperty(window, 'localStorage', {
             get: () => {
@@ -273,9 +265,8 @@ test('저장소가 차단돼도 테마 조절과 디데이 추가가 가능하�
     await button(page, '가족 여행 삭제').waitFor();
 });
 
-test('4,000×3,000 사진을 1,000×750으로 줄이고 형식별 투명도와 저장 용량을 검증한다', async (t) => {
+void test('4,000×3,000 사진을 1,000×750으로 줄이고 형식별 투명도와 저장 용량을 검증한다', async (t) => {
     const page = await open(t, '/tools/photo-resizer');
-    if (!page) return;
     const source = await page.evaluate(() => {
         const canvas = document.createElement('canvas');
         canvas.width = 4000;
@@ -309,9 +300,8 @@ test('4,000×3,000 사진을 1,000×750으로 줄이고 형식별 투명도와 �
     }
 });
 
-test('두 탭에 완료를 표시해도 타이머 소리는 한 번만 요청한다', async (t) => {
+void test('두 탭에 완료를 표시해도 타이머 소리는 한 번만 요청한다', async (t) => {
     const page = await open(t);
-    if (!page) return;
     const context = page.context();
     await context.addInitScript(() => {
         window.tones = 0;
@@ -339,9 +329,8 @@ test('두 탭에 완료를 표시해도 타이머 소리는 한 번만 요청한
     await page.locator('article').waitFor({ state: 'detached' });
 });
 
-test('소리를 켤 수 없어도 타이머를 시작하고 안내한다', async (t) => {
+void test('소리를 켤 수 없어도 타이머를 시작하고 안내한다', async (t) => {
     const page = await open(t);
-    if (!page) return;
     await page.addInitScript(() => {
         AudioContext.prototype.resume = () => Promise.reject(new DOMException('차단', 'NotAllowedError'));
     });
@@ -352,9 +341,8 @@ test('소리를 켤 수 없어도 타이머를 시작하고 안내한다', async
     await page.getByText('작동 중').waitFor();
 });
 
-test('두 탭의 동시 시작을 모두 보존하고 삭제한 디데이를 되살리지 않는다', async (t) => {
+void test('두 탭의 동시 시작을 모두 보존하고 삭제한 디데이를 되살리지 않는다', async (t) => {
     const page = await open(t);
-    if (!page) return;
     const other = await page.context().newPage();
     const tabs = [page, other];
     await Promise.all(tabs.map((tab) => visit(tab, 'timer')));
@@ -379,9 +367,8 @@ test('두 탭의 동시 시작을 모두 보존하고 삭제한 디데이를 되
     assert.equal(await page.locator('article').count(), 0);
 });
 
-test('차수별 결제자 삭제를 막고 계산 방법을 오가도 이전 입력을 보존한다', async (t) => {
+void test('차수별 결제자 삭제를 막고 계산 방법을 오가도 이전 입력을 보존한다', async (t) => {
     const page = await open(t);
-    if (!page) return;
     await visit(page, 'split-bill');
     await fill(page, { total: '10000', people: '2' });
     const mode = field(page, 'mode');
@@ -414,9 +401,8 @@ test('차수별 결제자 삭제를 막고 계산 방법을 오가도 이전 입
     assert.equal(await field(page, 'hours1').inputValue(), '25');
 });
 
-test('한국 자정이 지나면 이전 기준일로 계산한 나이가 사라진다', async (t) => {
+void test('한국 자정이 지나면 이전 기준일로 계산한 나이가 사라진다', async (t) => {
     const page = await open(t);
-    if (!page) return;
     await page.clock.install({ time: new Date('2026-12-31T14:59:30Z') });
     await visit(page, 'age-calculator');
     await fill(page, { birth: '2000-01-01' });
@@ -429,9 +415,8 @@ test('한국 자정이 지나면 이전 기준일로 계산한 나이가 사라�
     await page.getByText('만 27세', { exact: true }).waitFor();
 });
 
-test('기록 삭제 실패와 손상된 사진 선택 후에도 이전 작업을 확인할 수 있다', async (t) => {
+void test('기록 삭제 실패와 손상된 사진 선택 후에도 이전 작업을 확인할 수 있다', async (t) => {
     const page = await open(t);
-    if (!page) return;
     await visit(page, 'photo-resizer');
     const input = page.locator('input[type=file]');
     await input.setInputFiles('public/share/home.jpg');
@@ -451,96 +436,94 @@ test('기록 삭제 실패와 손상된 사진 선택 후에도 이전 작업을
     assert.ok(await page.getByRole('region', { name: '최근 사용한 도구' }).isVisible());
 });
 
-test('업데이트 실패와 대기 상태를 구분하고 새 버전이 활성화될 때까지 기존 화면을 유지한다', async (t) => {
-    const home = await (await fetch(baseURL)).text();
-    if (home.includes('@vite/client')) return t.skip('운영용 빌드에서 실행합니다.');
-    const entry = home.match(/\/build\/assets\/app-[\w.-]+\.js/)?.[0];
-    assert.ok(entry);
-    const worker = await (await fetch(baseURL + '/sw.js?app=' + encodeURIComponent(entry))).text();
-    assert.ok(worker.includes(entry), '서비스 워커와 홈의 앱 스크립트가 일치해야 한다');
-    const scripts = [...new Set(Array.from(worker.matchAll(/\/build\/assets\/([\w.-]+\.js)"/g), (match) => match[1]))];
-    function versioned(source, version) {
-        for (const name of scripts) source = source.replaceAll(name, name.replace(/\.js$/, '-test-' + version + '.js'));
-        return source;
-    }
-
-    // 별도 출처에서 앱 스크립트와 캐시 버전만 바꿔 연속 배포를 재현한다.
-    let revision = 1;
-    let interrupted = false;
-    const files = new Map();
-    const server = createServer(async (req, res) => {
+// 운영 사이트를 검증할 때도 구버전 워커는 테스트 전용 로컬 출처에만 등록한다.
+async function openWithLegacyWorker(t, path) {
+    const script = '/sw.js?app=%2Fbuild%2Fassets%2Fold.js';
+    let retired = false;
+    const server = createServer(async (request, response) => {
+        if (request.url === script && !retired) {
+            response.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
+            response.end("self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));");
+            return;
+        }
         try {
-            const url = new URL(req.url, baseURL);
-            const path = url.pathname;
-            if ((interrupted && path === '/icon-512.png') || path === '/tools/timer') {
-                res.writeHead(503).end();
-                return;
-            }
-            if (path === '/' || path === '/sw.js') {
-                const script = path === '/sw.js';
-                if (script && url.searchParams.get('app') !== versioned(entry, revision)) {
-                    res.writeHead(409).end();
-                    return;
-                }
-                res.writeHead(200, { 'Content-Type': script ? 'text/javascript' : 'text/html; charset=utf-8' });
-                const source = script ? worker.replace(/"version":"\w+"/, '"version":"test-' + revision + '"') : home;
-                res.end(versioned(source, revision));
-                return;
-            }
-            const version = path.match(/-test-(\d+)\.js$/)?.[1];
-            const file = path.replace(/-test-\d+\.js$/, '.js');
-            if (!files.has(file)) {
-                const response = await fetch(baseURL + file);
-                files.set(file, [
-                    response.status,
-                    response.headers.get('content-type'),
-                    Buffer.from(await response.arrayBuffer()),
-                ]);
-            }
-            const [status, type, data] = files.get(file);
-            res.writeHead(status, { 'Content-Type': type ?? 'application/octet-stream' }).end(
-                version ? versioned(data.toString(), version) : data,
-            );
+            const source = await fetch(new URL(baseURL).origin + request.url);
+            const body = await source.arrayBuffer();
+            response.writeHead(source.status, { 'Content-Type': source.headers.get('content-type') ?? '' });
+            response.end(Buffer.from(body));
         } catch {
-            res.writeHead(500).end();
+            response.writeHead(502).end();
         }
     });
-    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-    const context = await browser.newContext({ baseURL: 'http://127.0.0.1:' + server.address().port });
-    t.after(async () => {
-        await context.close();
-        server.close();
+    await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
+    t.after(() => server.close());
+
+    const page = await open(t, path, 'http://127.0.0.1:' + server.address().port);
+    await page.evaluate(async (url) => {
+        await navigator.serviceWorker.register(url, { updateViaCache: 'none' });
+    }, script);
+    await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+    return {
+        page,
+        update: async () => {
+            retired = true;
+            await page.evaluate(async () => {
+                const registration = await navigator.serviceWorker.getRegistration('/');
+                await registration.update();
+            });
+        },
+    };
+}
+
+async function expectRetired(t, page, retainedCache) {
+    await t.waitFor(
+        async () => {
+            assert.deepEqual(await page.evaluate(() => caches.keys()), [retainedCache]);
+            assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length), 0);
+        },
+        { timeout: 6000 },
+    );
+}
+
+void test('구버전 워커가 남아 있어도 앱 재방문 시 등록을 해제하고 학습 진도를 보존한다', async (t) => {
+    const { page } = await openWithLegacyWorker(t, '/tools/japanese-kana');
+    await button(page, '히라가나 あ행 시작').click();
+    await button(page, '다음 글자').click();
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('sorsmea.kana.v1') ?? '{}').resume?.index === 1);
+    await page.evaluate(async () => {
+        for (const name of ['sorsmea-public-old', 'sorsmea-kana-v1', 'sorsmea-kana-v2', 'other'])
+            await caches.open(name);
     });
-    context.setDefaultTimeout(45000);
-    const original = await context.newPage();
-    await original.goto('/');
-    await original.getByText('오프라인 준비 완료').waitFor();
+    await page.reload();
+    await expectRetired(t, page, 'other');
+    await button(page, '이어서 학습하기').click();
+    await button(page, 'い 발음 듣기').waitFor();
+});
 
-    revision++;
-    interrupted = true;
-    const updated = await context.newPage();
-    await updated.goto('/');
-    await updated.getByText('오프라인 준비 실패').waitFor();
-    await visit(original, 'timer');
-    await original.getByText('타이머', { exact: true }).first().waitFor();
+void test('기존 앱 주소로 갱신된 워커가 전용 캐시만 지우고 입력 중인 탭을 그대로 둔다', async (t) => {
+    const { page, update } = await openWithLegacyWorker(t, '/tools/discount-calculator');
+    await field(page, 'price').fill('12345');
+    await page.evaluate(async () => {
+        await caches.open('sorsmea-public-previous');
+        await caches.open('another-app');
+    });
+    await update();
+    await expectRetired(t, page, 'another-app');
+    assert.equal(await field(page, 'price').inputValue(), '12345');
+    await page.reload();
+    assert.equal(await page.evaluate(() => navigator.serviceWorker.controller), null);
+});
 
-    interrupted = false;
-    await button(updated, '다시 시도').click();
-    await updated.getByText(/새 버전을 준비했어요/).waitFor();
-    revision++;
-    await updated.reload();
-    await updated.getByText(/새 버전을 준비했어요/).waitFor();
-    await updated.waitForFunction(async () => !(await caches.has('sorsmea-public-test-2')));
-    assert.deepEqual(await updated.evaluate(async () => (await caches.keys()).sort()), [
-        'sorsmea-public-test-1',
-        'sorsmea-public-test-3',
-    ]);
-
-    await original.close();
-    await updated.close();
-    await context.setOffline(true);
-    const reopened = await context.newPage();
-    await visit(reopened, 'qr-code');
-    await field(reopened, 'content').waitFor();
-    assert.deepEqual(await reopened.evaluate(() => caches.keys()), ['sorsmea-public-test-3']);
+void test('처음 연 홈은 워커나 개별 도구, 일본어 음성을 미리 받지 않는다', async (t) => {
+    const page = await open(t);
+    await page.waitForLoadState('networkidle');
+    const assets = await page.evaluate(() =>
+        performance.getEntriesByType('resource').map((entry) => new URL(entry.name).pathname),
+    );
+    assert.deepEqual(
+        assets.filter((path) => /sw\.js|\/kana\/|JapaneseKana-|ApartmentMatch-/.test(path)),
+        [],
+    );
+    assert.deepEqual(await page.evaluate(() => caches.keys()), []);
+    assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length), 0);
 });

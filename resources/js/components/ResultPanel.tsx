@@ -33,7 +33,12 @@ export default function ResultPanel({
             <div aria-live={live ? 'polite' : 'off'} aria-atomic="true" className={styles.live}>
                 {result ? (
                     <div>
-                        <div className={styles.num} data-clock={!live || undefined} data-date={isDate || undefined}>
+                        <div
+                            className={styles.num}
+                            data-clock={!live || undefined}
+                            data-date={isDate || undefined}
+                            data-short={result.value.length <= 6 || undefined}
+                        >
                             {result.value}
                         </div>
                         <div className={styles.range}>

@@ -1,5 +1,6 @@
 import { Link, router, usePage, useRemember } from '@inertiajs/react';
 import {
+    Building2,
     Languages,
     Clock,
     CalendarHeart,
@@ -32,7 +33,8 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Button, Input, SearchField, ToggleButton } from 'react-aria-components';
-import valley from '../../images/valley.webp';
+import train from '../../images/train.webp';
+import mobileTrain from '../../images/train-mobile.webp';
 import SiteLayout from '../layouts/SiteLayout';
 import { matches, useBookmarks, useRecent } from '../tools/directory';
 import { categories, type Category, type Tool } from '../types/tools';
@@ -57,6 +59,7 @@ const icons: Record<string, LucideIcon> = {
     'photo-resizer': ImageDown,
     'korean-amount': Banknote,
     'japanese-kana': Languages,
+    'apartment-match': Building2,
     timer: Timer,
     stopwatch: TimerReset,
     'number-picker': Hash,
@@ -128,49 +131,32 @@ export default function Welcome({ tools }: { tools: Tool[] }) {
         <SiteLayout active={filters.category}>
             {!filtered && (
                 <div className={styles.feature}>
-                    <img src={valley} alt="" width="2172" height="724" />
+                    <picture>
+                        <source media="(max-width: 600px)" srcSet={mobileTrain} />
+                        <img
+                            src={train}
+                            alt="후지산 아래 바닷가를 달리는 주홍빛 열차"
+                            width="1774"
+                            height="887"
+                            fetchPriority="high"
+                        />
+                    </picture>
                     <div>
                         <p className={styles.category}>
                             <Sunrise aria-hidden />
-                            오늘의 추천
+                            오늘의 배움
                         </p>
-                        <h2 className="display-title">날짜 계산기</h2>
+                        <h2 className="display-title">일본어로 떠나는 작은 여행</h2>
                         <p>
-                            중요한 날까지 며칠 남았을까요?
+                            히라가나 다섯 글자를 읽고
                             <br />
-                            기념일과 만 나이도 계산해 보세요.
+                            소리를 들으며 익혀 보세요.
                         </p>
-                        <Link href="/tools/date-calculator" {...toolVisit('featured')} id="featured">
-                            날짜 계산기 열기 <ArrowRight aria-hidden />
+                        <Link href="/tools/japanese-kana" {...toolVisit('featured')} id="featured">
+                            히라가나 연습하기 <ArrowRight aria-hidden />
                         </Link>
                     </div>
                 </div>
-            )}
-            {!filtered && recent.list.length > 0 && (
-                <section className={styles.recent} aria-label="최근 사용한 도구">
-                    <strong>최근 사용</strong>
-                    {recent.list.map((slug) => {
-                        const tool = tools.find((entry) => entry.slug === slug);
-                        return (
-                            tool && (
-                                <Link
-                                    key={slug}
-                                    id={'recent-' + slug}
-                                    href={'/tools/' + slug}
-                                    {...toolVisit('recent-' + slug)}
-                                >
-                                    {tool.name}
-                                </Link>
-                            )
-                        );
-                    })}
-                    <Button onPress={recent.clear}>기록 지우기</Button>
-                    {recent.clearFailed && (
-                        <span role="alert">
-                            기록을 지우지 못했어요. 브라우저의 저장 설정을 확인하고 다시 시도하세요.
-                        </span>
-                    )}
-                </section>
             )}
             <section className={styles.directory} aria-label="도구 목록">
                 <div className={styles.toolbar}>
@@ -205,6 +191,32 @@ export default function Welcome({ tools }: { tools: Tool[] }) {
                         )}
                     </SearchField>
                 </div>
+                {!filtered && recent.list.length > 0 && (
+                    <section className={styles.recent} aria-label="최근 사용한 도구">
+                        <strong>최근 사용</strong>
+                        {recent.list.map((slug) => {
+                            const tool = tools.find((entry) => entry.slug === slug);
+                            return (
+                                tool && (
+                                    <Link
+                                        key={slug}
+                                        id={'recent-' + slug}
+                                        href={'/tools/' + slug}
+                                        {...toolVisit('recent-' + slug)}
+                                    >
+                                        {tool.name}
+                                    </Link>
+                                )
+                            );
+                        })}
+                        <Button onPress={recent.clear}>기록 지우기</Button>
+                        {recent.clearFailed && (
+                            <span role="alert">
+                                기록을 지우지 못했어요. 브라우저의 저장 설정을 확인하고 다시 시도하세요.
+                            </span>
+                        )}
+                    </section>
+                )}
                 <div className={styles.summary}>
                     <span role="status">
                         {filtered &&

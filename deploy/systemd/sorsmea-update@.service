@@ -1,6 +1,6 @@
 [Unit]
 Description=Install signed Sorsmea release %i
-After=network-online.target postgresql.service
+After=network-online.target
 Wants=network-online.target
 
 [Service]

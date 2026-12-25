@@ -15,7 +15,7 @@ import {
     type Session,
 } from '../resources/js/kana/practice.ts';
 
-void test('문자표의 단계별 수량과 읽기 자료 및 오프라인 음성 파일이 일치한다', () => {
+void test('문자표의 단계별 수량과 읽기 자료 및 발음 파일이 일치한다', () => {
     for (const script of scripts) {
         const rows = course(script);
         const counts = stages.map((stage) => rows.filter((l) => l.stage === stage).flatMap((l) => l.keys).length);

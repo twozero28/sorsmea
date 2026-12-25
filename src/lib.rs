@@ -1,3 +1,4 @@
+mod apartments;
 mod app;
 pub mod config;
 mod console;

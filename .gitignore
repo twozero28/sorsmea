@@ -20,13 +20,15 @@
 /.vite
 /.vscode
 /.zed
+/bootstrap/apartments
 /bootstrap/ssr
 /node_modules
 /public/build
 /public/hot
 /storage/framework/sessions/
+*.sqlite
+*.sqlite-*
 /target
 Thumbs.db
 
 /dist
-/public/sw.js

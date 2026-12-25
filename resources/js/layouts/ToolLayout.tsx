@@ -29,8 +29,21 @@ export default function ToolLayout({ tool, dateLabel, description, children }: P
     const { saved, toggle, volatile } = useBookmarks();
     useEffect(() => rememberTool(tool.slug), [tool.slug]);
     const bookmarked = saved.includes(tool.slug);
+    const back = (
+        <Link href="/" onBefore={returnToList} aria-label="목록으로" title="목록으로">
+            <ArrowLeft aria-hidden />
+            <span>목록으로</span>
+        </Link>
+    );
+    const action = bookmarked ? '보관 중' : '보관함에 저장';
+    const bookmark = (
+        <ToggleButton isSelected={bookmarked} onChange={() => toggle(tool.slug)} aria-label={action}>
+            <Bookmark aria-hidden fill={bookmarked ? 'currentColor' : 'none'} />
+            <span>{action}</span>
+        </ToggleButton>
+    );
     return (
-        <SiteLayout active={categoryKey(tool.category)}>
+        <SiteLayout active={categoryKey(tool.category)} toolActions={{ back, bookmark }}>
             <div className={styles.hero} data-kana={tool.slug === 'japanese-kana' || undefined}>
                 <div className={styles.intro}>
                     <div className={styles.category}>
@@ -43,15 +56,9 @@ export default function ToolLayout({ tool, dateLabel, description, children }: P
                 <img src={tool.slug === 'date-calculator' ? valley : pictures[tool.category]} alt="" />
             </div>
             <div className={styles.bar}>
-                <Link href="/" onBefore={returnToList}>
-                    <ArrowLeft aria-hidden />
-                    목록으로
-                </Link>
+                {back}
                 {dateLabel && <span>{dateLabel}</span>}
-                <ToggleButton isSelected={bookmarked} onChange={() => toggle(tool.slug)}>
-                    <Bookmark aria-hidden fill={bookmarked ? 'currentColor' : 'none'} />
-                    {bookmarked ? '보관 중' : '보관함에 저장'}
-                </ToggleButton>
+                {bookmark}
             </div>
             {volatile && <p role="status">이 기기에 저장할 수 없어 새로고침하기 전까지만 보관해요.</p>}
             {children}

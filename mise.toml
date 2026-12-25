@@ -3,21 +3,21 @@ node = "26"
 pnpm = "12"
 
 [tasks.setup]
-description = "로컬 환경과 데이터베이스 준비"
+description = "로컬 환경과 SQLite 준비"
 run = """
 set -eu
 if [ ! -f .env ]; then cp .env.example .env; fi
 if [ ! -f .env.testing ]; then cp .env.testing.example .env.testing; fi
 pnpm install --frozen-lockfile
-docker compose up -d --wait postgres
+mkdir -p storage/app
 if grep -q '^APP_KEY=$' .env; then cargo run --locked -- key:generate; fi
 cargo run --locked -- migrate
 """
 
 [tasks.dev]
-description = "PostgreSQL, Laravel Rust, Vite 개발 서버 실행"
+description = "Laravel Rust, Vite 개발 서버 실행"
 run = """
-docker compose up -d --wait postgres
+mkdir -p storage/app
 pnpm run dev
 """
 
@@ -32,4 +32,5 @@ pnpm run test
 pnpm run types:check
 pnpm run check
 pnpm run build:ssr
+pnpm run apartments:build
 """

@@ -1,9 +1,9 @@
 export const categories = {
     home: '홈',
+    language: '언어 공부',
     calculators: '계산기',
     daily: '생활 도구',
     fun: '재미',
-    language: '언어 공부',
 } as const;
 export type Category = keyof typeof categories;
 

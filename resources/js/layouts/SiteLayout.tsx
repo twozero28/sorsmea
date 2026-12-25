@@ -3,7 +3,6 @@ import { Minus, Plus, Sun, Moon, Monitor } from 'lucide-react';
 import { type MouseEvent, type ReactNode, useEffect, useState } from 'react';
 import { Button, I18nProvider } from 'react-aria-components';
 import TimerNotice from '../components/TimerNotice';
-import OfflineStatus from '../components/OfflineStatus';
 import { readLocal, writeLocal } from '../tools/local';
 import { categories, type Category } from '../types/tools';
 import { directoryUrl } from '../tools/directory';
@@ -25,14 +24,42 @@ interface Props {
     children: ReactNode;
     active?: Category;
     centered?: boolean;
+    toolActions?: { back: ReactNode; bookmark: ReactNode };
 }
 
-export default function SiteLayout({ children, active, centered = false }: Props) {
+export default function SiteLayout({ children, active, toolActions, centered = false }: Props) {
     const timerPage = usePage().component === 'Timer';
+    const [level, setLevel] = useState(0);
+    const [wide, setWide] = useState(false);
+    useEffect(() => {
+        const media = matchMedia('(min-width: 1221px)');
+        const sync = () => setWide(media.matches);
+        sync();
+        media.addEventListener('change', sync);
+        return () => media.removeEventListener('change', sync);
+    }, []);
+
+    const singleRow = wide && level === 0;
     const logo = (
         <Link className={styles.logo} href="/" aria-label="Sorsmea 홈">
             Sorsmea
         </Link>
+    );
+    const navigation = (
+        <nav key="categories" aria-label="도구 분류" data-tool={!!toolActions || undefined}>
+            {toolActions && <div className={styles.shortcut}>{toolActions.back}</div>}
+            {(Object.keys(categories) as Category[]).map((key) => (
+                <Link
+                    className={key === 'home' ? styles.home : undefined}
+                    key={key}
+                    href={directoryUrl(key)}
+                    aria-current={key === active ? 'page' : undefined}
+                >
+                    {categories[key]}
+                </Link>
+            ))}
+            {toolActions && <div className={styles.shortcut}>{toolActions.bookmark}</div>}
+        </nav>
     );
     return (
         <I18nProvider locale="ko-KR">
@@ -42,31 +69,23 @@ export default function SiteLayout({ children, active, centered = false }: Props
                 </a>
                 <header id="page-top" tabIndex={-1} className={styles.header}>
                     {active === 'home' ? <h1 aria-label="Sorsmea · 생활 계산기와 일상 도구">{logo}</h1> : logo}
-                    <nav aria-label="도구 분류">
-                        {(Object.keys(categories) as Category[]).map((key) => (
-                            <Link key={key} href={directoryUrl(key)} aria-current={key === active ? 'page' : undefined}>
-                                {categories[key]}
-                            </Link>
-                        ))}
-                    </nav>
+                    {singleRow && navigation}
                     <div className={styles.settings}>
                         <Theme />
-                        <TextSize />
+                        <TextSize level={level} setLevel={setLevel} />
                     </div>
+                    {!singleRow && navigation}
                 </header>
                 {!timerPage && <TimerNotice />}
                 <main id="main" tabIndex={-1} className={centered ? styles.content : undefined}>
                     {children}
                 </main>
-                <OfflineStatus />
             </div>
         </I18nProvider>
     );
 }
 
-function TextSize() {
-    const [level, setLevel] = useState(0);
-
+function TextSize({ level, setLevel }: { level: number; setLevel: (level: number) => void }) {
     useEffect(() => {
         try {
             const saved = Number(localStorage.getItem(storageKey));
@@ -74,7 +93,7 @@ function TextSize() {
         } catch {
             // 저장소를 사용할 수 없으면 기본 크기로 시작한다.
         }
-    }, []);
+    }, [setLevel]);
 
     useEffect(() => {
         document.documentElement.style.fontSize = sizes[level] + '%';

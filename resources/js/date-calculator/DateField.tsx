@@ -1,11 +1,12 @@
-import { type CalendarDate, toCalendarDate, toZoned } from '@internationalized/date';
+import { type CalendarDate, parseDate, toCalendarDate, toZoned } from '@internationalized/date';
 import { CalendarDays, ChevronLeft, ChevronRight, TriangleAlert } from 'lucide-react';
-import { type ComponentProps, useEffect, useState } from 'react';
+import { type ComponentProps, useContext, useEffect, useId, useState, useSyncExternalStore } from 'react';
 import {
     Button,
     Calendar,
     CalendarCell,
     CalendarGrid,
+    DateFieldStateContext,
     DateInput,
     DatePicker,
     DateSegment,
@@ -29,7 +30,90 @@ interface Props {
     onIncomplete: () => void;
 }
 
-export default function DateField({ name, label, value, today, onChange, onIncomplete, error }: Props) {
+const nativeQuery = '(pointer: coarse), (max-width: 800px)';
+
+function subscribe(notify: () => void) {
+    const media = window.matchMedia(nativeQuery);
+    media.addEventListener('change', notify);
+    return () => media.removeEventListener('change', notify);
+}
+
+export default function DateField(props: Props) {
+    const [partial, setPartial] = useState(false);
+    const [focused, setFocused] = useState(false);
+    const native = useSyncExternalStore(
+        subscribe,
+        () => window.matchMedia(nativeQuery).matches,
+        () => true,
+    );
+    // 일부만 지운 날짜는 DatePicker 안에만 남아 있으므로 편집을 마친 뒤 입력기를 바꾼다.
+    if (native && !partial && !focused) return <NativeDateField {...props} />;
+    return <DesktopDateField {...props} onPartialChange={setPartial} onFocusChange={setFocused} />;
+}
+
+function NativeDateField({ name, label, value, today, onChange, error }: Props) {
+    const id = useId();
+    return (
+        <div className={styles.field} data-invalid={!!error || undefined}>
+            <div className={styles.caption}>
+                <label htmlFor={id}>{label}</label>
+                <Button
+                    className={styles.todayButton}
+                    aria-label={'오늘 (' + label + ')'}
+                    onPress={() => onChange(today)}
+                >
+                    오늘
+                </Button>
+            </div>
+            <div className={`${styles.picker} ${styles.nativeDate}`} data-date-input={name}>
+                <input
+                    id={id}
+                    type="date"
+                    name={name}
+                    min="0001-01-01"
+                    max="9999-12-31"
+                    aria-required="true"
+                    aria-invalid={!!error}
+                    aria-describedby={error ? id + '-error' : undefined}
+                    value={value?.toString() ?? ''}
+                    onChange={({ currentTarget }) => {
+                        const date = currentTarget.value;
+                        onChange(date && currentTarget.validity.valid ? parseDate(date) : null);
+                    }}
+                />
+                {value && (
+                    <span aria-hidden className={styles.weekday}>
+                        ({weekday(value)[0]})
+                    </span>
+                )}
+                <CalendarDays aria-hidden />
+            </div>
+            {error && (
+                <div id={id + '-error'} className={styles.error} role="alert">
+                    <TriangleAlert aria-hidden />
+                    {error}
+                </div>
+            )}
+        </div>
+    );
+}
+
+interface DesktopProps extends Props {
+    onPartialChange: (partial: boolean) => void;
+    onFocusChange: (focused: boolean) => void;
+}
+
+function DesktopDateField({
+    name,
+    label,
+    value,
+    today,
+    onChange,
+    onIncomplete,
+    onPartialChange,
+    onFocusChange,
+    error,
+}: DesktopProps) {
     const [revision, setRevision] = useState(0);
 
     function selectToday() {
@@ -42,6 +126,7 @@ export default function DateField({ name, label, value, today, onChange, onIncom
             value={value}
             placeholderValue={today}
             onChange={(date) => onChange(date && toCalendarDate(date))}
+            onFocusChange={onFocusChange}
             isInvalid={!!error}
             className={styles.field}
             granularity="day"
@@ -59,7 +144,13 @@ export default function DateField({ name, label, value, today, onChange, onIncom
             </div>
             <Group data-date-input={name} className={styles.picker}>
                 <DateInput key={revision} className={styles.parts}>
-                    {(part) => <Segment segment={part} onIncomplete={onIncomplete} />}
+                    {(part) =>
+                        part.type === 'year' ? (
+                            <YearSegment segment={part} onIncomplete={onIncomplete} onPartialChange={onPartialChange} />
+                        ) : (
+                            <DateSegment segment={part} className={styles.segment} />
+                        )
+                    }
                 </DateInput>
                 {value && <span className={styles.weekday}>({weekday(value)[0]})</span>}
                 <Button className={styles.open} aria-label="달력 열기">
@@ -93,13 +184,17 @@ export default function DateField({ name, label, value, today, onChange, onIncom
     );
 }
 
-// 연·월·일 중 일부만 지우면 DatePicker가 직전 값을 유지할 수 있다.
-function Segment({
+// DateInput 안에서 한 번만 연·월·일의 전체 편집 상태를 확인한다.
+function YearSegment({
     segment,
     onIncomplete,
-}: Pick<ComponentProps<typeof DateSegment>, 'segment'> & Pick<Props, 'onIncomplete'>) {
+    onPartialChange,
+}: Pick<ComponentProps<typeof DateSegment>, 'segment'> & Pick<DesktopProps, 'onIncomplete' | 'onPartialChange'>) {
+    const fields = useContext(DateFieldStateContext)?.segments.filter((part) => part.isEditable) ?? [];
+    const partial = fields.some((part) => part.isPlaceholder) && fields.some((part) => !part.isPlaceholder);
     useEffect(() => {
-        if (segment.isPlaceholder) onIncomplete();
-    }, [segment.isPlaceholder, onIncomplete]);
+        if (partial) onIncomplete();
+        onPartialChange(partial);
+    }, [partial, onIncomplete, onPartialChange]);
     return <DateSegment segment={segment} className={styles.segment} />;
 }

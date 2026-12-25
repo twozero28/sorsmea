@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 const baseURL = process.env.BROWSER_BASE_URL ?? 'http://localhost:8000';
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
-test('홈과 모든 도구의 두 테마에서 대비와 접근성, 큰 글씨의 화면 너비를 확인한다', async (t) => {
+void test('홈과 모든 도구의 두 테마에서 대비와 접근성, 큰 글씨의 화면 너비를 확인한다', async (t) => {
     const browser = await chromium.launch({ channel: 'chrome' });
     t.after(() => browser.close());
     const page = await browser.newPage({
@@ -18,7 +18,7 @@ test('홈과 모든 도구의 두 테마에서 대비와 접근성, 큰 글씨�
     await page.goto('/');
     await page.waitForSelector('html[data-text-size]');
     const urls = await page.locator('main li a').evaluateAll((nodes) => nodes.map((node) => node.pathname));
-    assert.equal(urls.length, 22);
+    assert.equal(urls.length, 23);
     const failures = [];
     for (const path of ['/', ...urls]) {
         await page.goto(path);

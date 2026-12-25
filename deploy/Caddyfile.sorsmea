@@ -8,6 +8,7 @@ sorsmea.com {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		Referrer-Policy "strict-origin-when-cross-origin"
 	}
+	header /sw.js Cache-Control "no-store"
 	header /release.txt Cache-Control "no-store"
 	reverse_proxy 127.0.0.1:8000
 }

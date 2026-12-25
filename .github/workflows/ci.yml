@@ -16,25 +16,11 @@ jobs:
     rust:
         name: Rust
         runs-on: ubuntu-latest
-        services:
-            postgres:
-                image: postgres:18-alpine
-                env:
-                    POSTGRES_PASSWORD: password
-                    POSTGRES_DB: sorsmea_test
-                ports:
-                    - 5432:5432
-                options: >-
-                    --health-cmd "pg_isready -U postgres"
-                    --health-interval 5s
-                    --health-timeout 5s
-                    --health-retries 10
         env:
             CARGO_TERM_COLOR: always
             CARGO_INCREMENTAL: 0
             # Override .cargo/config.toml's shared local build-dir for rust-cache...
             CARGO_BUILD_BUILD_DIR: '{workspace-root}/target'
-            DATABASE_URL: postgres://postgres:password@127.0.0.1:5432/sorsmea_test
         steps:
             - uses: actions/checkout@v7
 
@@ -72,6 +58,9 @@ jobs:
             - name: Install dependencies
               run: pnpm install --frozen-lockfile
 
+            - name: Test
+              run: pnpm run test
+
             - name: Typecheck
               run: pnpm run types:check
 
@@ -79,4 +68,6 @@ jobs:
               run: pnpm run check
 
             - name: Build assets
-              run: pnpm run build:ssr
+              run: |
+                  pnpm run build:ssr
+                  pnpm run apartments:build

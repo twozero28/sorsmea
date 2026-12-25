@@ -20,21 +20,6 @@ jobs:
         environment: production
         permissions:
             contents: write
-        services:
-            postgres:
-                image: postgres:16
-                env:
-                    POSTGRES_DB: sorsmea_test
-                    POSTGRES_PASSWORD: password
-                ports:
-                    - 5432:5432
-                options: >-
-                    --health-cmd "pg_isready -U postgres"
-                    --health-interval 5s
-                    --health-timeout 5s
-                    --health-retries 12
-        env:
-            DATABASE_URL: postgres://postgres:password@127.0.0.1:5432/sorsmea_test
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -59,6 +44,7 @@ jobs:
                   pnpm run types:check
                   pnpm run check
                   pnpm run build:ssr
+                  pnpm run apartments:build
             - name: Generate release notes
               run: |
                   notes="$RUNNER_TEMP/release-notes.md"
@@ -125,7 +111,7 @@ jobs:
     verify:
         needs: deploy
         runs-on: ubuntu-24.04
-        timeout-minutes: 20
+        timeout-minutes: 40
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -141,3 +127,5 @@ jobs:
               run: |
                   pnpm run seo:check https://sorsmea.com/
                   BROWSER_BASE_URL=https://sorsmea.com pnpm run test:browser
+            - name: Verify live apartment rankings and sales
+              run: node deploy/check-apartments.mjs https://sorsmea.com/

@@ -1,7 +1,7 @@
 [Unit]
 Description=Sorsmea Laravel Rust
-After=network.target postgresql.service sorsmea-ssr.service
-Wants=postgresql.service sorsmea-ssr.service
+After=network.target sorsmea-ssr.service
+Wants=sorsmea-ssr.service
 
 [Service]
 User=sorsmea
@@ -9,6 +9,8 @@ Group=sorsmea
 WorkingDirectory=/srv/sorsmea/current
 EnvironmentFile=/etc/sorsmea/app.env
 EnvironmentFile=/etc/sorsmea/verification.env
+EnvironmentFile=-/etc/sorsmea/apartments.env
+EnvironmentFile=-/srv/sorsmea/current/database/sqlite.conf
 ExecStartPre=/srv/sorsmea/current/sorsmea migrate --force
 ExecStart=/srv/sorsmea/current/sorsmea
 Restart=on-failure

@@ -10,6 +10,7 @@ async fn each_tool_opens_with_its_own_page_and_title(app: Application) {
         ("average-calculator", "AverageCalculator", "평균 계산기"),
         ("character-counter", "CharacterCounter", "글자 수 세기"),
         ("unit-converter", "UnitConverter", "단위 변환기"),
+        ("apartment-match", "ApartmentMatch", "나의 아파트 궁합"),
         ("japanese-kana", "JapaneseKana", "히라가나·가타카나 학습"),
         ("timer", "Timer", "타이머"),
         ("stopwatch", "Stopwatch", "스톱워치"),

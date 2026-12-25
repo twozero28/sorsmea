@@ -8,7 +8,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     // 배포 서버에서 node_modules 없이 SSR을 실행한다.
     ssr: isSsrBuild ? { noExternal: true } : undefined,
     lint: {
-        ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**'],
+        ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'bootstrap/apartments/**', 'storage/**', 'target/**'],
         options: { denyWarnings: true, typeAware: true, typeCheck: true },
     },
     fmt: {
