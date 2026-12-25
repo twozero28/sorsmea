@@ -254,19 +254,28 @@ void test('날짜 일부를 지우고 화면을 좁혀도 이전 값으로 계�
 void test('작은 화면에서 연도만 지운 뒤 화면을 넓혀도 월과 일을 이어서 편집한다', async (t) => {
     const page = await open(t, '/tools/date-calculator');
     const start = field(page, 'start');
-    await start.fill('2024-02-29');
+    await start.fill('2024-02-28');
     await start.blur();
     await start.focus();
+    // 운영체제마다 날짜의 첫 칸이 달라서, 어떤 값이 바뀌는지 확인해 연도로 이동한다.
+    for (let i = 0; i < 3; i++) {
+        await start.press('ArrowUp');
+        const changed = await start.inputValue();
+        await start.press('ArrowDown');
+        if (changed === '2025-02-28') break;
+        await start.press('ArrowRight');
+    }
+    assert.equal(await start.inputValue(), '2024-02-28');
     await start.press('Backspace');
     await page.setViewportSize({ width: 1000, height: 800 });
     await page.locator('[data-date-input="end"] [role="spinbutton"]').first().waitFor();
     assert.ok(await start.evaluate((el) => el === document.activeElement && el.validity.badInput));
     await start.pressSequentially('2020');
-    assert.equal(await start.inputValue(), '2020-02-29');
+    assert.equal(await start.inputValue(), '2020-02-28');
     await start.blur();
     await page.locator('[data-date-input="start"] [role="spinbutton"]').first().waitFor();
     await page.setViewportSize({ width: 390, height: 800 });
-    assert.equal(await start.inputValue(), '2020-02-29');
+    assert.equal(await start.inputValue(), '2020-02-28');
 });
 
 void test('도구의 목록과 보관 버튼이 이동할 때 같은 조작에 초점이 남는다', async (t) => {
