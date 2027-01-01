@@ -1,0 +1,2750 @@
+{
+    "대한민국": ["South Korea", "韓国", "韩国", "Corea del Sur"],
+    "미국": ["United States", "アメリカ合衆国", "美国", "Estados Unidos"],
+    "영국": ["United Kingdom", "イギリス", "英国", "Reino Unido"],
+    "캐나다": ["Canada", "カナダ", "加拿大", "Canadá"],
+    "일본": ["Japan", "日本", "日本", "Japón"],
+    "중국": ["China", "中国", "中国", "China"],
+    "스페인": ["Spain", "スペイン", "西班牙", "España"],
+    "멕시코": ["Mexico", "メキシコ", "墨西哥", "México"],
+    "언어 전환 제안 닫기": [
+        "Dismiss language suggestion",
+        "言語の提案を閉じる",
+        "关闭语言切换建议",
+        "Cerrar la sugerencia de idioma"
+    ],
+    "Sorsmea 홈": ["Sorsmea home", "Sorsmea ホーム", "Sorsmea 首页", "Inicio de Sorsmea"],
+    "도구 분류": ["Tool categories", "ツールの分類", "工具分类", "Categorías"],
+    "본문으로 건너뛰기": ["Skip to content", "本文へ移動", "跳到正文", "Saltar al contenido"],
+    "Sorsmea · 생활 계산기와 일상 도구": [
+        "Sorsmea · Everyday tools and calculators",
+        "Sorsmea · 暮らしの計算機とツール",
+        "Sorsmea · 日常工具和计算器",
+        "Sorsmea · Herramientas y calculadoras"
+    ],
+    "글자 크기": ["Text size", "文字サイズ", "字号", "Tamaño del texto"],
+    "글자 작게": ["Smaller text", "文字を小さく", "缩小字号", "Reducir texto"],
+    "가": ["A", "あ", "字", "A"],
+    "글자 크게": ["Larger text", "文字を大きく", "放大字号", "Ampliar texto"],
+    "화면 테마": ["Theme", "テーマ", "主题", "Tema"],
+    "기기 테마": ["System", "端末に合わせる", "跟随系统", "Sistema"],
+    "밝게": ["Light", "ライト", "浅色", "Claro"],
+    "어둡게": ["Dark", "ダーク", "深色", "Oscuro"],
+    "생활 도구": ["Everyday", "生活ツール", "日常工具", "Utilidades"],
+    "언어 공부": ["Languages", "語学", "语言学习", "Idiomas"],
+    "목록으로": ["Back to tools", "一覧へ", "返回列表", "Volver"],
+    "보관 중": ["Saved", "保存済み", "已收藏", "Guardado"],
+    "보관함에 저장": ["Save tool", "保存する", "收藏工具", "Guardar"],
+    "이 기기에 저장할 수 없어 새로고침하기 전까지만 보관해요.": [
+        "Bookmarks will be lost on refresh.",
+        "再読み込みすると保存内容は消えます。",
+        "刷新后收藏将丢失。",
+        "Los favoritos se perderán al recargar."
+    ],
+    "맨 위로": ["Back to top", "先頭へ", "返回顶部", "Volver arriba"],
+    "나이와 띠 확인하기": ["Check age and zodiac", "年齢と干支を見る", "查看年龄与生肖", "Calcular edad y signo"],
+    "생년월일": ["Date of birth", "生年月日", "出生日期", "Fecha de nacimiento"],
+    "기준일": ["Reference date", "基準日", "基准日", "Fecha de referencia"],
+    "마음 여행 안내소": ["A journey home", "心の旅案内所", "心灵旅行社", "Viaje a casa"],
+    "당신의 마음에는": ["What kind of neighborhood", "心の中には", "你的心里", "¿Qué barrio"],
+    "어떤 동네가 살고 있나요?": ["feels like home?", "どんな街がありますか？", "住着怎样的街区？", "llevas dentro?"],
+    "목적지가 비어 있는 여행권이 도착했어요. 마음이 가는 장면을 고르면 나와 어울리는 아파트를 찾을 수 있어요.": [
+        "Discover apartments in Korea that suit your tastes.",
+        "好みに合う韓国のマンションを探しましょう。",
+        "找出与你喜好相符的韩国公寓。",
+        "Descubre apartamentos en Corea según tus gustos."
+    ],
+    "편도 여행권": ["One-way ticket", "片道切符", "单程票", "Billete de ida"],
+    "12~20문항": ["12–20 questions", "12〜20問", "12–20 题", "12–20 preguntas"],
+    "나의 취향 → 전국 아파트": [
+        "Your preferences → Korean apartments",
+        "好み → 韓国のマンション",
+        "偏好 → 韩国公寓",
+        "Gustos → Apartamentos en Corea"
+    ],
+    "답에 따라 여정의 길이가 달라져요.": [
+        "The length depends on your answers.",
+        "回答によって長さが変わります。",
+        "题数随回答而变。",
+        "La duración depende de tus respuestas."
+    ],
+    "여행 시작하기": ["Start the journey", "旅を始める", "开始旅行", "Empezar el viaje"],
+    "마지막 답 바꾸기": ["Change last answer", "前の答えを変更", "修改上一个答案", "Cambiar la respuesta"],
+    "처음으로": ["Start over", "最初から", "重新开始", "Reiniciar"],
+    "번째 장면 · 최대": ["of up to", "場面目・最大", "幕 · 最多", "de un máximo de"],
+    "이전으로": ["Back", "戻る", "返回", "Volver"],
+    "조금만 더 알아볼게요.": ["A few more questions.", "あと少しです。", "还有几道题。", "Unas preguntas más."],
+    "12~20번째 장면에서 끝나요.": [
+        "Ends between 12 and 20.",
+        "12〜20問で終了します。",
+        "共 12–20 题。",
+        "Termina entre 12 y 20."
+    ],
+    "평균 계산하기": ["Calculate average", "平均を計算", "计算平均值", "Calcular promedio"],
+    "숫자 사이에 공백이나 쉼표, 줄바꿈을 넣으세요. 천 단위 쉼표는 빼 주세요.": [
+        "Separate values with spaces or new lines.",
+        "数値を空白か改行で区切ります。",
+        "用空格或换行分隔数值。",
+        "Escribe 1,5 para uno y medio. Separa los valores con espacios o saltos de línea."
+    ],
+    "70, 80, 90의 평균은 80이에요. 중앙값은 크기순으로 놓았을 때 가운데 값이고, 짝수 개면 가운데 두 값의 평균이에요.": [
+        "The mean of 70, 80 and 90 is 80. To find the median, sort the numbers and take the middle value. If there are two middle values, use their mean.",
+        "70、80、90の平均は80です。中央値は順に並べたときの中央の値で、個数が偶数なら中央の2つの値の平均です。",
+        "70、80、90 的平均数是 80。将数字按大小排列，中间的数就是中位数。若有两个数在中间，取它们的平均数。",
+        "La media de 70, 80 y 90 es 80. La mediana es el valor central de la lista ordenada. Si hay dos valores centrales, se usa su media."
+    ],
+    "숫자 목록": ["Numbers", "数値リスト", "数字列表", "Números"],
+    "쉼표, 공백 또는 줄바꿈으로 구분해 주세요.": [
+        "Separate with commas, spaces or new lines.",
+        "カンマ、空白、改行で区切ります。",
+        "用逗号、空格或换行分隔。",
+        "Usa espacios o saltos de línea. La coma indica decimales."
+    ],
+    "목표·읽기 시간은 공백": [
+        "Goal and reading time · spaces",
+        "目標と読書時間・空白",
+        "目标和阅读时间 · 空格",
+        "Objetivo y lectura · espacios"
+    ],
+    "· 분당 500자 기준": ["· 500 characters/min", "・毎分500字", "· 每分钟500字", "· 500 caracteres/min"],
+    "예상 읽기 시간": ["Reading time", "読書時間", "阅读时间", "Tiempo de lectura"],
+    "분": ["min", "分", "分", "min"],
+    "목표": ["Goal", "目標", "目标", "Objetivo"],
+    "자": ["characters", "字", "字", "caracteres"],
+    "초과": ["over", "超過", "超出", "de más"],
+    "남음": ["left", "残り", "剩余", "restantes"],
+    "글 입력": ["Text", "本文", "文本", "Texto"],
+    "여기에 글을 쓰거나 붙여 넣으세요.": [
+        "Write or paste text here.",
+        "ここに入力または貼り付けます。",
+        "在此输入或粘贴文本。",
+        "Escribe o pega el texto aquí."
+    ],
+    "목표 글자 수(선택)": [
+        "Character goal (optional)",
+        "目標文字数（任意）",
+        "目标字数（可选）",
+        "Objetivo (opcional)"
+    ],
+    "목표는 1~999,999,999 사이의 정수로 입력하세요.": [
+        "Enter a whole number from 1 to 999,999,999.",
+        "1〜999,999,999の整数を入力してください。",
+        "请输入 1 至 999,999,999 的整数。",
+        "Escribe un entero entre 1 y 999 999 999."
+    ],
+    "목표와 읽기 시간에서 공백 제외": [
+        "Exclude spaces from goal and time",
+        "目標と時間から空白を除く",
+        "目标和时间不计空格",
+        "Excluir espacios del objetivo y del tiempo"
+    ],
+    "초과 부분": ["Over limit", "超過分", "超出部分", "Exceso"],
+    "모두 지우기": ["Clear all", "すべて消去", "全部清除", "Borrar todo"],
+    "글자 수": ["Character count", "文字数", "字数", "Caracteres"],
+    "기념일 이름을 입력해 주세요.": [
+        "Enter an event name.",
+        "予定名を入力してください。",
+        "请输入活动名称。",
+        "Escribe el nombre del evento."
+    ],
+    "기념일 이름": ["Event name", "予定名", "活动名称", "Nombre del evento"],
+    "가족 여행": ["Family trip", "家族旅行", "家庭旅行", "Viaje familiar"],
+    "수정 저장": ["Save changes", "変更を保存", "保存更改", "Guardar cambios"],
+    "디데이 추가": ["Add countdown", "予定を追加", "添加倒计时", "Añadir evento"],
+    "취소": ["Cancel", "キャンセル", "取消", "Cancelar"],
+    "저장할 수 없어 새로고침하면 기록이 사라져요.": [
+        "Storage unavailable. Refreshing clears your entries.",
+        "保存できません。再読み込みで消えます。",
+        "无法保存，刷新后会清除。",
+        "Al recargar se perderán los datos."
+    ],
+    "내 디데이": ["My countdowns", "マイリスト", "我的倒计时", "Mis cuentas atrás"],
+    "첫 기념일을 추가해 보세요.": [
+        "Add your first event.",
+        "最初の予定を追加しましょう。",
+        "添加第一个活动。",
+        "Añade tu primer evento."
+    ],
+    "수정": ["Edit", "編集", "编辑", "Editar"],
+    "삭제": ["Delete", "削除", "删除", "Eliminar"],
+    "전체 도구": ["All tools", "すべてのツール", "全部工具", "Todas las herramientas"],
+    "후지산 아래 바닷가를 달리는 주홍빛 열차": [
+        "A red train on the coast below Mount Fuji",
+        "富士山の麓の海辺を走る朱色の電車",
+        "富士山下沿海行驶的红色列车",
+        "Un tren rojo junto al mar al pie del monte Fuji"
+    ],
+    "오늘의 배움": ["Today’s lesson", "今日の学び", "今日学习", "Lección del día"],
+    "일본어로 떠나는 작은 여행": [
+        "A little journey into Japanese",
+        "日本語の小さな旅",
+        "日语小旅行",
+        "Un viaje al japonés"
+    ],
+    "히라가나 다섯 글자를 읽고": [
+        "Read five hiragana characters",
+        "ひらがなを五つ読んで",
+        "读五个平假名，",
+        "Lee cinco hiragana"
+    ],
+    "소리를 들으며 익혀 보세요.": [
+        "and learn their sounds.",
+        "音を聞いて覚えましょう。",
+        "听发音，记住它们。",
+        "y escucha cómo suenan."
+    ],
+    "히라가나 연습하기": ["Practice hiragana", "ひらがなの練習", "练习平假名", "Practicar hiragana"],
+    "도구 목록": ["Tool directory", "ツール一覧", "工具列表", "Herramientas"],
+    "보관함": ["Saved", "保存済み", "收藏", "Favoritos"],
+    "도구 검색": ["Search tools", "ツールを検索", "搜索工具", "Buscar herramientas"],
+    "최근 사용한 도구": ["Recently used tools", "最近使ったツール", "最近使用的工具", "Herramientas recientes"],
+    "최근 사용": ["Recent", "最近使用", "最近使用", "Recientes"],
+    "기록 지우기": ["Clear history", "履歴を消去", "清除记录", "Borrar historial"],
+    "기록을 지우지 못했어요. 브라우저의 저장 설정을 확인하고 다시 시도하세요.": [
+        "Could not clear history. Check browser storage.",
+        "履歴を消去できません。ブラウザの保存設定をご確認ください。",
+        "无法清除记录，请检查浏览器存储设置。",
+        "Revisa el almacenamiento del navegador."
+    ],
+    "도구": ["Tools", "ツール", "工具", "Herramientas"],
+    "보관한 도구가 없어요. 도구 화면에서 ‘보관함에 저장’을 눌러 주세요.": [
+        "No saved tools yet. Select Save tool on a tool page.",
+        "ツールの画面で保存してください。",
+        "暂无收藏，请在工具页选择收藏。",
+        "Usa Guardar en una herramienta para añadirla aquí."
+    ],
+    "조건에 맞는 도구가 없어요. 검색어나 분류를 바꿔 보세요.": [
+        "No matches. Try another search or category.",
+        "検索語や分類を変えてください。",
+        "没有匹配项，请更换搜索词或分类。",
+        "Sin resultados. Prueba otra búsqueda o categoría."
+    ],
+    "전체 보기": ["Show all", "すべて表示", "显示全部", "Mostrar todo"],
+    "홈": ["Home", "ホーム", "首页", "Inicio"],
+    "계산기": ["Calculators", "計算機", "计算器", "Cálculo"],
+    "재미": ["Fun", "遊び", "娱乐", "Juegos"],
+    "검색어 지우기": ["Clear search", "検索を消去", "清除搜索", "Borrar búsqueda"],
+    "초기화": ["Reset", "リセット", "重置", "Restablecer"],
+    "계산 결과": ["Result", "計算結果", "计算结果", "Resultado"],
+    "입력한 내용을 확인하고 계산하기를 눌러 주세요.": [
+        "Check your entries and press Calculate.",
+        "入力を確認して計算してください。",
+        "请确认后点击计算。",
+        "Revisa los datos y pulsa Calcular."
+    ],
+    "복사했어요": ["Copied", "コピーしました", "已复制", "Copiado"],
+    "복사할 수 없어요": ["Copy failed", "コピーできません", "无法复制", "No se pudo copiar"],
+    "복사": ["Copy", "コピー", "复制", "Copiar"],
+    "이미지를 만들 수 없어요. 복사를 이용해 주세요.": [
+        "Image unavailable. Use Copy.",
+        "画像を作成できません。コピーしてください。",
+        "无法创建图片，请复制。",
+        "No se pudo crear la imagen. Usa Copiar."
+    ],
+    "다시 공유": ["Share again", "もう一度共有", "再次分享", "Volver a compartir"],
+    "장 저장": ["Save image", "枚目を保存", "保存图片", "Guardar imagen"],
+    "이미지 공유·저장": ["Share or save image", "画像を共有・保存", "分享或保存图片", "Compartir o guardar imagen"],
+    "타이머": ["Timer", "タイマー", "计时器", "Temporizador"],
+    "개": ["items", "件", "个", "elementos"],
+    "· 완료": ["· Finished", "・完了", "· 已结束", "· Finalizado"],
+    "사용 방법": ["How to use", "使い方", "使用方法", "Instrucciones"],
+    "광고 예시": ["Ad preview", "広告プレビュー", "广告示例", "Vista previa"],
+    "광고": ["Ad", "広告", "广告", "Anuncio"],
+    "광고 영역 미리보기": ["Ad space", "広告欄", "广告位", "Espacio publicitario"],
+    "일째": ["day", "日目", "天", "día"],
+    "일": ["days", "日", "天", "días"],
+    "시작일 포함": ["Include start date", "開始日を含める", "包含开始日期", "Incluir inicio"],
+    "계산 방향": ["Direction", "計算方向", "计算方向", "Dirección"],
+    "더하기": ["Add", "足す", "加", "Sumar"],
+    "빼기": ["Subtract", "引く", "减", "Restar"],
+    "계산하기": ["Calculate", "計算する", "计算", "Calcular"],
+    "계산 방법": ["Method", "計算方法", "计算方式", "Método"],
+    "오늘 (": ["Today (", "今日（", "今天（", "Hoy ("],
+    "오늘": ["Today", "今日", "今天", "Hoy"],
+    "달력 열기": ["Open calendar", "カレンダーを開く", "打开日历", "Abrir calendario"],
+    "이전 달": ["Previous month", "前月", "上个月", "Mes anterior"],
+    "다음 달": ["Next month", "翌月", "下个月", "Mes siguiente"],
+    "올바른 날짜를 입력해 주세요.": [
+        "Enter a valid date.",
+        "正しい日付を入力してください。",
+        "请输入有效日期。",
+        "Introduce una fecha válida."
+    ],
+    "기준": ["As of", "基準", "截至", "A fecha de"],
+    "출생연도 기준": ["Birth year", "生まれ年", "出生年份", "Año de nacimiento"],
+    "띠": ["Zodiac", "干支", "生肖", "Zodiaco"],
+    "양력 생일 기준": ["Solar birthday", "太陽暦の誕生日", "公历生日", "Cumpleaños solar"],
+    "자리": ["sign", "座", "座", "signo"],
+    "2018~2027년 공휴일 · 2026년 9월 11일 자료": [
+        "Holidays 2018–2027 · Updated Sep 11, 2026",
+        "2018〜2027年の祝日・2026年9月11日更新",
+        "2018–2027 年节假日 · 2026年9月11日更新",
+        "Festivos 2018–2027 · Datos del 11/09/2026"
+    ],
+    "영업일": ["business days", "営業日", "个工作日", "días laborables"],
+    "평일 수(월~금) · 공휴일 미반영": [
+        "Weekdays only · holidays excluded from calculation",
+        "平日数（月〜金）・祝日未反映",
+        "只计算周一至周五，未计节假日",
+        "Solo lunes a viernes · sin ajustar festivos"
+    ],
+    "· 시작일": ["· Start date", "・開始日", "· 开始日", "· Inicio"],
+    "포함": ["included", "含む", "包含", "incluido"],
+    "제외": ["excluded", "除く", "不含", "excluido"],
+    "주말 제외": ["Weekdays", "平日", "周一至周五", "Entre semana"],
+    "평일 중 공휴일": ["Weekday holidays", "平日の祝日", "工作日中的节假日", "Festivos entre semana"],
+    "연도, 월, 일을 모두 입력해 주세요.": [
+        "Enter year, month and day.",
+        "年月日を入力してください。",
+        "请填写年月日。",
+        "Indica año, mes y día."
+    ],
+    "계산 결과가 1년부터 9999년 사이가 되도록 일수를 조정해 주세요.": [
+        "Choose a date in years 1–9999.",
+        "1〜9999年の範囲にしてください。",
+        "请输入1至9999年内的日期。",
+        "Usa un año entre 1 y 9999."
+    ],
+    "후": ["later", "後", "后", "después"],
+    "전": ["earlier", "前", "前", "antes"],
+    "요일": ["Weekday", "曜日", "星期", "Día de la semana"],
+    "오늘 기준": ["From today", "今日から", "距今天", "Desde hoy"],
+    "바로 그날이에요": ["Today is the day", "当日です", "就是今天", "Es hoy"],
+    "목표일까지 남은 날": ["Days remaining", "残り日数", "剩余天数", "Días restantes"],
+    "목표일부터 지난 날": ["Days since", "経過日数", "已过天数", "Días transcurridos"],
+    "목표일": ["Target date", "目標日", "目标日期", "Fecha objetivo"],
+    "기간": ["Duration", "期間", "时长", "Duración"],
+    "기준일은 생년월일과 같거나 이후여야 해요.": [
+        "Reference date must be on or after birth.",
+        "基準日は誕生日以降にしてください。",
+        "基准日期不能早于出生日期。",
+        "La fecha no puede ser anterior al nacimiento."
+    ],
+    "종료일은 시작일과 같거나 이후여야 해요.": [
+        "End date must be on or after the start.",
+        "終了日は開始日以降にしてください。",
+        "结束日期不能早于开始日期。",
+        "El fin no puede ser anterior al inicio."
+    ],
+    "기준일의 만 나이": ["Age in years", "満年齢", "周岁", "Edad cumplida"],
+    "연 나이": ["Calendar age", "年の差", "年份差", "Diferencia de años"],
+    "세는나이": ["Korean age", "数え年", "韩式虚岁", "Edad coreana"],
+    "시작일도 포함했어요.": ["Start included.", "開始日を含みます。", "含开始日期。", "Inicio incluido."],
+    "시작일을 제외했어요.": ["Start excluded.", "開始日を除きます。", "不含开始日期。", "Inicio excluido."],
+    "주 단위": ["Weeks", "週単位", "周数", "Semanas"],
+    "개월 단위": ["Months", "月単位", "月数", "Meses"],
+    "음력 → 양력": ["Lunar → Solar", "旧暦 → 新暦", "农历 → 公历", "Lunar → Solar"],
+    "날짜와 윤달을 확인해 주세요. 양력 1900~2050년만 변환할 수 있어요.": [
+        "Check the leap month and date (1900–2050).",
+        "閏月と日付をご確認ください（1900〜2050年）。",
+        "请确认闰月和日期（1900–2050年）。",
+        "Comprueba la fecha y el mes intercalar (1900–2050)."
+    ],
+    "양력": ["Solar", "新暦", "公历", "Solar"],
+    "음력 · 윤달": ["Lunar · leap month", "旧暦・閏月", "农历 · 闰月", "Lunar · intercalar"],
+    "음력 · 평달": ["Lunar · regular month", "旧暦・平月", "农历 · 平月", "Lunar · normal"],
+    "월": ["Month", "月", "月", "Mes"],
+    "음력 윤달": ["Leap month", "旧暦閏月", "农历闰月", "Mes intercalar"],
+    "음력 평달": ["Regular month", "旧暦平月", "农历平月", "Mes normal"],
+    "이어서 학습하기": ["Resume learning", "学習を続ける", "继续学习", "Seguir aprendiendo"],
+    "어떤 문자를 배울까요?": [
+        "Which script would you like to learn?",
+        "どの文字を学びますか？",
+        "想学哪种文字？",
+        "¿Qué quieres aprender?"
+    ],
+    "기본 문자": ["Basic characters", "基本文字", "基础假名", "Caracteres básicos"],
+    "익힘": ["learned", "習得", "已掌握", "aprendidos"],
+    "/ 46자 익힘": ["/ 46 learned", "/ 46字習得", "/ 46 字已掌握", "/ 46 aprendidos"],
+    "이어하기": ["Resume", "続きから", "继续", "Continuar"],
+    "시작": ["Start", "開始", "开始", "Iniciar"],
+    "전체 과정": ["All lessons", "全コース", "全部课程", "Todo el curso"],
+    "자유 학습": ["Free practice", "自由練習", "自由练习", "Práctica libre"],
+    "히라가나": ["Hiragana", "ひらがな", "平假名", "Hiragana"],
+    "문자표 · 깜빡이": ["Chart and flashcards", "一覧・単語カード", "假名表和闪卡", "Tabla y tarjetas"],
+    "가타카나": ["Katakana", "カタカナ", "片假名", "Katakana"],
+    "헷갈리는 글자": ["Similar characters", "似た文字", "易混假名", "Caracteres similares"],
+    "실력 확인": ["Check your skills", "力試し", "能力测试", "Ponte a prueba"],
+    "복습할 글자 ·": ["Review ·", "復習・", "待复习 ·", "Repaso ·"],
+    "오답 복습하기": ["Review mistakes", "間違いを復習", "复习错题", "Repasar errores"],
+    "섞어서": ["Mixed", "混合", "混合", "Mezclado"],
+    "과정으로": ["Lessons", "コースへ", "课程", "Curso"],
+    "자유 학습으로": ["Free practice", "自由練習へ", "自由练习", "Práctica libre"],
+    "날짜 차이": ["Date difference", "日付の差", "日期间隔", "Diferencia"],
+    "두 날짜 사이의 기간을 일, 주, 개월로 확인해 보세요.": [
+        "Compare dates in days, weeks and months.",
+        "日・週・月で期間を確認できます。",
+        "查看相差的天、周和月数。",
+        "Compara días, semanas y meses."
+    ],
+    "시작일": ["Start date", "開始日", "开始日期", "Inicio"],
+    "종료일": ["End date", "終了日", "结束日期", "Fin"],
+    "시작일을 빼고 종료일까지 셉니다. 시작일도 포함하면 하루가 늘어납니다.": [
+        "Include the first date to count an extra day.",
+        "初日を含むと1日増えます。",
+        "计入开始日期会多一天。",
+        "Incluir el inicio suma un día."
+    ],
+    "12월 1일부터 3일까지는 2일, 시작일도 포함하면 3일이에요.": [
+        "December 1–3 covers two days, or three with the first day.",
+        "12月1日〜3日は2日、初日を含めると3日です。",
+        "12月1日到3日相差2天，含首日为3天。",
+        "Del 1 al 3 son dos días, o tres contando el inicio."
+    ],
+    "개월 수는 시작일과 같은 날까지 채운 달을 셉니다. 해당 날짜가 없는 달은 말일을 기준으로 하고, 남은 날은 따로 표시합니다.": [
+        "Months are counted up to the same day or month end.",
+        "同じ日付か月末までを1か月とします。",
+        "计算至同一日或月末的完整月数。",
+        "Se cuenta hasta el mismo día o el fin de mes."
+    ],
+    "선택한 지역의 공휴일과 주말 근무일을 반영해요.": [
+        "Exclude weekends and regional holidays.",
+        "週末と地域の祝日を除きます。",
+        "扣除周末和当地节假日。",
+        "Omite fines de semana y festivos locales."
+    ],
+    "종료일까지 세며 주말과 겹치는 공휴일은 한 번만 뺍니다. 공휴일 자료가 없는 기간이 섞이면 전체 기간의 월~금 일수만 표시해요.": [
+        "Missing holiday data means weekdays only for the entire range.",
+        "未収録の年を含む場合は全期間の平日のみ数えます。",
+        "缺少数据时全程仅统计周一至周五。",
+        "Si faltan datos se cuenta de lunes a viernes en todo el período."
+    ],
+    "더하기·빼기": ["Add or subtract", "加算・減算", "加减日期", "Sumar o restar"],
+    "전·후": ["Offset", "前後", "前后", "Ajuste"],
+    "기준일에서 며칠 전이나 후의 날짜를 찾아보세요.": [
+        "Find a date before or after another.",
+        "基準日の前後の日付を探します。",
+        "查找基准日前后的日期。",
+        "Busca una fecha anterior o posterior."
+    ],
+    "일수": ["Days", "日数", "天数", "Días"],
+    "기준일을 0일로 두고 입력한 일수를 더하거나 뺍니다.": [
+        "The reference date is day zero.",
+        "基準日を0日とします。",
+        "基准日算第0天。",
+        "La referencia es el día cero."
+    ],
+    "1월 1일에서 10일 후는 1월 11일이에요.": [
+        "Ten days after Jan 1 is Jan 11.",
+        "1月1日の10日後は1月11日です。",
+        "1月1日的10天后是1月11日。",
+        "Diez días después del 1 de enero es el 11."
+    ],
+    "디데이": ["Countdown", "カウントダウン", "倒计时", "Cuenta atrás"],
+    "중요한 날까지 남은 일수를 확인해 보세요.": [
+        "Count days until an event.",
+        "予定日までの日数を確認します。",
+        "计算距目标日的天数。",
+        "Cuenta los días hasta un evento."
+    ],
+    "목표일 당일을 D-Day로 표시해요.": [
+        "The target date is D-Day.",
+        "当日はD-Dayです。",
+        "当天为 D-Day。",
+        "El objetivo es D-Day."
+    ],
+    "목표일 당일은 D-Day, 남은 날은 D−, 지난 날은 D+로 표시합니다.": [
+        "D− before the date, D+ after.",
+        "前はD−、後はD+です。",
+        "之前为 D−，之后为 D+。",
+        "D− antes y D+ después."
+    ],
+    "시험이 내일이라면 D−1, 어제였다면 D+1이에요.": [
+        "Tomorrow is D−1, yesterday D+1.",
+        "明日はD−1、昨日はD+1です。",
+        "明天是 D−1，昨天是 D+1。",
+        "Mañana es D−1 y ayer D+1."
+    ],
+    "기념일": ["Anniversary", "記念日", "纪念日", "Aniversario"],
+    "첫날부터 100일, 200일처럼 특별한 날을 찾아보세요.": [
+        "Find a milestone such as the 100th day.",
+        "100日目などの節目を探せます。",
+        "查找第100天等纪念日。",
+        "Encuentra hitos como el día 100."
+    ],
+    "첫날": ["First day", "初日", "首日", "Primer día"],
+    "첫날을 1일째로 계산해요.": [
+        "The first day counts as one.",
+        "初日は1日目です。",
+        "首日为第1天。",
+        "El primer día cuenta como uno."
+    ],
+    "기념일은 처음 만난 날을 1일째로 셉니다.": [
+        "Count from day one.",
+        "初日から数えます。",
+        "从第1天开始计数。",
+        "Se cuenta desde el primer día."
+    ],
+    "100일째는 첫날에서 99일이 지난 날이에요.": [
+        "Day 100 is 99 days later.",
+        "100日目は99日後です。",
+        "第100天即99天后。",
+        "El día 100 llega 99 días después."
+    ],
+    "나이": ["Age", "年齢", "年龄", "Edad"],
+    "생년월일을 입력해 기준일의 나이를 확인해 보세요.": [
+        "Calculate age on a given date.",
+        "基準日の年齢を計算します。",
+        "查询指定日期的年龄。",
+        "Calcula la edad en una fecha."
+    ],
+    "기준일에 생일이 지났는지 반영해요.": [
+        "Accounts for this year’s birthday.",
+        "今年の誕生日を考慮します。",
+        "考虑今年生日是否已过。",
+        "Se tiene en cuenta el cumpleaños."
+    ],
+    "생일 당일부터 만 나이가 한 살 늘어요. 2월 29일생은 평년에는 3월 1일에 한 살 늘어요.": [
+        "February 29 birthdays advance on March 1 in common years.",
+        "2月29日生まれは平年には3月1日に加齢します。",
+        "2月29日出生者在平年3月1日加一岁。",
+        "En años comunes el 29 de febrero pasa al 1 de marzo."
+    ],
+    "연 나이는 연도 차이, 세는나이는 연 나이에 한 살을 더한 값이에요.": [
+        "Korean age equals the year difference plus one.",
+        "数え年は年の差に1を足します。",
+        "韩式虚岁为年份差加一。",
+        "La edad coreana suma uno a la diferencia de años."
+    ],
+    "계산할 항목": ["Calculation", "計算項目", "计算项目", "Cálculo"],
+    "할인율 계산하기": ["Find discount rate", "割引率を計算", "计算折扣率", "Calcular descuento"],
+    "할인가 계산하기": ["Find sale price", "割引価格を計算", "计算折后价", "Calcular precio final"],
+    "정가(원)": ["List price (KRW)", "定価（KRW）", "原价（KRW）", "Precio original (KRW)"],
+    "결제 금액(원)": ["Paid (KRW)", "支払額（KRW）", "实付（KRW）", "Pagado (KRW)"],
+    "할인율(%)": ["Discount (%)", "割引率（%）", "优惠率（%）", "Descuento (%)"],
+    "추가 할인율(%)": ["Extra discount (%)", "追加割引（%）", "额外优惠（%）", "Descuento extra (%)"],
+    "페이지를 찾을 수 없어요.": [
+        "Page not found.",
+        "ページが見つかりません。",
+        "找不到页面。",
+        "Página no encontrada."
+    ],
+    "홈으로 돌아가기": ["Return home", "ホームに戻る", "返回首页", "Volver al inicio"],
+    "깜빡이 닫기": ["Close flashcards", "カードを閉じる", "关闭闪卡", "Cerrar tarjetas"],
+    "선택으로 돌아가기": ["Back to selection", "選択に戻る", "返回选择", "Volver a selección"],
+    "학습 홈": ["Study home", "学習ホーム", "学习首页", "Inicio del curso"],
+    "이 기기에 저장할 수 없어 지금 화면에서만 기록이 유지돼요.": [
+        "Progress is available only on this screen.",
+        "記録はこの画面のみで有効です。",
+        "记录仅保留在当前页面。",
+        "El progreso solo dura en esta pantalla."
+    ],
+    "소리를 재생할 수 없어요. 연결을 확인하거나 문자로 연습하세요.": [
+        "Sound unavailable. Check your connection.",
+        "音声が利用できません。接続をご確認ください。",
+        "无法播放，请检查网络。",
+        "Comprueba tu conexión de audio."
+    ],
+    "소리 없이 연습": ["Practice without sound", "音声なしで練習", "静音练习", "Practicar sin sonido"],
+    "한글은 발음에 가까운 힌트예요.": [
+        "Hangul approximates the pronunciation.",
+        "ハングルは発音の目安です。",
+        "韩文仅作发音提示。",
+        "El hangul aproxima la pronunciación."
+    ],
+    "학습 기록과 발음 정보": [
+        "Progress and pronunciation",
+        "学習記録と発音",
+        "学习记录与发音",
+        "Progreso y pronunciación"
+    ],
+    "학습 기록은 이 브라우저에만 저장돼요. 최근 사용 목록과는 별개예요.": [
+        "Progress stays in this browser.",
+        "このブラウザに保存します。",
+        "记录保存在此浏览器中。",
+        "Los datos se guardan en el navegador."
+    ],
+    "두 문자의 진도와 복습 기록을 모두 지울까요?": [
+        "Clear progress for both scripts?",
+        "両方の記録を削除しますか？",
+        "清除两种假名的记录吗？",
+        "¿Borrar ambos historiales?"
+    ],
+    "학습 기록 초기화": ["Reset progress", "記録をリセット", "重置记录", "Borrar progreso"],
+    "일본어 합성 음성 ·": [
+        "Japanese synthetic voice ·",
+        "日本語合成音声・",
+        "日语合成语音 ·",
+        "Voz japonesa sintética ·"
+    ],
+    "여성 1 ·": ["Female 1 ·", "女性1・", "女声 1 ·", "Femenina 1 ·"],
+    "음성 이용 약관": ["Voice terms", "音声規約", "语音条款", "Condiciones de voz"],
+    "한글로 바꾸기": ["Convert to Hangul", "ハングルに変換", "转换为韩文", "Convertir a hangul"],
+    "0원부터 9,999조 9,999억 9,999만 9,999원까지 정수로 입력하세요.": [
+        "Enter a nonnegative whole number of up to 16 digits.",
+        "0以上、16桁以内の整数を入力してください。",
+        "请输入最多 16 位的非负整数。",
+        "Introduce un número entero de 0 en adelante, con un máximo de 16 dígitos."
+    ],
+    "천 단위 쉼표를 넣어도 돼요. 123,456원은 십이만 삼천사백오십육원이에요.": [
+        "Enter 123,456 or 123456 to see the same amount in Hangul.",
+        "123,456と123456のどちらを入力しても、同じ金額がハングルで表示されます。",
+        "输入 123,456 或 123456 都会以韩文显示同一笔金额。",
+        "Escribe 123,456 o 123456 para ver el mismo importe en hangul. La coma separa los miles."
+    ],
+    "금액(원)": ["Amount (KRW)", "金額（KRW）", "金额（KRW）", "Importe (KRW)"],
+    "참가자와 결과를 같은 개수로 2개부터 12개까지 입력하세요.": [
+        "Enter 2–12 names and as many outcomes.",
+        "参加者と結果を同じ数で2〜12件入力します。",
+        "请输入2至12位参与者和同样数量的结果。",
+        "Introduce de 2 a 12 nombres y tantos resultados."
+    ],
+    "참가자": ["Participants", "参加者", "参与者", "Participantes"],
+    "민지, 준호, 수아": ["Min, Jun, Su", "ミン, ジュン, スア", "小明, 小军, 小雅", "Ana, Juan, Eva"],
+    "당첨, 다음 기회에, 다음 기회에": [
+        "Winner, Try again, Try again",
+        "当たり, はずれ, はずれ",
+        "中奖, 再接再厉, 再接再厉",
+        "Premio, Otra vez, Otra vez"
+    ],
+    "다시 섞기": ["Shuffle again", "再抽選", "重新打乱", "Mezclar"],
+    "사다리 만들기": ["Draw ladder", "あみだくじを作る", "生成梯子", "Crear escalera"],
+    "사다리 결과": ["Results", "結果", "结果", "Resultado"],
+    "참가자와 결과를 입력한 뒤 사다리를 만들어 보세요.": [
+        "Enter names and outcomes to start.",
+        "参加者と結果を入力します。",
+        "输入参与者和结果。",
+        "Introduce participantes y resultados."
+    ],
+    "전체 결과 보기": ["Show all", "すべて表示", "查看全部", "Ver todo"],
+    "쉼표나 줄바꿈으로 구분해 참가자와 결과를 같은 개수로 입력하세요.": [
+        "Separate names and outcomes with commas or line breaks.",
+        "カンマか改行で区切ります。",
+        "用逗号或换行分隔。",
+        "Separa con comas o saltos de línea."
+    ],
+    "위 번호는 참가자 순서, 아래 번호는 입력한 결과 순서예요. 참가자를 선택하면 경로가 표시돼요. 다시 섞으면 새 사다리가 만들어져요.": [
+        "Pick a participant to trace a path. Shuffle to redraw.",
+        "参加者を選ぶと経路が表示されます。再抽選で作り直します。",
+        "选择参与者查看路径，打乱后重新生成。",
+        "Elige a alguien para ver su ruta. Mezcla para crear otra."
+    ],
+    "양력 → 음력": ["Solar → Lunar", "新暦 → 旧暦", "公历 → 农历", "Solar → Lunar"],
+    "날짜 변환하기": ["Convert date", "日付を変換", "转换日期", "Convertir fecha"],
+    "양력 1900년 1월 1일에서 2050년 12월 31일까지 변환해요.": [
+        "Gregorian dates from 1900 to 2050.",
+        "新暦1900〜2050年に対応。",
+        "支持公历1900至2050年。",
+        "Fechas gregorianas de 1900 a 2050."
+    ],
+    "음력 생일이나 제사가 윤달이라면 윤달을 선택하세요. 평달과 같은 숫자라도 다른 날짜예요.": [
+        "Choose leap month for intercalary dates.",
+        "閏月の日付には閏月を選びます。",
+        "闰月日期请选择闰月。",
+        "Marca el mes intercalar si corresponde."
+    ],
+    "변환 방향": ["Direction", "変換方向", "转换方向", "Dirección"],
+    "연도": ["Year", "年", "年", "Año"],
+    "윤달": ["Leap month", "閏月", "闰月", "Mes intercalar"],
+    "숫자 뽑기": ["Draw numbers", "数字を抽選", "抽取数字", "Sortear números"],
+    "추첨 결과": ["Draw results", "抽選結果", "抽取结果", "Resultado"],
+    "최솟값과 최댓값을 모두 포함해 정수를 최대 1,000개 뽑아요.": [
+        "Draw up to 1,000 integers including the endpoints.",
+        "両端を含む整数を最大1000個抽選します。",
+        "含两端在内最多抽取1000个整数。",
+        "Hasta 1000 enteros, incluidos los extremos."
+    ],
+    "예를 들어 1부터 45까지 6개를 뽑고 오름차순을 선택하면 작은 수부터 차례로 보여요.": [
+        "Sort to show the smallest first.",
+        "昇順では小さい順に表示します。",
+        "升序时从小到大显示。",
+        "Ordena de menor a mayor."
+    ],
+    "뽑을 개수": ["How many", "個数", "抽取数量", "Cantidad"],
+    "중복 허용": ["Allow repeats", "重複を許可", "允许重复", "Permitir repetidos"],
+    "오름차순 정렬": ["Sort ascending", "昇順に並べる", "升序排列", "Orden ascendente"],
+    "퍼센트 계산하기": ["Calculate percentage", "割合を計算", "计算百分比", "Calcular porcentaje"],
+    "200의 15%는 30이에요. 반대로 30이 전체의 15%라면 전체는 200이에요.": [
+        "15% of 200 is 30. If 30 is 15%, the total is 200.",
+        "200の15%は30、30が15%なら全体は200です。",
+        "200的15%是30，若30占15%，则总数为200。",
+        "El 15 % de 200 es 30. Si 30 es el 15 %, el total es 200."
+    ],
+    "증감률은 현재 값과 이전 값의 차이를 이전 값의 절댓값으로 나눈 뒤 100을 곱해요. 80에서 100으로 바뀌면 25% 증가예요.": [
+        "For percentage change, subtract the old value from the new one, divide by the absolute value of the old one and multiply by 100. Going from 80 to 100 is a 25% increase.",
+        "変化率は、現在の値から元の値を引き、元の値の絶対値で割って100を掛けます。80から100なら25%の増加です。",
+        "变化率的计算方法是用当前值减去原值，除以原值的绝对值，再乘以 100。从 80 变为 100，增幅是 25%。",
+        "Para calcular la variación porcentual, resta el valor anterior al actual, divide por el valor absoluto del anterior y multiplica por 100. Pasar de 80 a 100 supone un aumento del 25 %."
+    ],
+    "바이트": ["bytes", "バイト", "字节", "bytes"],
+    "사진을 열 수 없어요. JPG, PNG, WebP 파일을 확인해 주세요.": [
+        "Select a JPG, PNG or WebP file.",
+        "JPG、PNG、WebPをご確認ください。",
+        "请选择 JPG、PNG 或 WebP。",
+        "Elige un JPG, PNG o WebP."
+    ],
+    "가로와 세로는 1~16,384px, 전체는 3,200만 화소 이내로 설정해 주세요.": [
+        "Limit each side to 16,384 px and total pixels to 32 million.",
+        "一辺16,384px、計3200万画素以内にしてください。",
+        "单边不超过16,384px，共3200万像素。",
+        "Máximo 16 384 px por lado y 32 millones de píxeles."
+    ],
+    "화질은 1부터 100까지 입력해 주세요.": [
+        "Use quality 1–100.",
+        "画質は1〜100です。",
+        "质量范围为1到100。",
+        "Calidad entre 1 y 100."
+    ],
+    "이 크기나 형식으로 저장할 수 없어요. 더 작은 너비나 다른 형식을 선택하세요.": [
+        "Try a smaller width or another format.",
+        "幅を縮めるか形式を変更してください。",
+        "请缩小宽度或更换格式。",
+        "Prueba otro formato o reduce el ancho."
+    ],
+    "사진 선택": ["Choose photo", "写真を選択", "选择照片", "Elegir foto"],
+    "원본": ["Original", "元画像", "原图", "Original"],
+    "너비(px)": ["Width (px)", "幅（px）", "宽度（px）", "Ancho (px)"],
+    "저장 형식": ["Format", "保存形式", "保存格式", "Formato"],
+    "화질(1~100)": ["Quality (1–100)", "画質（1〜100）", "质量（1–100）", "Calidad (1–100)"],
+    "사진 변환하기": ["Convert photo", "写真を変換", "转换照片", "Convertir foto"],
+    "변환 결과": ["Conversion result", "変換結果", "转换结果", "Resultado"],
+    "줄었어요.": ["smaller", "削減", "已减少", "menos"],
+    "원본보다 작아지지 않았어요.": ["No reduction", "削減なし", "未变小", "Sin reducción"],
+    "저장": ["Save", "保存", "保存", "Guardar"],
+    "사진을 처리하고 있어요.": ["Processing…", "処理中…", "处理中…", "Procesando…"],
+    "JPG, PNG, WebP 사진을 선택하세요.": [
+        "Select a JPG, PNG or WebP image.",
+        "JPG、PNG、WebPを選択してください。",
+        "请选择 JPG、PNG 或 WebP 图片。",
+        "Elige una foto JPG, PNG o WebP."
+    ],
+    "사진은 서버에 올리지 않고 브라우저에서만 처리해요. 원본의 가로세로 비율을 유지합니다.": [
+        "Photos stay in your browser and keep their aspect ratio.",
+        "ブラウザ内で縦横比を保って処理します。",
+        "在浏览器本地处理并保持宽高比。",
+        "La foto se procesa en el navegador sin cambiar las proporciones."
+    ],
+    "JPEG에서는 투명한 곳이 흰색으로 바뀌어요. PNG는 화질을 조절하지 않아요. 움직이는 사진은 한 장으로 저장돼요.": [
+        "JPEG replaces transparency with white. PNG ignores quality. Animations use one frame.",
+        "JPEGは透明部分が白くなり、PNGは画質変更なし。動画は静止画になります。",
+        "JPEG 透明变白，PNG 不调整质量，动图取一帧。",
+        "JPEG cambia la transparencia a blanco. PNG conserva la calidad. Se guarda un fotograma."
+    ],
+    "변환한 사진 미리보기": ["Preview", "プレビュー", "预览", "Vista previa"],
+    "텍스트": ["Text", "テキスト", "文本", "Texto"],
+    "와이파이": ["Wi-Fi", "Wi-Fi", "无线网络", "Wi-Fi"],
+    "암호 없음": ["No password", "パスワードなし", "无密码", "Sin contraseña"],
+    "네트워크 이름과 필요한 암호를 입력하세요.": [
+        "Enter the network name and password if needed.",
+        "ネットワーク名と必要なパスワードを入力します。",
+        "输入网络名称及所需密码。",
+        "Introduce el nombre y la contraseña si procede."
+    ],
+    "내용을 입력하면 QR 코드가 나타나요.": [
+        "Enter content to generate a QR code.",
+        "入力するとQRコードが表示されます。",
+        "输入内容后生成二维码。",
+        "Introduce contenido para generar el código."
+    ],
+    "http:// 또는 https://로 시작하는 주소를 입력하세요.": [
+        "Start with http:// or https://.",
+        "http:// または https:// から始めます。",
+        "地址须以 http:// 或 https:// 开头。",
+        "Empieza por http:// o https://."
+    ],
+    "내용을 UTF-8 기준 2,000바이트 이내로 줄여 주세요.": [
+        "Limit input to 2,000 UTF-8 bytes.",
+        "UTF-8で2000バイト以内にします。",
+        "内容不得超过2000个 UTF-8 字节。",
+        "Máximo 2000 bytes UTF-8."
+    ],
+    "코드 종류": ["Code type", "種類", "类型", "Tipo de código"],
+    "네트워크 이름": ["Network name", "ネットワーク名", "网络名称", "Red"],
+    "보안 방식": ["Security", "暗号化", "加密方式", "Seguridad"],
+    "암호": ["Password", "パスワード", "密码", "Contraseña"],
+    "QR 코드": ["QR code", "QRコード", "二维码", "Código QR"],
+    "생성한 QR 코드": ["Generated QR code", "作成したQRコード", "生成的二维码", "Código generado"],
+    "PNG 저장": ["Save PNG", "PNGを保存", "保存 PNG", "Guardar PNG"],
+    "저장할 수 없어요. 다시 시도해 주세요.": [
+        "Could not save. Try again.",
+        "保存できません。再試行してください。",
+        "无法保存，请重试。",
+        "No se pudo guardar. Inténtalo de nuevo."
+    ],
+    "입력한 정보는 이 기기에서만 QR 코드로 만들어요.": [
+        "Generated on this device only.",
+        "端末内で作成します。",
+        "仅在本机生成。",
+        "El código se genera en este dispositivo."
+    ],
+    "와이파이 코드를 읽으면 암호도 확인할 수 있으니 공유할 사람을 확인하세요.": [
+        "Anyone scanning the code can see the password.",
+        "読み取るとパスワードも確認できます。",
+        "扫码者也能看到密码，请谨慎分享。",
+        "Quien lo escanee podrá ver la contraseña."
+    ],
+    "랜덤 뽑기": ["Pick at random", "抽選する", "随机抽取", "Sortear"],
+    "후보를 쉼표나 줄바꿈으로 구분해 주세요. 같은 이름은 하나의 후보로 봐요.": [
+        "Separate entries with commas or new lines. Duplicates count once.",
+        "候補はカンマか改行で区切り、重複はまとめます。",
+        "用逗号或换行分隔，重复项合并。",
+        "Separa con comas o saltos. Los duplicados cuentan una vez."
+    ],
+    "김밥, 국수, 만두 중에서 두 가지를 뽑아 보세요. 중복을 허용하면 같은 메뉴가 두 번 나올 수도 있어요.": [
+        "Allow repeats to draw the same entry twice.",
+        "重複を許すと同じ候補が再び出ます。",
+        "允许重复时可能抽到同一项。",
+        "Si permites repeticiones, puede salir dos veces."
+    ],
+    "후보 목록": ["Candidates", "候補", "候选列表", "Candidatos"],
+    "김밥, 국수, 만두": ["Rice, noodles, dumplings", "ご飯, 麺, 餃子", "米饭, 面条, 饺子", "Arroz, pasta, sopa"],
+    "간편 계산": ["Simple split", "簡単な割り勘", "简单均分", "División simple"],
+    "차수별 통합 정산": ["Multiple rounds", "まとめて精算", "多轮结算", "Varias rondas"],
+    "나눌 금액 계산하기": ["Split bill", "割り勘を計算", "计算均摊", "Dividir cuenta"],
+    "송금액 계산하기": ["Calculate transfers", "送金額を計算", "计算转账", "Calcular transferencias"],
+    "각 차수에서 남은 금액은 참석자 순서대로 해당 통화의 최소 단위씩 더해요. 예를 들어 원화로 10,000원을 3명이 나누면 3,334원, 3,333원, 3,333원이에요.": [
+        "Remainders go to participants in order, one minor unit at a time.",
+        "端数は参加順に最小単位ずつ加えます。",
+        "余数依次分配至最小货币单位。",
+        "El resto se asigna por orden en unidades mínimas."
+    ],
+    "통합 정산에서는 차수마다 실제로 결제한 사람과 비용을 나눌 사람을 선택하세요. 미리 결제한 금액을 빼고 송금할 금액을 알려 드려요.": [
+        "Select the payer and participants for each round. Payments are deducted.",
+        "各回の支払者と参加者を選択します。立替分を差し引きます。",
+        "每轮选择付款人和参与者，扣除已付款。",
+        "Elige quién pagó y quién participó en cada ronda. Se descuenta lo abonado."
+    ],
+    "총금액(원)": ["Total (KRW)", "合計（KRW）", "总额（KRW）", "Total (KRW)"],
+    "인원(명)": ["People", "人数", "人数", "Personas"],
+    "참석자": ["Participant", "参加者", "参与者", "Participante"],
+    "참석자 추가": ["Add participant", "参加者を追加", "添加参与者", "Añadir persona"],
+    "마지막 참석자 삭제": ["Remove last participant", "最後の参加者を削除", "删除最后一位", "Quitar última persona"],
+    "마지막 참석자를 삭제하려면 먼저 해당 차수의 결제자를 변경하세요.": [
+        "Change the payer before removing them.",
+        "先に支払者を変更してください。",
+        "请先更换付款人。",
+        "Cambia primero a quien pagó."
+    ],
+    "차": ["round", "回", "轮", "ronda"],
+    "결제자": ["Paid by", "支払者", "付款人", "Pagó"],
+    "이 차수에 참석한 사람": [
+        "Participants in this round",
+        "この回の参加者",
+        "本轮参与者",
+        "Participantes de esta ronda"
+    ],
+    "차수 추가": ["Add round", "追加", "添加轮次", "Añadir ronda"],
+    "마지막 차수 삭제": ["Remove last round", "最終回を削除", "删除最后一轮", "Quitar última ronda"],
+    "측정 중": ["Running", "計測中", "计时中", "En marcha"],
+    "일시정지": ["Pause", "一時停止", "暂停", "Pausa"],
+    "시작 대기": ["Ready", "準備完了", "就绪", "Listo"],
+    "이어서 시작": ["Resume", "再開", "继续", "Reanudar"],
+    "구간 기록": ["Lap", "ラップ", "计圈", "Vuelta"],
+    "· 구간 기록": ["· Laps", "・ラップ", "· 计圈", "· Vueltas"],
+    "경과 시간": ["Elapsed", "経過時間", "已用时间", "Transcurrido"],
+    "구간": ["Lap", "区間", "分段", "Tramo"],
+    "(누적": ["(total", "（累計", "（累计", "(total"],
+    "팀 나누기": ["Make teams", "チームを作る", "分组", "Formar equipos"],
+    "팀 편성 결과": ["Teams", "チーム分け", "分组结果", "Equipos"],
+    "이름을 쉼표나 줄바꿈으로 구분해 주세요. 동명이인은 각각 한 명으로 세니 별명을 붙이면 구별하기 쉬워요.": [
+        "Separate names with commas or line breaks. Use nicknames to distinguish people.",
+        "名前をカンマか改行で区切ります。同名の場合は愛称で区別します。",
+        "用逗号或换行分隔，同名可用昵称区分。",
+        "Separa con comas o saltos. Usa apodos para distinguir nombres repetidos."
+    ],
+    "이름을 무작위로 섞고 한 명씩 차례로 배정해요. 7명을 3팀으로 나누면 3명, 2명, 2명이 돼요.": [
+        "Names are shuffled and assigned in turn.",
+        "名前を混ぜて順に割り当てます。",
+        "随机打乱后依次分组。",
+        "Se mezclan los nombres y se asignan por turnos."
+    ],
+    "참가자 이름": ["Names", "参加者名", "姓名", "Nombres"],
+    "민지, 수현, 지우, 준호": [
+        "Min, Sue, Jo, Jun",
+        "ミン, ス, ジウ, ジュン",
+        "小明, 小红, 小林, 小张",
+        "Ana, Susana, Juan, Eva"
+    ],
+    "팀 수": ["Teams", "チーム数", "组数", "Equipos"],
+    "출퇴근 시간": ["Work hours", "勤務時間", "工时", "Jornada"],
+    "시간 합산": ["Add time", "時間合計", "时间合计", "Sumar tiempos"],
+    "시간 계산하기": ["Calculate time", "時間を計算", "计算时间", "Calcular tiempo"],
+    "자정을 넘겼다면 다음 날 퇴근을 선택하세요. 휴게시간은 분 단위로 빼요.": [
+        "Select next day for overnight work. Breaks are in minutes.",
+        "日付をまたぐ場合は翌日を選択します。休憩は分単位です。",
+        "跨午夜请选择次日下班，休息按分钟扣除。",
+        "Marca el día siguiente si pasas de medianoche. Descuenta descansos en minutos."
+    ],
+    "시간 합산에서 여러 구간을 더할 수 있어요. 합계가 하루를 넘더라도 시간으로 표시해요.": [
+        "Add several intervals, including totals over 24 hours.",
+        "24時間を超える合計にも対応します。",
+        "可合计多段时间，支持超过24小时。",
+        "Suma intervalos incluso si superan 24 horas."
+    ],
+    "출근": ["Clock in", "出勤", "上班", "Entrada"],
+    "퇴근": ["Clock out", "退勤", "下班", "Salida"],
+    "다음 날 퇴근": ["Finish next day", "翌日退勤", "次日下班", "Salida al día siguiente"],
+    "휴게시간(분)": ["Break (minutes)", "休憩（分）", "休息（分钟）", "Descanso (min)"],
+    "시간": ["Hours", "時間", "小时", "Horas"],
+    "구간 추가": ["Add interval", "区間を追加", "添加时段", "Añadir tramo"],
+    "마지막 구간 삭제": ["Remove last interval", "最後の区間を削除", "删除最后时段", "Quitar último tramo"],
+    "라면": ["Noodles", "ラーメン", "泡面", "Fideos"],
+    "계란": ["Eggs", "卵", "鸡蛋", "Huevos"],
+    "뽀모도로": ["Pomodoro", "ポモドーロ", "番茄钟", "Pomodoro"],
+    "타이머 이름(선택)": ["Timer name (optional)", "タイマー名（任意）", "计时器名称（可选）", "Nombre (opcional)"],
+    "소리로도 알리기": ["Sound alert", "音で通知", "声音提醒", "Alerta sonora"],
+    "소리를 재생할 수 없어 화면으로만 알려 드려요.": [
+        "Sound unavailable. Visual alerts only.",
+        "画面のみで通知します。",
+        "无法播放声音，仅屏幕提醒。",
+        "Solo alerta visual."
+    ],
+    "이 기기에 저장할 수 없어 앱을 닫으면 타이머가 사라져요.": [
+        "Timers will be lost on close.",
+        "閉じるとタイマーは消えます。",
+        "关闭后计时器将丢失。",
+        "Al cerrar se perderán los temporizadores."
+    ],
+    "입력 초기화": ["Reset fields", "入力をリセット", "重置输入", "Borrar campos"],
+    "남은 시간": ["Time left", "残り時間", "剩余时间", "Tiempo restante"],
+    "시간을 정하고 시작하세요. 여러 개를 함께 쓸 수 있어요.": [
+        "Set a time and start. You can run several timers.",
+        "時間を設定して開始します。複数利用できます。",
+        "设置时间后开始，可同时运行多个。",
+        "Fija el tiempo e inicia uno o varios temporizadores."
+    ],
+    "시간이 다 됐어요!": ["Time’s up!", "時間です！", "时间到！", "¡Se acabó el tiempo!"],
+    "작동 중": ["Running", "作動中", "运行中", "En marcha"],
+    "이 탭에서 소리 켜기": ["Enable sound here", "このタブで音を有効にする", "在本页启用声音", "Activar sonido aquí"],
+    "시작할 때마다 새 타이머가 추가돼요. 다른 도구에서도 남은 시간과 완료 상태를 볼 수 있어요.": [
+        "Each start adds a timer. Check remaining time on other tools.",
+        "開始ごとに追加され、別のツールでも確認できます。",
+        "每次启动新增计时器，其他工具页也能查看。",
+        "Cada inicio añade un temporizador visible en otras herramientas."
+    ],
+    "앱을 닫아도 종료 시각은 저장돼요. 앱을 닫거나 화면이 잠기면 알림이 늦거나 소리가 나지 않을 수 있어요. 다시 연 뒤에는 소리를 켜 주세요.": [
+        "Deadlines persist. Alerts may be delayed when locked. Re-enable audio when reopening.",
+        "終了時刻は保存されます。ロック中は通知が遅れる場合があります。音は再度有効にしてください。",
+        "保存结束时间，锁屏后通知可能延迟。重新打开时请开启声音。",
+        "Se guarda la hora final. Las alertas pueden retrasarse con la pantalla bloqueada. Reactiva el sonido al volver."
+    ],
+    "길이": ["Length", "長さ", "长度", "Longitud"],
+    "단위 변환하기": ["Convert", "変換する", "转换单位", "Convertir"],
+    "종류와 단위를 고르고 숫자를 입력하세요. 1m는 100cm, 섭씨 0도는 화씨 32도예요.": [
+        "Choose units and enter a value. 1 m equals 100 cm.",
+        "単位と数値を入力します。1 m は 100 cm です。",
+        "选择单位并输入数字，1米等于100厘米。",
+        "Elige unidades y escribe un valor. 1 m son 100 cm."
+    ],
+    "넓이는 1평을 400/121㎡로 계산해요. 데이터 용량은 1kB가 1,000바이트, 1KiB가 1,024바이트예요.": [
+        "1 pyeong = 400/121 m². 1 kB = 1000 B, 1 KiB = 1024 B.",
+        "1坪は400/121㎡、1kBは1000B、1KiBは1024B。",
+        "1坪为400/121平方米，1kB为1000B，1KiB为1024B。",
+        "1 pyeong = 400/121 m². 1 kB = 1000 B, 1 KiB = 1024 B."
+    ],
+    "종류": ["Category", "種類", "类别", "Categoría"],
+    "변환할 값 (": ["Value (", "変換する値 (", "数值 (", "Valor ("],
+    "현재 단위": ["From", "変換元", "原单位", "De"],
+    "바꿀 단위": ["To", "変換先", "目标单位", "A"],
+    "단위 맞바꾸기": ["Swap units", "単位を交換", "交换单位", "Invertir unidades"],
+    "무게": ["Weight", "重さ", "重量", "Peso"],
+    "단가 비교하기": ["Compare prices", "単価を比較", "比较单价", "Comparar precios"],
+    "비교 결과": ["Comparison", "比較結果", "比较结果", "Comparación"],
+    "상품을 2개 이상 입력하세요. 선택한 기준에 따라 100g, 100mL 또는 1개당 가격을 비교해요.": [
+        "Compare at least two products per 100 g, 100 mL or item.",
+        "2商品以上を100g、100mL、1個あたりで比較します。",
+        "至少两种商品，按100g、100mL或每件比较。",
+        "Compara dos productos o más por 100 g, 100 mL o unidad."
+    ],
+    "증정분은 빼고 결제할 묶음 수만 입력하세요. 2+1은 두 묶음마다 한 묶음을 더해요. 배송비는 상품별로 한 번만 더해요.": [
+        "Enter only paid packs. 2+1 adds one free for two paid. Shipping is added once.",
+        "有料分のみ入力します。2+1は2組で1組無料。送料は1回加算します。",
+        "仅输入付费包数。2+1表示买二赠一，运费只计一次。",
+        "Solo paquetes pagados. En 2+1 se regala uno por cada dos. El envío se suma una vez."
+    ],
+    "비교 기준": ["Compare by", "比較基準", "比较依据", "Comparar por"],
+    "상품": ["Product", "商品", "商品", "Producto"],
+    "상품명(선택)": ["Product name (optional)", "商品名（任意）", "商品名（可选）", "Nombre (opcional)"],
+    "한 묶음 가격(원)": ["Pack price (KRW)", "セット価格（KRW）", "每包价格（KRW）", "Precio del paquete (KRW)"],
+    "수량": ["Quantity", "数量", "数量", "Cantidad"],
+    "묶음당 수량": ["Items per pack", "セットの数量", "每包数量", "Unidades por paquete"],
+    "한 개": ["Per item", "1個", "每件", "Por unidad"],
+    "단위": ["Unit", "単位", "单位", "Unidad"],
+    "묶음당 개수": ["Pack size", "個数", "每包件数", "Tamaño del paquete"],
+    "결제 묶음 수": ["Paid packs", "購入セット数", "付费包数", "Paquetes pagados"],
+    "묶음 행사": ["Promotion", "特典", "促销", "Promoción"],
+    "없음": ["None", "なし", "无", "Ninguna"],
+    "배송비(원)": ["Shipping (KRW)", "送料（KRW）", "运费（KRW）", "Envío (KRW)"],
+    "상품 추가": ["Add product", "商品追加", "添加商品", "Añadir producto"],
+    "마지막 상품 삭제": ["Remove last product", "最後の商品を削除", "删除最后商品", "Quitar último producto"],
+    "할인가 계산": ["Sale price", "割引価格", "折后价", "Precio final"],
+    "할인율 계산": ["Discount rate", "割引率", "优惠率", "Descuento"],
+    "추가 할인 적용": ["Extra discount", "追加割引", "额外优惠", "Descuento extra"],
+    "할인율은 소수점 둘째 자리까지 입력해 주세요.": [
+        "Use up to two decimal places.",
+        "小数第2位まで入力します。",
+        "最多输入两位小数。",
+        "Usa hasta dos decimales."
+    ],
+    "할인율": ["Discount", "割引率", "优惠率", "Descuento"],
+    "결제 금액": ["Final price", "支払額", "实付金额", "Precio final"],
+    "절약한 금액": ["Savings", "節約額", "节省", "Ahorro"],
+    "총 할인율": ["Total discount", "合計割引率", "总优惠率", "Descuento total"],
+    "전체의 몇 % 구하기": ["Percentage of total", "全体の何％", "求百分比值", "Porcentaje del total"],
+    "전체에서 차지하는 비율": ["Part as a percentage", "割合", "占比", "Parte en porcentaje"],
+    "비율로 전체 값 구하기": ["Find total", "全体を求める", "求总数", "Hallar total"],
+    "증감률 구하기": ["Percentage change", "増減率", "变化率", "Cambio porcentual"],
+    "전체 값": ["Total", "全体", "总数", "Total"],
+    "비율(%)": ["Rate (%)", "割合（%）", "比例（%）", "Porcentaje (%)"],
+    "부분 값": ["Part", "部分", "部分", "Parte"],
+    "이전 값": ["Previous value", "元の値", "原值", "Valor anterior"],
+    "현재 값": ["Current value", "現在の値", "当前值", "Valor actual"],
+    "기준이 되는 값은 0 이외의 숫자로 입력해 주세요.": [
+        "Base cannot be zero.",
+        "基準は0以外を入力します。",
+        "基数不能为零。",
+        "La base no puede ser cero."
+    ],
+    "전체 값을 구하려면 0 이외의 비율을 입력해 주세요.": [
+        "Rate cannot be zero.",
+        "割合は0以外にします。",
+        "比例不能为零。",
+        "El porcentaje no puede ser cero."
+    ],
+    "차지하는 비율": ["Share", "割合", "占比", "Proporción"],
+    "증감률": ["Change", "増減率", "变化率", "Variación"],
+    "명 · 1인당": ["people · each", "人・1人あたり", "人 · 每人", "personas · cada una"],
+    "총금액": ["Total", "合計", "总额", "Total"],
+    "한 사람이 낼 금액": ["Per person", "1人あたり", "每人应付", "Por persona"],
+    "또는": ["or", "または", "或", "o"],
+    "1조 이내의 숫자를 쉼표나 공백으로 구분해 주세요.": [
+        "Separate numbers up to 10¹² with commas or spaces.",
+        "1兆以内の数を空白かカンマで区切ります。",
+        "用空格或逗号分隔不超过一万亿的数值。",
+        "Separa números de hasta 10¹² con espacios."
+    ],
+    "소수점 아래 12자리까지 입력해 주세요.": [
+        "Use at most 12 decimal places.",
+        "小数第12位まで入力します。",
+        "最多输入12位小数。",
+        "Usa hasta 12 decimales."
+    ],
+    "평균": ["Mean", "平均", "平均值", "Media"],
+    "개수": ["Count", "個数", "数量", "Cantidad"],
+    "합계": ["Sum", "合計", "总和", "Suma"],
+    "중앙값": ["Median", "中央値", "中位数", "Mediana"],
+    "소수점 셋째 자리까지 입력해 주세요.": [
+        "Use at most three decimal places.",
+        "小数第3位まで入力します。",
+        "最多输入三位小数。",
+        "Usa hasta tres decimales."
+    ],
+    "공동 최저가": ["Joint lowest price", "同率最安", "并列最低价", "Empate"],
+    "최저가 상품": ["Best price", "最安商品", "最低价", "Mejor precio"],
+    "당 가격": ["price per", "単価", "单价", "precio por"],
+    "묶음(": ["packs (", "組（", "包（", "paquetes ("],
+    "묶음 증정) · 총": ["free) · total", "組無料）・合計", "包赠品）· 总计", "gratis) · total"],
+    "공백 포함": ["Including spaces", "空白含む", "含空格", "Con espacios"],
+    "공백 제외": ["Excluding spaces", "空白除く", "不含空格", "Sin espacios"],
+    "단어": ["Words", "単語", "单词", "Palabras"],
+    "줄": ["Lines", "行", "行", "Líneas"],
+    "시간을 1초 이상 설정해 주세요.": [
+        "Set at least one second.",
+        "1秒以上にしてください。",
+        "至少设置一秒。",
+        "Usa al menos un segundo."
+    ],
+    "미국 갤런": ["US gallon", "米ガロン", "美制加仑", "Galón de EE. UU."],
+    "섭씨(°C)": ["Celsius (°C)", "摂氏（°C）", "摄氏（°C）", "Celsius (°C)"],
+    "화씨(°F)": ["Fahrenheit (°F)", "華氏（°F）", "华氏（°F）", "Fahrenheit (°F)"],
+    "켈빈(K)": ["Kelvin (K)", "ケルビン（K）", "开尔文（K）", "Kelvin (K)"],
+    "데이터 용량": ["Data", "データ容量", "数据容量", "Datos"],
+    "온도": ["Temperature", "温度", "温度", "Temperatura"],
+    "절대영도(−273.15°C, −459.67°F, 0K) 이상을 입력해 주세요.": [
+        "Temperature must be at least 0 K.",
+        "0K以上にしてください。",
+        "温度不得低于0K。",
+        "La temperatura mínima es 0 K."
+    ],
+    "변환한 값": ["Converted value", "変換後", "转换后", "Valor convertido"],
+    "입력한 값": ["Input", "入力値", "输入值", "Entrada"],
+    "중복 없이 뽑을 수 있는 수를 확인해 주세요.": [
+        "Check the number of unique entries.",
+        "重複なしの件数をご確認ください。",
+        "请检查可用的不重复数量。",
+        "Comprueba la cantidad sin repeticiones."
+    ],
+    "1개에서 10,000개까지 쉼표나 줄바꿈으로 구분해 주세요.": [
+        "Enter 1–10,000 entries separated by commas or line breaks.",
+        "1〜10000件をカンマか改行で区切ります。",
+        "用逗号或换行分隔1至10000项。",
+        "Separa entre 1 y 10 000 opciones con comas o saltos."
+    ],
+    "개 추첨": ["drawn", "件抽選", "项抽取", "elegidos"],
+    "두 명 이상 입력해 주세요.": [
+        "Enter at least two names.",
+        "2人以上入力します。",
+        "至少输入两人。",
+        "Indica al menos dos nombres."
+    ],
+    "명": ["people", "人", "人", "personas"],
+    "팀": ["team", "チーム", "组", "equipo"],
+    "팀 (": ["team (", "チーム（", "组（", "equipo ("],
+    "명)": ["people)", "人）", "人）", "personas)"],
+    "숫자를 입력해 주세요. 천 단위 쉼표도 쓸 수 있어요.": [
+        "Enter a number.",
+        "数値を入力してください。",
+        "请输入数字。",
+        "Escribe un número."
+    ],
+    "전국": ["National", "全国", "全国", "Nacional"],
+    "최댓값": ["Maximum", "最大値", "最大值", "Máximo"],
+    "최솟값": ["Minimum", "最小値", "最小值", "Mínimo"],
+    "이전": ["Previous", "前へ", "上一步", "Anterior"],
+    "다음": ["Next", "次へ", "下一步", "Siguiente"],
+    "일시 정지": ["Pause", "一時停止", "暂停", "Pausa"],
+    "초": ["sec", "秒", "秒", "s"],
+    "양력 생년월일을 입력하세요. 만 나이는 생일이 지나면 한 살 늘고, 연 나이는 두 연도의 차이예요.": [
+        "Age increases on your birthday. Calendar age compares years.",
+        "満年齢は誕生日に増え、年の差は西暦で求めます。",
+        "周岁按生日计算，年份差按公历年。",
+        "La edad aumenta en el cumpleaños. También se comparan los años."
+    ],
+    "띠는 양력 출생연도 기준이라 설날이나 입춘을 기준으로 정한 띠와 다를 수 있어요. 별자리는 양력 월일로 구분해요.": [
+        "The Korean zodiac uses Gregorian birth years here. Lunar dates may give a different sign.",
+        "干支は新暦の年を使うため旧暦と異なる場合があります。",
+        "生肖按公历年份计算，可能与农历不同。",
+        "El signo coreano usa el año gregoriano y puede diferir del lunar."
+    ],
+    "읽기 시간은 분당 500자로 추정해요. ‘안녕 세상’은 공백 포함 5자, 공백 제외 4자예요.": [
+        "Estimated at 500 characters per minute.",
+        "毎分500文字で計算します。",
+        "按每分钟500字估算。",
+        "Se estiman 500 caracteres por minuto."
+    ],
+    "붙어 있는 이모지 한 묶음은 한 글자예요. 공백에는 줄바꿈과 탭도 포함해요. 단어는 공백으로 구분하고 글의 크기는 UTF-8로 계산해요.": [
+        "Emoji sequences count as one. Spaces include tabs and line breaks. Size is measured in UTF-8.",
+        "絵文字の組は1文字です。空白は改行・タブを含み、容量はUTF-8です。",
+        "组合表情算一个字，空格含制表符和换行，大小按UTF-8计算。",
+        "Un emoji compuesto cuenta como uno. Se incluyen tabulaciones y saltos. Tamaño en UTF-8."
+    ],
+    "선택한 시간대로 목표일까지 남은 날은 D−, 지난 날은 D+로 표시해요.": [
+        "D− counts down and D+ counts days since the event.",
+        "予定前はD−、後はD+です。",
+        "之前为D−，之后为D+。",
+        "D− antes del evento y D+ después."
+    ],
+    "이 브라우저에만 저장돼요. 사이트 데이터를 지우면 기념일도 사라져요.": [
+        "Events are stored only in this browser. Clearing site data removes them.",
+        "このブラウザに保存します。サイトデータを消すと予定も消えます。",
+        "仅保存在本浏览器，清除网站数据会删除活动。",
+        "Solo en este navegador. Al borrar los datos se eliminan los eventos."
+    ],
+    "정가와 할인율을 입력하세요. 결제 금액을 알면 할인율 계산을 선택하세요.": [
+        "Enter the original price and discount or select discount rate to work backwards.",
+        "定価と割引率を入力します。支払額から逆算もできます。",
+        "输入原价和优惠率，也可根据实付金额反推。",
+        "Indica precio y descuento o calcula la tasa desde el precio final."
+    ],
+    "정가가 25,000이면 20% 할인한 금액은 20,000이에요. 여기서 10%를 더 할인하면 18,000이에요.": [
+        "20% off 25,000 gives 20,000. Another 10% gives 18,000.",
+        "25,000の2割引は20,000、さらに1割引で18,000です。",
+        "25,000先减20%再减10%为18,000。",
+        "Con un 20 % y otro 10 %, 25 000 pasa a 18 000."
+    ],
+    "할인율은 소수점 둘째 자리까지 입력할 수 있어요. 마지막 결제 금액은 선택한 통화의 최소 단위로 반올림해요.": [
+        "Use up to two decimal places for rates. The final price is rounded to the smallest currency unit.",
+        "率は小数第2位まで、支払額は通貨の最小単位で丸めます。",
+        "优惠率最多两位小数，按最小货币单位四舍五入。",
+        "Hasta dos decimales. Se redondea a la unidad monetaria mínima."
+    ],
+    "시작을 누른 뒤 한 바퀴를 돌 때마다 구간 기록을 누르세요. 구간별 소요 시간과 누적 시간을 100분의 1초까지 보여 드려요.": [
+        "Press Lap to record each interval to 0.01 seconds.",
+        "ラップで区間を0.01秒まで記録します。",
+        "按计圈记录每段时间，精确至0.01秒。",
+        "Pulsa Vuelta para registrar centésimas."
+    ],
+    "일시정지한 동안의 시간은 제외해요. 초기화하거나 화면을 나가면 기록이 사라져요.": [
+        "Paused time is excluded. Resetting or leaving clears laps.",
+        "停止時間は除外。リセットや移動で記録が消えます。",
+        "暂停时间不计，重置或离开会清空。",
+        "Las pausas no cuentan. Salir o reiniciar borra los tiempos."
+    ],
+    "이 차수의 결제자를 선택해 주세요.": [
+        "Select a payer.",
+        "支払者を選択します。",
+        "请选择付款人。",
+        "Elige quién pagó."
+    ],
+    "이 차수에 참석한 사람을 선택해 주세요.": [
+        "Select participants.",
+        "参加者を選択します。",
+        "请选择参与者。",
+        "Elige participantes."
+    ],
+    "차 ·": ["round ·", "回・", "轮 ·", "ronda ·"],
+    "결제": ["paid", "支払い", "付款", "pagó"],
+    "부담액": ["share", "負担額", "分摊", "parte"],
+    "정산 완료": ["Settled", "精算済み", "已结清", "Saldado"],
+    "최종 송금": ["Transfers", "送金額", "最终转账", "Transferencias"],
+    "이 기기에서 선택한 형식으로 저장할 수 없어요.": [
+        "Format unavailable.",
+        "この形式は使えません。",
+        "格式不可用。",
+        "Formato no disponible."
+    ],
+    "시각을 입력해 주세요.": ["Enter a time.", "時刻を入力します。", "请输入时间。", "Introduce la hora."],
+    "다음 날 퇴근했다면 아래 항목을 선택해 주세요.": [
+        "Check next day if you finished after midnight.",
+        "翌日退勤を選択してください。",
+        "跨日请选次日下班。",
+        "Marca el día siguiente si procede."
+    ],
+    "휴게시간이 근무 구간보다 길어요.": [
+        "Break exceeds work time.",
+        "休憩が勤務時間を超えています。",
+        "休息时间超过工时。",
+        "El descanso supera la jornada."
+    ],
+    "총시간": ["Total time", "合計時間", "总时间", "Tiempo total"],
+    "휴게시간을 뺀 근무 시간": [
+        "Working time excluding breaks",
+        "休憩を除く勤務時間",
+        "扣除休息后的工时",
+        "Trabajo sin descansos"
+    ],
+    "행을 고르거나 글자를 하나씩 선택하세요. 여러 행을 함께 연습할 수 있어요.": [
+        "Select a row or individual characters. Combine rows for practice.",
+        "行または文字を選びます。複数行も選択できます。",
+        "选择一行或单个假名，可多选。",
+        "Elige filas o caracteres para combinar ejercicios."
+    ],
+    "전체 해제": ["Clear selection", "全解除", "全不选", "Quitar selección"],
+    "전체 선택": ["Select all", "すべて選択", "全选", "Todo"],
+    "글자를 하나 더 고르면 퀴즈를 풀 수 있어요.": [
+        "Select one more to start a quiz.",
+        "あと1文字選んでください。",
+        "再选一个即可测验。",
+        "Elige uno más para empezar."
+    ],
+    "행이나 글자를 골라 보세요.": [
+        "Choose a row or character.",
+        "行か文字を選びます。",
+        "选择行或假名。",
+        "Elige una fila o carácter."
+    ],
+    "다시 배우기": ["Learn again", "再学習", "重新学习", "Repetir"],
+    "배우기": ["Learn", "学ぶ", "学习", "Aprender"],
+    "개 선택": ["selected", "個選択", "已选", "elegidos"],
+    "깜빡이": ["Flashcards", "カード", "闪卡", "Tarjetas"],
+    "듣기": ["Listen", "聞く", "听力", "Escuchar"],
+    "유형": ["Type", "種類", "类型", "Tipo"],
+    "읽기": ["Reading", "読み", "读音", "Lectura"],
+    "글자 찾기": ["Find character", "文字探し", "找假名", "Buscar carácter"],
+    "카드 확인": ["Check cards", "カード確認", "查看卡片", "Ver tarjetas"],
+    "퀴즈 시작": ["Start quiz", "クイズ開始", "开始测验", "Empezar prueba"],
+    "발음 듣기": ["Listen", "発音を聞く", "听发音", "Escuchar"],
+    "촉음": ["Double consonant", "促音", "促音", "Consonante doble"],
+    "한 박자 멈추는 곳": ["One-beat pause", "一拍止める", "停一拍", "Pausa de un tiempo"],
+    "앞 소리를 길게 늘이는 곳": ["Long vowel", "長く伸ばす", "延长音", "Vocal larga"],
+    "을 눌러 보세요.": ["Tap to try.", "を押します。", "点击尝试。", "Pulsa para probar."],
+    "번째 박자": ["beat", "拍目", "拍", "tiempo"],
+    "맞아요.": ["Correct.", "正解です。", "正确。", "Correcto."],
+    "다시 짚어 보세요.": ["Try again.", "もう一度。", "请再试。", "Otra vez."],
+    "번째": ["number", "番目", "个", "número"],
+    "와": ["and", "と", "和", "y"],
+    "박자예요.": ["beats", "拍です。", "拍。", "tiempos"],
+    "재도전": ["Retry", "再挑戦", "重试", "Reintentar"],
+    "문제": ["Question", "問題", "问题", "Pregunta"],
+    "스스로 확인": ["Self-check", "自己確認", "自测", "Autoevaluación"],
+    "새 글자": ["New character", "新しい文字", "新假名", "Nuevo carácter"],
+    "읽기 확인": ["Check reading", "読みの確認", "确认读音", "Comprobar lectura"],
+    "한글 힌트": ["Hangul hint", "ハングルのヒント", "韩文提示", "Pista en hangul"],
+    "로마자": ["Romanization", "ローマ字", "罗马字", "Rōmaji"],
+    "발음을 듣고 따라 읽어 보세요. 익숙해지면 힌트를 끄고 읽어 보세요.": [
+        "Listen and repeat.",
+        "聞いて繰り返しましょう。",
+        "请听并跟读。",
+        "Escucha y repite."
+    ],
+    "결과 보기": ["Results", "結果", "查看结果", "Ver resultado"],
+    "다음 글자": ["Next character", "次の文字", "下一个", "Siguiente"],
+    "발음을 듣고 글자를 고르세요.": [
+        "Listen and choose.",
+        "聞いて選んでください。",
+        "听音并选择。",
+        "Escucha y elige."
+    ],
+    "어떻게 읽을까요?": ["How do you read this?", "どう読みますか？", "怎么读？", "¿Cómo se lee?"],
+    "어떤 글자일까요?": ["Which character?", "どの文字ですか？", "哪个假名？", "¿Qué carácter es?"],
+    "다시 듣기": ["Replay", "もう一度", "重听", "Repetir audio"],
+    "문제 듣기": ["Listen", "問題を聞く", "听题", "Escuchar pregunta"],
+    "문자 연습으로 전환": ["Practice reading", "文字練習", "文字练习", "Practicar lectura"],
+    "정답": ["Answer", "正解", "答案", "Respuesta"],
+    "모르겠어요": ["Not sure", "わからない", "不知道", "No sé"],
+    "정답이에요!": ["Correct!", "正解！", "答对了！", "¡Correcto!"],
+    "다시 확인해 보세요.": ["Check again.", "確認しましょう。", "再确认一下。", "Comprueba otra vez."],
+    "내 선택": ["My choice", "自分の選択", "我的选择", "Mi elección"],
+    "계속하기": ["Continue", "続ける", "继续", "Continuar"],
+    "결과": ["Results", "結果", "结果", "Resultado"],
+    "카드 확인 완료": ["Cards complete", "カード完了", "卡片已完成", "Tarjetas completas"],
+    "다시 맞힌 글자": ["Corrected", "正解に変更", "已改正", "Corregidos"],
+    "복습할 글자": ["To review", "要復習", "待复习", "Por repasar"],
+    "틀린 글자 복습": ["Review errors", "間違いを復習", "复习错题", "Repasar errores"],
+    "다시 하기": ["Retry", "再挑戦", "重试", "Reintentar"],
+    "다음 ·": ["Next ·", "次・", "下一个 ·", "Siguiente ·"],
+    "학습 홈으로": ["Study home", "学習ホーム", "学习首页", "Inicio del curso"],
+    "자동 재생": ["Autoplay", "自動再生", "自动播放", "Automático"],
+    "대기 시간": ["Delay", "待ち時間", "间隔", "Intervalo"],
+    "섞기": ["Shuffle", "混ぜる", "打乱", "Mezclar"],
+    "음소거": ["Mute", "消音", "静音", "Silenciar"],
+    "깜빡이 종료": ["Exit flashcards", "カード終了", "退出闪卡", "Salir"],
+    "음성 파일 오류": ["Audio error", "音声エラー", "音频错误", "Error de audio"],
+    "탁음": ["Voiced", "濁音", "浊音", "Sonoros"],
+    "반탁음": ["Semi-voiced", "半濁音", "半浊音", "Semisonoros"],
+    "요음": ["Contracted", "拗音", "拗音", "Contraídos"],
+    "장음": ["Long vowels", "長音", "长音", "Vocales largas"],
+    "외래어 표기": ["Loanwords", "外来語", "外来语", "Préstamos"],
+    "묶음": ["Group", "組", "组", "Grupo"],
+    "행": ["row", "行", "行", "fila"],
+    "한 글자씩 소리 내어 읽어 보세요. 마지막 묶음의 を는 보통 お와 같은 소리가 나요. ん은 한 박자의 콧소리예요.": [
+        "Read aloud. を usually sounds like お. ん is nasal and lasts one beat.",
+        "声に出しましょう。をは通常おと同じ音、んは一拍の鼻音です。",
+        "请朗读。を通常读作お，ん为一拍鼻音。",
+        "Lee en voz alta. を suele sonar como お y ん dura un tiempo."
+    ],
+    "오른쪽 위에 두 점이 붙어요. か와 が를 비교해 보세요. じ와 ぢ, ず와 づ는 보통 같은 소리가 나요.": [
+        "Two dots mark voicing. Compare か and が.",
+        "右上の二点に注目し、かとがを比べます。",
+        "注意右上两点，比较か和が。",
+        "Compara los dos puntos de が con か."
+    ],
+    "오른쪽 위의 작은 동그라미를 찾아보세요. は・ば・ぱ처럼 표시가 바뀌면 소리도 달라져요.": [
+        "Note the circle on ぱ in は・ば・ぱ.",
+        "は・ば・ぱの丸に注目しましょう。",
+        "注意は・ば・ぱ中的小圆圈。",
+        "Fíjate en el círculo de ぱ."
+    ],
+    "작은 ゃ・ゅ・ょ는 앞 글자와 함께 한 박자로 읽어요. きや는 두 박자, きゃ는 한 박자예요. ぢゃ・ぢゅ・ぢょ는 드물게 쓰여요.": [
+        "きや is two beats and きゃ one.",
+        "きやは二拍、きゃは一拍です。",
+        "きや为两拍，きゃ为一拍。",
+        "きや dura dos tiempos y きゃ uno."
+    ],
+    "작은 っ이나 ッ에서 한 박자 멈췄다가 다음 소리를 내세요. きって는 き・っ・て, 세 박자예요.": [
+        "Pause for one beat on っ or ッ.",
+        "っやッで一拍止めます。",
+        "っ或ッ处停一拍。",
+        "Haz una pausa de un tiempo en っ o ッ."
+    ],
+    "같은 모음을 한 박자 더 길게 읽어요. とけい의 い, ひこうき의 う와 コーヒー의 ー에 주목하세요.": [
+        "Hold the vowel for another beat, as in コーヒー.",
+        "コーヒーのように母音を一拍伸ばします。",
+        "元音延长一拍，如コーヒー。",
+        "Alarga la vocal un tiempo, como en コーヒー."
+    ],
+    "작은 글자와 앞 글자를 합쳐 한 박자로 읽어요. ミルクティー의 ティ처럼요. ヴ는 표기와 달리 バ행 소리로도 읽어요.": [
+        "Small characters combine with the preceding one, as in ティ.",
+        "ティのように前の文字と合わせて一拍です。",
+        "小字与前字合读一拍，如ティ。",
+        "La letra pequeña se une a la anterior, como en ティ."
+    ],
+    "처음": ["New", "初めて", "初次", "Nuevo"],
+    "복습 필요": ["Needs review", "要復習", "需复习", "Por repasar"],
+    "연습 중": ["Learning", "練習中", "练习中", "En práctica"],
+    "바람의 뜰": ["Wind garden", "風の庭", "风之庭", "Jardín del viento"],
+    "갈림길": ["Crossroads", "分かれ道", "岔路口", "Encrucijada"],
+    "긴 식탁": ["The long table", "長い食卓", "长餐桌", "La mesa larga"],
+    "호기심 상점": ["Curiosity shop", "好奇心の店", "好奇商店", "Tienda de curiosidades"],
+    "작은 무대": ["Little stage", "小さな舞台", "小舞台", "Pequeño escenario"],
+    "달빛 서재": ["Moonlit study", "月明かりの書斎", "月光书房", "Estudio a la luz de la luna"],
+    "여행 가방에서 빈 엽서가 나왔어. 어떤 풍경을 그려 넣을까?": [
+        "You find a blank postcard in your bag. What do you draw?",
+        "鞄に白い絵はがきが。何を描く？",
+        "包里有张空白明信片。画什么？",
+        "Hay una postal en blanco en tu bolsa. ¿Qué dibujas?"
+    ],
+    "이끼가 낀 오래된 나무": ["A mossy old tree", "苔むした古木", "长满青苔的老树", "Un árbol cubierto de musgo"],
+    "등불을 매단 시계탑": [
+        "A clock tower hung with lanterns",
+        "灯りを下げた時計塔",
+        "挂着灯笼的钟楼",
+        "Una torre con faroles"
+    ],
+    "필름이 딱 한 장 남았어. 뭘 찍어 갈래?": [
+        "One frame left on the roll. What do you photograph?",
+        "フィルムはあと一枚。何を撮る？",
+        "胶卷剩最后一张。拍什么？",
+        "Queda una foto. ¿Qué retratas?"
+    ],
+    "이슬이 맺힌 거미줄": ["Dew on a spiderweb", "露の宿るクモの巣", "带露珠的蛛网", "Rocío en una telaraña"],
+    "오래된 간판의 글씨": ["Lettering on an old sign", "古い看板の文字", "旧招牌的字", "Letras de un cartel antiguo"],
+    "낯선 곳에서 아침이 한 시간 비었어.": [
+        "An hour free in an unfamiliar town. What now?",
+        "知らない街で朝の一時間が空いた。",
+        "陌生小镇的清晨空出一小时。",
+        "Tienes una hora libre en una ciudad nueva."
+    ],
+    "새가 날아가는 쪽으로 걸어 본다": [
+        "Walk where the birds fly",
+        "鳥の飛ぶほうへ歩く",
+        "朝鸟儿飞去的方向走",
+        "Seguir el vuelo de los pájaros"
+    ],
+    "어제 읽던 소설을 마저 읽는다": [
+        "Finish yesterday’s novel",
+        "昨日の小説の続きを読む",
+        "读完昨天的小说",
+        "Acabar la novela de ayer"
+    ],
+    "빛을 모으는 병을 하나 받았어. 담아 갈 빛은?": [
+        "Your bottle collects light. Which light?",
+        "光を集める瓶。どんな光を入れる？",
+        "有个收集光的瓶子。装什么光？",
+        "Tienes una botella para guardar luz. ¿Cuál guardas?"
+    ],
+    "나뭇잎 사이로 잘게 부서지는 햇살": [
+        "Sunlight filtering through leaves",
+        "木漏れ日",
+        "穿过树叶的碎阳光",
+        "El sol entre las hojas"
+    ],
+    "유리 공예품에 비친 무지개": [
+        "A rainbow in blown glass",
+        "ガラス細工の虹",
+        "玻璃工艺品上的彩虹",
+        "Un arcoíris en el cristal"
+    ],
+    "같은 길을 일 년 내내 걸었어. 뭐가 제일 먼저 떠올라?": [
+        "After a year walking the same path, what stands out?",
+        "同じ道を一年歩いた。何を思い出す？",
+        "同一条路走了一年，先想到什么？",
+        "Un año por el mismo camino. ¿Qué recuerdas?"
+    ],
+    "계절마다 바뀌던 꽃과 나무": [
+        "Trees and flowers through the seasons",
+        "季節ごとの花や木",
+        "四季变化的花木",
+        "Flores y árboles con las estaciones"
+    ],
+    "자주 마주치던 사람들의 옷차림": [
+        "What the regulars wore",
+        "よく会う人の服装",
+        "常碰见的人的穿着",
+        "La ropa de quienes veía a diario"
+    ],
+    "목적지까지 같은 시간이 걸리는 두 길이 있어.": [
+        "Two routes take the same time. Which one?",
+        "所要時間が同じ二つの道。",
+        "两条路用时相同。",
+        "Dos rutas duran lo mismo."
+    ],
+    "흙냄새 나는 오솔길": [
+        "A trail scented with earth",
+        "土の香りのする小道",
+        "泥土芬芳的小径",
+        "Una senda que huele a tierra"
+    ],
+    "작은 조각상이 늘어선 돌길": [
+        "A stone path lined with little statues",
+        "小さな像が並ぶ石畳",
+        "排列小雕像的石路",
+        "Un camino de estatuillas"
+    ],
+    "책갈피 하나를 평생 간직할 수 있다면?": [
+        "One bookmark for life. Which one?",
+        "一生使うしおりを選ぶなら？",
+        "一生只留一枚书签，你选？",
+        "Un marcapáginas para siempre."
+    ],
+    "직접 주운 잎을 말린 책갈피": [
+        "A leaf I pressed myself",
+        "拾った葉の押し葉",
+        "自己做的干树叶",
+        "Una hoja que sequé"
+    ],
+    "내 이름이 새겨진 황동 책갈피": [
+        "Brass engraved with my name",
+        "名前入りの真鍮",
+        "刻了名字的黄铜书签",
+        "Latón con mi nombre"
+    ],
+    "어린 시절 하루를 다시 보낼 수 있어.": [
+        "Relive one childhood afternoon.",
+        "子どもの頃の午後に戻れる。",
+        "可以再过一个童年午后。",
+        "Revive una tarde de tu infancia."
+    ],
+    "풀숲에서 잠자리를 쫓던 오후": [
+        "Chasing dragonflies in the grass",
+        "草むらでトンボを追う",
+        "在草丛追蜻蜓",
+        "Perseguir libélulas"
+    ],
+    "친구와 보드게임을 하던 오후": [
+        "Playing board games with friends",
+        "友達とボードゲーム",
+        "和朋友玩桌游",
+        "Juegos de mesa con amigos"
+    ],
+    "마음이 어수선한 날, 어디서 숨을 고를까?": [
+        "Where do you catch your breath on a rough day?",
+        "落ち着かない日、どこでひと息つく？",
+        "心烦时去哪儿透气？",
+        "¿Dónde respiras en un mal día?"
+    ],
+    "물결이 천천히 번지는 연못가": [
+        "Beside ripples on a pond",
+        "波紋が広がる池のほとり",
+        "泛着涟漪的池边",
+        "Junto a un estanque"
+    ],
+    "좋아하는 문장이 있는 책장 앞": [
+        "By a shelf of favorite books",
+        "好きな本の並ぶ棚の前",
+        "摆着爱书的书架前",
+        "Ante mis libros favoritos"
+    ],
+    "마지막으로 남은 연필 한 자루. 무엇을 기록할래?": [
+        "One last pencil. What do you sketch?",
+        "最後の鉛筆で何を描く？",
+        "最后一支铅笔，画什么？",
+        "Un último lápiz. ¿Qué dibujas?"
+    ],
+    "매일 달라지는 새싹의 모양": [
+        "A sprout changing each day",
+        "日々変わる芽の姿",
+        "每天变化的新芽",
+        "Cómo crece un brote"
+    ],
+    "꿈에 나온 기묘한 장치의 설계도": [
+        "Plans for a machine from a dream",
+        "夢で見た機械の設計図",
+        "梦里机器的设计图",
+        "Los planos de una máquina soñada"
+    ],
+    "오늘만 쓸 수 있는 마법을 골라 봐.": [
+        "Choose one day of magic.",
+        "一日だけの魔法を選ぼう。",
+        "选一种仅限今天的魔法。",
+        "Elige magia para un día."
+    ],
+    "어디로든 가는 종이비행기": [
+        "A paper plane that flies anywhere",
+        "どこへでも飛べる紙飛行機",
+        "飞往任何地方的纸飞机",
+        "Un avión de papel que va a cualquier sitio"
+    ],
+    "한순간을 오래 붙들어 주는 모래시계": [
+        "An hourglass that stretches a moment",
+        "一瞬を長くする砂時計",
+        "留住瞬间的沙漏",
+        "Un reloj que alarga un instante"
+    ],
+    "일정이 끝났는데 기차까지 세 시간이 남았어.": [
+        "Three hours until your train.",
+        "電車まであと三時間。",
+        "离发车还有三小时。",
+        "Faltan tres horas para el tren."
+    ],
+    "한 정거장 더 가 보자": ["Explore one more stop", "もう一駅行く", "再去下一站看看", "Explorar otra parada"],
+    "이곳에서 여운을 즐기자": [
+        "Stay and savor the moment",
+        "ここで余韻を楽しむ",
+        "留在这里回味",
+        "Saborear este lugar"
+    ],
+    "친구가 지금 출발하면 노을을 같이 볼 수 있대.": [
+        "Leave now and you can catch sunset with a friend.",
+        "今出れば友達と夕焼けが見られる。",
+        "现在出发能和朋友一起看晚霞。",
+        "Si sales ya, verás el ocaso con un amigo."
+    ],
+    "가는 길에 준비하면 돼": ["Get ready on the way", "道中で準備しよう", "路上再准备", "Me preparo por el camino"],
+    "다음에 미리 시간을 맞추자": [
+        "Plan ahead next time",
+        "今度は前もって約束しよう",
+        "下次提前约好",
+        "Mejor quedar con tiempo otro día"
+    ],
+    "어떤 능력을 가진 동료가 좋을까?": [
+        "Which travel companion do you want?",
+        "旅仲間にほしい能力は？",
+        "想要哪种旅伴？",
+        "¿A quién quieres de acompañante?"
+    ],
+    "길이 막히면 샛길을 찾는 사람": [
+        "Someone who always finds a detour",
+        "抜け道を見つける",
+        "总能找到小路的人",
+        "A quien encuentra atajos"
+    ],
+    "한 장소의 역사를 줄줄 아는 사람": [
+        "Someone who knows every local story",
+        "土地の歴史に詳しい",
+        "熟知当地历史的人",
+        "A quien conoce la historia local"
+    ],
+    "여행 일기에 더 자주 등장할 말은?": [
+        "Which line is in your travel diary more often?",
+        "旅日記によく書く言葉は？",
+        "旅行日记里常见哪句话？",
+        "¿Qué frase repites en tu diario?"
+    ],
+    "그러다가 또 길을 나섰다": [
+        "And off I went again",
+        "そしてまた出発した",
+        "于是又上路了",
+        "Y volví a ponerme en marcha"
+    ],
+    "눈을 떼지 못하고 한참을 머물렀다": [
+        "I couldn’t look away, so I stayed",
+        "目が離せず長居した",
+        "看得入迷，待了好久",
+        "No podía dejar de mirar y me quedé"
+    ],
+    "내일 하루를 선물받았어. 가장 아까울 것 같은 시간은?": [
+        "You get an extra day. What feels like wasted time?",
+        "一日もらえた。何がもったいない？",
+        "多得一天，最舍不得哪段时间？",
+        "Te regalan un día. ¿Qué te pesa perder?"
+    ],
+    "갈아타려고 기다리는 시간": ["Waiting for a connection", "乗り換え待ち", "等换乘", "Esperar un transbordo"],
+    "짐을 풀었다가 다시 싸는 시간": [
+        "Unpacking and packing again",
+        "荷ほどきと荷造り",
+        "拆包再打包",
+        "Hacer y deshacer maletas"
+    ],
+    "하루 동안 다른 직업을 가질 수 있어.": [
+        "Choose a job for one day.",
+        "一日だけ違う仕事をするなら？",
+        "换一天工作，你选？",
+        "Elige oficio por un día."
+    ],
+    "편지를 직접 전하는 배달부": [
+        "Delivering letters by hand",
+        "手紙を届ける配達人",
+        "亲手送信的邮差",
+        "Repartir cartas"
+    ],
+    "비밀 편지를 해독하는 기록관": [
+        "An archivist reading secret letters",
+        "秘密の手紙を読む記録係",
+        "读秘密信件的档案员",
+        "Leer cartas secretas en un archivo"
+    ],
+    "사진첩에 오늘 하루가 남았어. 어느 쪽일까?": [
+        "Which photos sum up your day?",
+        "今日の写真はどっち？",
+        "今天的相册里是什么？",
+        "¿Qué fotos resumen tu día?"
+    ],
+    "서로 다른 배경에서 같은 포즈": [
+        "Same pose in different places",
+        "違う背景で同じポーズ",
+        "不同背景同一姿势",
+        "Una pose en muchos lugares"
+    ],
+    "같은 자리에서 시시각각 바뀐 빛": [
+        "Changing light in one spot",
+        "同じ場所で移ろう光",
+        "同一地点变幻的光",
+        "La luz cambiante desde un punto"
+    ],
+    "일 년 동안 무료로 쓸 수 있는 표가 두 장이야. 하나만 골라 봐.": [
+        "A free pass for one year. Which one?",
+        "一年無料の券を一つ選ぼう。",
+        "选一张全年免费票。",
+        "Un pase gratis por un año."
+    ],
+    "어디든 떠날 수 있는 승차권": [
+        "Unlimited travel",
+        "どこへでも行ける乗車券",
+        "去哪儿都行的车票",
+        "Viajes ilimitados"
+    ],
+    "좋아하는 극장의 내 고정석": [
+        "My seat at a favorite theater",
+        "好きな劇場の指定席",
+        "最爱剧院的固定座位",
+        "Mi butaca en el teatro favorito"
+    ],
+    "길 위에서 세운 계획이 틀어졌어.": [
+        "Your travel plans fall through.",
+        "旅の予定が崩れた。",
+        "旅途计划被打乱。",
+        "Se tuercen tus planes."
+    ],
+    "바로 이동할 수 있는 다음 행선지를 찾는다": [
+        "Find the next place I can leave for now",
+        "すぐ行ける次の目的地を探す",
+        "找能马上去的下一站",
+        "Buscar otro destino inmediato"
+    ],
+    "여기서 즐길 수 있는 것부터 찾는다": [
+        "Find something fun to do here",
+        "ここで楽しめることを探す",
+        "找当地的乐趣",
+        "Buscar algo divertido aquí"
+    ],
+    "축제의 마지막 저녁이야. 어디에 앉을까?": [
+        "Last evening of the festival. Where do you sit?",
+        "祭りの最後の夜、どこに座る？",
+        "节庆最后一晚，坐哪儿？",
+        "Última noche de fiesta. ¿Dónde te sientas?"
+    ],
+    "여럿이 모인 긴 식탁": [
+        "A long table full of people",
+        "大勢の長い食卓",
+        "坐满人的长桌",
+        "Una mesa larga llena de gente"
+    ],
+    "촛불 하나가 켜진 작은 탁자": [
+        "A small table with one candle",
+        "ろうそく一つの小さな卓",
+        "一支蜡烛的小桌",
+        "Una mesita con una vela"
+    ],
+    "나를 위해 깜짝 생일 파티를 열어 준대.": [
+        "A surprise birthday party for you!",
+        "サプライズ誕生会をしてくれるって。",
+        "大家给你办惊喜生日会。",
+        "Te preparan una fiesta sorpresa."
+    ],
+    "모르는 친구도 데려와. 많을수록 좋아": [
+        "Bring new friends too. The more the merrier.",
+        "知らない人も大歓迎",
+        "新朋友也来，越多越好",
+        "Cuantos más, mejor"
+    ],
+    "늘 만나던 몇 명이면 충분해": [
+        "Just the usual few",
+        "いつもの数人で十分",
+        "常见的几位就够",
+        "Basta con los de siempre"
+    ],
+    "다시 꺼내 보고 싶은 여행 사진 한 장은?": [
+        "Which travel photo would you revisit?",
+        "見返したい旅の写真は？",
+        "想重温哪张旅行照？",
+        "¿Qué foto de viaje volverías a mirar?"
+    ],
+    "다 같이 웃다가 흔들린 단체 사진": [
+        "A blurry group laughing",
+        "笑ってぶれた集合写真",
+        "笑到模糊的合照",
+        "Una foto de grupo movida por la risa"
+    ],
+    "친한 친구와 찍은 오래된 두 컷 사진": [
+        "Two old snapshots with a close friend",
+        "親友との古い写真二枚",
+        "和好友的两张老照片",
+        "Dos fotos antiguas con una amistad cercana"
+    ],
+    "마법사가 내 웃음소리를 선물로 바꿔 준대.": [
+        "A wizard turns your laughter into a gift.",
+        "魔法使いが笑い声を贈り物に。",
+        "魔法师把笑声变礼物。",
+        "Un mago transforma tu risa en un regalo."
+    ],
+    "다 같이 나눠 먹는 커다란 케이크": [
+        "A cake for everyone",
+        "皆で食べる大きなケーキ",
+        "大家分的大蛋糕",
+        "Un pastel para todos"
+    ],
+    "한 사람에게 보낼 작은 과자 상자": [
+        "A cookie box for one person",
+        "一人に贈る焼き菓子",
+        "送给一个人的饼干盒",
+        "Galletas para alguien especial"
+    ],
+    "가면무도회에 혼자 왔어. 첫 곡이 시작되면?": [
+        "You arrive alone at a masked ball. The music starts.",
+        "一人で来た仮面舞踏会。曲が始まった。",
+        "独自参加假面舞会，音乐响起。",
+        "Llegas sin compañía al baile. Suena la música."
+    ],
+    "빈자리가 있는 무리에 다가간다": [
+        "Join a group with room",
+        "空きのある輪に入る",
+        "加入有空位的人群",
+        "Unirme a un grupo"
+    ],
+    "가장 마음에 드는 한 사람에게 인사한다": [
+        "Say hello to the one person who caught my eye",
+        "気になる一人に挨拶",
+        "和最心动的一人打招呼",
+        "Saludar a quien más me interesa"
+    ],
+    "누군가 내 이름을 무대 위에서 불렀어.": [
+        "Someone calls your name from the stage.",
+        "舞台から名前を呼ばれた。",
+        "台上有人喊你的名字。",
+        "Dicen tu nombre desde el escenario."
+    ],
+    "일단 일어나서 크게 손을 흔든다": [
+        "Stand and wave",
+        "立って大きく手を振る",
+        "站起用力挥手",
+        "Levantarme y saludar"
+    ],
+    "눈을 맞추고 살짝 웃는다": ["Meet their eyes and smile", "目を合わせて微笑む", "对视微笑", "Mirar y sonreír"],
+    "오랫동안 준비한 일이 끝났어. 첫날 밤은?": [
+        "A long project ends. How do you spend the evening?",
+        "長い仕事を終えた夜は？",
+        "长期项目完成后的晚上？",
+        "Por fin acabas un gran proyecto. ¿Qué haces?"
+    ],
+    "수고한 사람들을 다 불러 모은다": [
+        "Gather everyone who helped",
+        "仲間を集める",
+        "召集大家庆祝",
+        "Reunir a todos los que ayudaron"
+    ],
+    "가장 고마운 사람과 오래 이야기한다": [
+        "Talk with the person I’m most grateful to",
+        "一番感謝する人と話す",
+        "和最感谢的人长谈",
+        "Hablar con quien más me ayudó"
+    ],
+    "길에서 오래전 동창을 만났어.": [
+        "You meet an old classmate.",
+        "昔の同級生と出会った。",
+        "偶遇老同学。",
+        "Te encuentras a alguien del colegio."
+    ],
+    "그때 친구들 다 모아 볼까?": [
+        "Let’s get the class together",
+        "皆を集めよう",
+        "叫上大家聚一聚吧",
+        "Reunamos a toda la clase"
+    ],
+    "우리 둘이 차 한잔할까?": ["Tea for two?", "二人でお茶でも？", "咱俩喝杯茶？", "¿Un té para dos?"],
+    "하루 동안 축제의 주인공이 된다면?": [
+        "Your day in the festival spotlight.",
+        "一日だけ祭りの主役に。",
+        "当一天节庆主角。",
+        "Protagonista de la fiesta por un día."
+    ],
+    "사람들을 웃기는 진행자": [
+        "Host who makes everyone laugh",
+        "皆を笑わせる司会者",
+        "逗大家笑的主持人",
+        "Presentar y hacer reír"
+    ],
+    "한 사람의 소원을 들어주는 요정": [
+        "Fairy granting one wish",
+        "一人の願いをかなえる妖精",
+        "实现一个人心愿的精灵",
+        "Conceder un deseo"
+    ],
+    "어떤 순간에 시간이 더 빨리 흘러?": [
+        "When does time fly faster?",
+        "時間が早く過ぎるのは？",
+        "什么时候时间过得快？",
+        "¿Cuándo vuela el tiempo?"
+    ],
+    "여러 대화가 오가는 활기찬 모임": [
+        "Lively group conversations",
+        "にぎやかな集まり",
+        "热闹的多人聚会",
+        "En una reunión animada"
+    ],
+    "둘이 나란히 앉아 나누는 긴 이야기": [
+        "A long talk side by side",
+        "並んで二人で話すとき",
+        "两个人并肩长谈",
+        "En una larga charla a solas"
+    ],
+    "한 번만 열 수 있는 서랍이야. 어느 쪽 열쇠를 쓸래?": [
+        "A drawer opens only once. Which key?",
+        "一度だけ開く引き出し。どの鍵？",
+        "只能开一次的抽屉，选哪把钥匙？",
+        "El cajón solo se abre una vez. ¿Qué llave usas?"
+    ],
+    "이름 없는 별이 새겨진 열쇠": ["A nameless star", "名前のない星", "刻着无名星星", "Una estrella sin nombre"],
+    "내 이니셜이 새겨진 열쇠": ["My initials", "自分のイニシャル", "刻着姓名首字母", "Mis iniciales"],
+    "가게 주인이 오늘만 파는 메뉴를 권했어.": [
+        "A café offers a one-day special.",
+        "今日限定のメニューを勧められた。",
+        "店主推荐今日限定。",
+        "Te recomiendan un plato solo disponible hoy."
+    ],
+    "이름부터 낯선 오늘의 메뉴": [
+        "The unfamiliar special",
+        "聞いたことのない限定品",
+        "名字陌生的限定菜",
+        "El especial desconocido"
+    ],
+    "오랜 단골들만 찾는 대표 메뉴": [
+        "The regulars’ favorite",
+        "常連の定番",
+        "熟客最爱的招牌菜",
+        "El favorito de siempre"
+    ],
+    "예고편 없는 영화 두 편이 남았어.": [
+        "Two films have no trailers.",
+        "予告のない映画が二本。",
+        "两部没有预告片的电影。",
+        "Dos películas sin tráiler."
+    ],
+    "처음 듣는 나라의 신인 감독 작품": [
+        "A debut from a country new to me",
+        "知らない国の新人監督作",
+        "陌生国度新导演的处女作",
+        "Un debut de un país que no conozco"
+    ],
+    "내가 좋아하는 감독의 초기 작품": [
+        "An early film by a favorite director",
+        "好きな監督の初期作",
+        "喜欢的导演的早期作品",
+        "Una obra temprana de mi director favorito"
+    ],
+    "한 달 동안 배운다면?": [
+        "A month to study. What do you pick?",
+        "一か月学ぶなら？",
+        "有一个月学习时间。",
+        "Un mes para aprender."
+    ],
+    "매일 다른 분야를 맛보는 수업": [
+        "Sample a new field each day",
+        "毎日違う分野",
+        "每天体验新领域",
+        "Algo nuevo cada día"
+    ],
+    "한 가지 기술을 깊이 익히는 수업": ["Master one skill", "一つの技を深く", "深学一门技艺", "Una técnica a fondo"],
+    "오랜 친구가 건넨 선물에는 뭐가 들어 있을까?": [
+        "What did your oldest friend give you?",
+        "旧友からの贈り物は？",
+        "老朋友送了什么？",
+        "¿Qué te regala una vieja amistad?"
+    ],
+    "한 번도 해보지 않은 취미 도구": [
+        "Tools for a new hobby",
+        "新しい趣味の道具",
+        "新爱好的工具",
+        "Útiles para una afición nueva"
+    ],
+    "내가 모으는 물건의 한정판": [
+        "A limited edition for my collection",
+        "集めている物の限定版",
+        "收藏品的限定版",
+        "Una edición limitada para mi colección"
+    ],
+    "어떤 책을 쓰는 작가가 되고 싶어?": [
+        "What kind of writer would you be?",
+        "どんな作家になりたい？",
+        "想做哪种作家？",
+        "¿Qué escribirías?"
+    ],
+    "장르를 넘나드는 이야기꾼": [
+        "A storyteller crossing genres",
+        "ジャンルを越える語り手",
+        "跨题材讲故事",
+        "Historias de muchos géneros"
+    ],
+    "한 세계를 평생 쌓아 가는 장인": [
+        "A lifelong builder of one world",
+        "一つの世界を生涯築く人",
+        "一生构建一个世界",
+        "Un solo mundo toda la vida"
+    ],
+    "내가 만든 지도에 빈칸이 하나 남았어.": [
+        "Your map has one blank spot.",
+        "地図に空白が一つ。",
+        "地图还剩一处空白。",
+        "Queda un hueco en tu mapa."
+    ],
+    "일부러 모르는 길을 지나 본다": [
+        "Take an unfamiliar road",
+        "知らない道を通る",
+        "走一条陌生路",
+        "Tomar un camino nuevo"
+    ],
+    "다시 가고 싶은 곳을 자세히 그린다": [
+        "Draw a favorite place in detail",
+        "好きな場所を詳しく描く",
+        "细画想重游的地方",
+        "Dibujar mi lugar favorito en detalle"
+    ],
+    "내게 하루만 빌려줄 수 있는 기억은?": [
+        "Borrow one memory for a day.",
+        "一日だけ記憶を借りるなら？",
+        "借一天记忆，你选？",
+        "¿Qué recuerdo pedirías prestado?"
+    ],
+    "경험하지 못한 미래의 어느 하루": ["A day in my future", "未来の一日", "未来的某一天", "Un día del futuro"],
+    "가장 행복했던 날의 잊힌 장면": [
+        "A forgotten part of my happiest day",
+        "幸せな日の忘れた場面",
+        "最快乐那天遗忘的片段",
+        "Un detalle olvidado de mi día más feliz"
+    ],
+    "다음 여행의 동행을 고를 수 있다면?": [
+        "Choose your next travel companion.",
+        "次の旅仲間は？",
+        "下次和谁旅行？",
+        "¿Con quién viajarías?"
+    ],
+    "내 취향 밖의 것을 보여 주는 친구": [
+        "A friend who shows me unexpected things",
+        "好みの外へ連れ出す友達",
+        "带我尝试新事物的朋友",
+        "Con quien me sorprende"
+    ],
+    "내 취향을 속속들이 아는 친구": [
+        "A friend who knows my tastes",
+        "好みを知り尽くす友達",
+        "深知我喜好的朋友",
+        "Con quien conoce mis gustos"
+    ],
+    "무엇을 더 오래 기다릴 수 있을까?": [
+        "What could you wait longer for?",
+        "長く待てるのは？",
+        "什么值得等更久？",
+        "¿Qué esperarías más tiempo?"
+    ],
+    "내용을 알 수 없는 깜짝 상자": ["A mystery box", "中身のわからない箱", "神秘盲盒", "Una caja sorpresa"],
+    "예전부터 원했던 물건의 재입고": [
+        "A long-awaited restock",
+        "欲しかった品の再入荷",
+        "心仪已久的商品补货",
+        "Que vuelva algo que siempre quise"
+    ],
+    "마지막 표 한 장이 남았어. 어느 쪽으로 갈까?": [
+        "One last ticket. Where to?",
+        "最後の一枚でどこへ？",
+        "最后一张票，去哪儿？",
+        "Queda una entrada. ¿Adónde vas?"
+    ],
+    "빙글빙글 도는 회전목마": ["A spinning carousel", "回転木馬", "旋转木马", "Al carrusel"],
+    "별을 세는 천문대": ["An observatory for counting stars", "星を数える天文台", "数星星的天文台", "Al observatorio"],
+    "시간을 잊기 쉬운 순간은?": [
+        "When do you lose track of time?",
+        "時間を忘れるのは？",
+        "何时忘记时间？",
+        "¿Cuándo pierdes la noción del tiempo?"
+    ],
+    "몸으로 직접 익힌 동작이 맞아떨어질 때": [
+        "When a movement clicks",
+        "体で覚えた動きが決まったとき",
+        "练的动作终于到位",
+        "Al dominar un movimiento"
+    ],
+    "복잡한 수수께끼가 한 번에 풀릴 때": [
+        "When a puzzle falls into place",
+        "難問が一気に解けたとき",
+        "难题豁然开朗",
+        "Al resolver un acertijo"
+    ],
+    "축제 준비를 부탁받았어.": [
+        "Help prepare a festival.",
+        "祭りの準備を頼まれた。",
+        "帮忙筹备庆典。",
+        "Ayudas a preparar la fiesta."
+    ],
+    "리허설에 직접 뛰어든다": ["Join rehearsal", "リハーサルに参加する", "参加彩排", "Entrar al ensayo"],
+    "무대 뒤에서 대본을 다듬는다": [
+        "Polish the script backstage",
+        "舞台裏で台本を磨く",
+        "幕后修改剧本",
+        "Pulir el guion entre bastidores"
+    ],
+    "한 가지를 마스터할 수 있다면?": [
+        "Choose one skill to master.",
+        "一つ極めるなら？",
+        "精通一种技能，你选？",
+        "¿Qué dominarías?"
+    ],
+    "사람들을 놀라게 할 춤": ["A stunning dance", "皆を驚かせる踊り", "惊艳的舞蹈", "Un baile sorprendente"],
+    "기억에 남는 짧은 시 쓰기": [
+        "Writing a memorable short poem",
+        "心に残る短い詩",
+        "难忘的短诗",
+        "Escribir un poema memorable"
+    ],
+    "낯선 친구에게 내 취미를 소개할 때 나는?": [
+        "How do you introduce a hobby to a new friend?",
+        "初対面の人に趣味を紹介するなら？",
+        "向新朋友介绍爱好时？",
+        "¿Cómo presentas tu afición?"
+    ],
+    "같이 해보자고 장비부터 챙긴다": [
+        "Get the gear for us to try",
+        "道具を用意して一緒に試す",
+        "拿装备一起试试",
+        "Preparar el equipo y probar juntos"
+    ],
+    "가장 인상 깊었던 이야기를 들려준다": [
+        "Tell the best story about it",
+        "印象深い話をする",
+        "讲最精彩的经历",
+        "Contar mi mejor anécdota"
+    ],
+    "뒤늦게 재능을 발견했어. 어느 쪽이 더 설레?": [
+        "You discover a hidden talent. Which thrills you?",
+        "隠れた才能を発見。うれしいのは？",
+        "发现了哪种天赋更兴奋？",
+        "¿Qué talento oculto te ilusiona más?"
+    ],
+    "공중에서 균형을 잡는 재주": ["Balancing in midair", "空中でバランスを取る技", "空中平衡", "Equilibrio en el aire"],
+    "복잡한 모형을 조립하는 재주": [
+        "Assembling intricate models",
+        "精密な模型作り",
+        "组装精密模型",
+        "Montar maquetas complejas"
+    ],
+    "피곤한 오후를 깨우는 방법은?": [
+        "Wake up on a sleepy afternoon.",
+        "眠い午後の目覚ましは？",
+        "午后犯困怎么办？",
+        "¿Cómo espantas el sueño por la tarde?"
+    ],
+    "몸이 따뜻해질 때까지 움직이기": [
+        "Move until I feel warm",
+        "温まるまで動く",
+        "活动到身体发热",
+        "Moverme hasta entrar en calor"
+    ],
+    "눈을 감고 생각을 비우기": [
+        "Close my eyes and clear my thoughts",
+        "目を閉じて頭を空にする",
+        "闭眼放空",
+        "Cerrar los ojos y despejarme"
+    ],
+    "하루 동안 경기장에 초대받았어.": [
+        "A day at the stadium.",
+        "競技場に一日招待された。",
+        "受邀去体育场一天。",
+        "Un día en el estadio."
+    ],
+    "선수와 함께 훈련할 기회": ["Train with a player", "選手と練習", "和运动员训练", "Entrenar con un deportista"],
+    "명장면을 해설자와 분석할 기회": [
+        "Analyze highlights with a commentator",
+        "解説者と名場面を分析",
+        "和解说员分析精彩瞬间",
+        "Analizar jugadas con un comentarista"
+    ],
+    "시계가 멈추면 무엇부터 할래?": [
+        "Time stands still. What do you do first?",
+        "時が止まったらまず何をする？",
+        "时间停止先做什么？",
+        "El tiempo se detiene. ¿Qué haces?"
+    ],
+    "마음껏 달려서 어디까지 가나 본다": [
+        "See how far I can run",
+        "どこまで走れるか試す",
+        "看看能跑多远",
+        "Ver hasta dónde puedo correr"
+    ],
+    "공중에 멈춘 물방울을 들여다본다": [
+        "Study a drop of water in midair",
+        "宙に浮く水滴を観察",
+        "观察空中的水滴",
+        "Observar una gota suspendida"
+    ],
+    "다음 모험의 기념품 하나를 골라 봐.": [
+        "Choose a souvenir from your next adventure.",
+        "次の冒険の記念品は？",
+        "下一次冒险的纪念品？",
+        "Un recuerdo de tu próxima aventura."
+    ],
+    "직접 뛰어 완주한 메달": ["A finisher’s medal", "完走メダル", "完赛奖牌", "Una medalla por terminar"],
+    "정교한 규칙으로 풀어낸 퍼즐": [
+        "A puzzle I solved",
+        "解き明かしたパズル",
+        "解开的谜题",
+        "Un rompecabezas resuelto"
+    ],
+    "잠들기 전 마지막으로 보고 싶은 창은?": [
+        "Last view before sleep?",
+        "眠る前に見たい景色は？",
+        "睡前最后想看什么？",
+        "¿Última vista antes de dormir?"
+    ],
+    "얇은 달이 떠 있는 밤": ["A sliver of moon", "細い月", "一弯月牙", "Una luna fina"],
+    "불꽃이 번지는 밤": ["Fireworks in the night", "夜空の花火", "夜空烟花", "Fuegos artificiales"],
+    "이야기에 집중할 때 나는?": [
+        "When you are deep in a story…",
+        "物語に夢中のときは？",
+        "沉浸故事时的你？",
+        "Cuando te atrapa una historia…"
+    ],
+    "멀리서 나는 작은 소리도 신경 쓰인다": [
+        "Even distant sounds distract me",
+        "遠い音まで気になる",
+        "远处小声音也分心",
+        "Hasta los sonidos lejanos me distraen"
+    ],
+    "사람들 떠드는 소리가 어느새 사라진다": [
+        "The chatter fades away",
+        "話し声が消えていく",
+        "人声渐渐消失",
+        "Dejo de oír las conversaciones"
+    ],
+    "좋아하는 목소리를 제대로 듣고 싶어.": [
+        "You want to hear a favorite voice clearly.",
+        "好きな声をよく聞きたい。",
+        "想听清喜欢的声音。",
+        "Quieres oír bien tu voz favorita."
+    ],
+    "주변 소리가 잦아들 때까지 기다린다": [
+        "Wait for the noise to die down",
+        "静かになるまで待つ",
+        "等周围安静",
+        "Espero a que haya silencio"
+    ],
+    "주변이 떠들썩해도 그 목소리만 잘 들린다": [
+        "I can pick it out in a crowd",
+        "にぎやかでも聞き分けられる",
+        "再吵也能听清",
+        "La distingo incluso entre el ruido"
+    ],
+    "오래 기억에 남는 공연의 한순간은?": [
+        "A moment from a show that stays with you?",
+        "忘れられない公演の一瞬は？",
+        "演出中最难忘的瞬间？",
+        "¿Qué instante del espectáculo recuerdas?"
+    ],
+    "모두 숨을 죽인 정적": [
+        "The audience holding its breath",
+        "息をのむ静けさ",
+        "全场屏息的寂静",
+        "El silencio expectante"
+    ],
+    "객석이 일제히 터뜨린 환호": ["The roar of the crowd", "一斉に上がる歓声", "观众一齐欢呼", "La ovación"],
+    "친구와 긴 통화를 하는 중이야. 옆에서 웃음소리가 들리면?": [
+        "Someone laughs nearby during a long call.",
+        "長電話の途中で隣から笑い声。",
+        "长聊电话时旁边传来笑声。",
+        "Risas cerca durante una llamada larga."
+    ],
+    "조금 더 한적한 곳으로 옮긴다": [
+        "Move somewhere quieter",
+        "静かな場所に移る",
+        "移到安静处",
+        "Ir a un sitio más tranquilo"
+    ],
+    "그 자리에 서서 계속 듣는다": [
+        "Keep listening where I am",
+        "そのまま聞き続ける",
+        "原地继续听",
+        "Seguir escuchando aquí"
+    ],
+    "마법으로 지울 수 있는 소리 하나를 골라 봐.": [
+        "Erase one sound with magic.",
+        "魔法で消したい音は？",
+        "用魔法消掉一种声音。",
+        "Borra un sonido con magia."
+    ],
+    "밤새 어디선가 들리는 웅성거림": [
+        "Nighttime murmurs outside",
+        "一晩中聞こえるざわめき",
+        "整夜的嘈杂声",
+        "El murmullo nocturno"
+    ],
+    "머릿속에서 맴도는 광고 문구": [
+        "An ad stuck in my head",
+        "頭を離れない広告",
+        "脑内循环的广告词",
+        "Un anuncio que no me saco de la cabeza"
+    ],
+    "축제가 무르익는 밤, 나는 언제 떠날까?": [
+        "When do you leave a festival?",
+        "祭りをいつ切り上げる？",
+        "什么时候离开庆典？",
+        "¿Cuándo dejas la fiesta?"
+    ],
+    "귀가 피곤해지기 전에 먼저 인사한다": [
+        "Before my ears get tired",
+        "耳が疲れる前",
+        "耳朵累之前",
+        "Antes de cansar los oídos"
+    ],
+    "마지막 박수가 끝날 때까지 남는다": [
+        "After the last applause",
+        "最後の拍手の後",
+        "最后的掌声之后",
+        "Tras el último aplauso"
+    ],
+    "책 한 장을 마저 읽고 싶어.": [
+        "You want to finish a chapter.",
+        "本をあと一章読みたい。",
+        "想读完一章。",
+        "Quieres acabar un capítulo."
+    ],
+    "사람이 적은 구석을 찾는다": [
+        "Find a quiet corner",
+        "静かな隅を探す",
+        "找个安静角落",
+        "Buscar un rincón tranquilo"
+    ],
+    "주변의 적당한 소란이 더 편하다": [
+        "A little buzz helps",
+        "少しにぎやかなほうが楽",
+        "有点热闹更舒服",
+        "Me ayuda algo de bullicio"
+    ],
+    "중요한 일을 앞두고 전날 밤 무엇을 챙길래?": [
+        "The night before a big day, what do you pack?",
+        "大事な日の前夜に用意するのは？",
+        "大事前夜准备什么？",
+        "¿Qué preparas antes de un día importante?"
+    ],
+    "낯선 소리를 막아 줄 귀마개": [
+        "Earplugs against unfamiliar sounds",
+        "慣れない音を防ぐ耳栓",
+        "隔绝陌生声音的耳塞",
+        "Tapones para ruidos extraños"
+    ],
+    "잠기운을 쫓아 줄 차 한 잔": ["Tea to wake me up", "眠気覚ましのお茶", "提神的茶", "Té para despertarme"],
+    "새벽에 작은 소리가 났어. 어느 쪽에 가까워?": [
+        "A faint sound at dawn. What happens?",
+        "明け方かすかな音がした。",
+        "清晨有轻微响声，你会？",
+        "Un sonido al amanecer. ¿Cómo reaccionas?"
+    ],
+    "소리가 멎었는지 나도 모르게 귀를 기울인다": [
+        "I listen until it stops",
+        "音が止むまで耳を澄ます",
+        "侧耳听到声音停止",
+        "Escucho hasta que cesa"
+    ],
+    "눈을 한 번 뜨고 금방 다시 잠든다": [
+        "I open my eyes and fall back asleep",
+        "一度目を開けすぐまた眠る",
+        "睁眼后马上又睡",
+        "Abro los ojos y vuelvo a dormir"
+    ],
+    "매매가": ["Sale price", "売買価格", "成交价", "Precio de venta"],
+    "만 원": ["10,000 KRW", "万ウォン", "万韩元", "10 000 KRW"],
+    "9자리 이내의 정수로 입력해 주세요.": ["Up to 9 digits.", "9桁以内の整数。", "最多9位整数。", "Hasta 9 dígitos."],
+    "전용면적": ["Floor area", "専有面積", "套内面积", "Superficie útil"],
+    "9,999㎡ 이하로 소수점 넷째 자리까지 입력해 주세요.": [
+        "Up to 9,999 m² and four decimals.",
+        "9,999㎡以内、小数第4位まで。",
+        "不超过9,999㎡，最多四位小数。",
+        "Hasta 9999 m² y cuatro decimales."
+    ],
+    "사용승인": ["Approved for use", "使用承認", "使用许可", "Año de aprobación"],
+    "년": ["year", "年", "年", "año"],
+    "연도를 네 자리로 입력해 주세요.": [
+        "Use a four-digit year.",
+        "西暦4桁を入力します。",
+        "输入四位年份。",
+        "Usa cuatro dígitos."
+    ],
+    "0원": ["KRW 0", "0ウォン", "0韩元", "0 KRW"],
+    "이하": ["or less", "以下", "以下", "o menos"],
+    "이상": ["or more", "以上", "以上", "o más"],
+    "최댓값을 최솟값 이상으로 입력해 주세요.": [
+        "Maximum must be at least the minimum.",
+        "最大値は最小値以上にします。",
+        "最大值不能小于最小值。",
+        "El máximo no puede ser menor que el mínimo."
+    ],
+    "시도": ["Province or city", "市・道", "市或道", "Ciudad o provincia"],
+    "최대": ["Max", "最大", "最大", "Máx."],
+    "최소": ["Min", "最小", "最小", "Mín."],
+    "전용면적별 최근 매매 중 가격과 면적이 모두 맞는 단지를 찾아요.": [
+        "Filter the latest sales by price and floor area.",
+        "直近の売買を価格と面積で絞り込みます。",
+        "按价格和面积筛选最近成交。",
+        "Filtra las últimas ventas por precio y superficie."
+    ],
+    "필터 초기화": ["Reset filters", "絞り込み解除", "重置筛选", "Borrar filtros"],
+    "적용하기": ["Apply", "適用", "应用", "Aplicar"],
+    "단지 검색": ["Find a complex", "団地検索", "搜索小区", "Buscar complejo"],
+    "아파트 이름 또는 주소": ["Apartment name or address", "物件名または住所", "公寓名或地址", "Nombre o dirección"],
+    "단지명 또는 주소": ["Name or address", "団地名または住所", "小区名或地址", "Complejo o dirección"],
+    "검색하기": ["Search", "検索", "搜索", "Buscar"],
+    "필터": ["Filters", "絞り込み", "筛选", "Filtros"],
+    "검색 필터": ["Search filters", "検索条件", "搜索条件", "Filtros de búsqueda"],
+    "필터 닫기": ["Close filters", "閉じる", "关闭筛选", "Cerrar filtros"],
+    "’ 검색 결과": ["’ results", "’ 検索結果", "’ 搜索结果", "’ resultados"],
+    "매매 실거래 기록 미확인": ["No verified sale", "取引記録なし", "无已核实成交", "Sin venta verificada"],
+    "전용": ["Net area", "専有", "套内", "Útil"],
+    "매매 실거래": ["Recorded sales", "成約価格", "实际成交", "Ventas registradas"],
+    "건": ["entries", "件", "条", "registros"],
+    "1년 이상 경과": ["Over a year ago", "1年以上前", "超过一年", "Hace más de un año"],
+    "1년 이상 지난 거래": ["Sale over a year old", "1年以上前の取引", "一年前的交易", "Venta de hace más de un año"],
+    "거래 자료가 바뀌었어요. 같은 검색 조건으로 순위를 다시 계산해 주세요.": [
+        "Data changed. Recalculate with the same filters.",
+        "データが変わりました。同条件で再計算してください。",
+        "数据已更新，请按原条件重新计算。",
+        "Los datos cambiaron. Repite el cálculo."
+    ],
+    "새 자료로 다시 계산하기": ["Recalculate", "再計算", "重新计算", "Recalcular"],
+    "거래 내역 다시 불러오기": ["Reload sales", "取引を再読み込み", "重新加载成交记录", "Recargar ventas"],
+    "불러오는 중": ["Loading", "読み込み中", "加载中", "Cargando"],
+    "전체 거래 내역 보기": ["All sales", "全取引", "全部成交记录", "Todas las ventas"],
+    "순위 보류": ["Unranked", "順位保留", "暂无排名", "Sin clasificar"],
+    "위": ["place", "位", "名", "puesto"],
+    "잘 맞아요": ["Good fit", "好相性", "很合适", "Buen ajuste"],
+    "참고하세요": ["Note", "参考", "注意", "Aviso"],
+    "나와의 궁합": ["Your match", "相性", "匹配度", "Afinidad"],
+    "점": ["pts", "点", "分", "puntos"],
+    "년 사용승인": ["approved", "年承認", "年获批", "aprobado"],
+    "주변 환경을 충분히 확인할 수 없어 순위에서 제외했어요.": [
+        "Not enough verified data to rank.",
+        "確認できる資料が少なく順位対象外です。",
+        "数据不足，未参与排名。",
+        "Datos insuficientes para clasificar."
+    ],
+    "단지 위치를 확인할 수 없어 주변 환경을 비교하지 못했어요.": [
+        "Location unknown.",
+        "位置が不明です。",
+        "位置未知。",
+        "Ubicación desconocida."
+    ],
+    "확인하지 못한 조건 ·": ["Missing criteria ·", "未確認条件・", "未确认条件 ·", "Sin verificar ·"],
+    "주변 환경과 실거래 내역 보기": ["Area and sales", "周辺環境と売買", "周边和成交", "Entorno y ventas"],
+    "주변 환경 보기": ["Neighborhood", "周辺環境", "周边环境", "Entorno"],
+    "중요도를 기준으로 원하는 조건의": ["Weighted coverage", "重要度別の確認率", "加权覆盖率", "Cobertura ponderada"],
+    "%를 확인했어요.": ["% verified", "％確認", "%已核实", "% verificado"],
+    "지도에서 보기": ["Map", "地図", "地图", "Mapa"],
+    "단지 대표 지점에서 잰 직선거리예요. 주점 수는 소음 측정값과 다를 수 있어요.": [
+        "Straight-line distances. Bar counts do not measure noise.",
+        "直線距離です。酒場の数は騒音の実測値ではありません。",
+        "直线距离，酒吧数量不代表实际噪声。",
+        "Distancias en línea recta. Los bares no miden el ruido."
+    ],
+    "조건에 맞는 면적별 최근 매매": [
+        "Latest matching sales",
+        "条件に合う直近取引",
+        "最近匹配成交",
+        "Últimas ventas coincidentes"
+    ],
+    "자료가 바뀌었어요. 새 자료로 다시 계산해 주세요.": [
+        "Data changed. Recalculate.",
+        "データが変わりました。再計算してください。",
+        "数据已更新，请重新计算。",
+        "Datos nuevos. Recalcula."
+    ],
+    "단지 자료를 준비 중이에요. 잠시 후 다시 시도해 주세요.": [
+        "Data is being prepared. Try later.",
+        "準備中です。後でお試しください。",
+        "数据准备中，请稍后再试。",
+        "Preparando datos. Vuelve después."
+    ],
+    "검색 조건을 확인한 뒤 다시 시도해 주세요.": [
+        "Check your filters.",
+        "条件を確認してください。",
+        "请检查筛选条件。",
+        "Revisa los filtros."
+    ],
+    "연결을 확인하고 다시 시도해 주세요. 답변은 그대로 남아 있어요.": [
+        "Check your connection. Answers are saved.",
+        "接続をご確認ください。回答は残っています。",
+        "请检查网络，答案已保留。",
+        "Comprueba la conexión. Se conservan tus respuestas."
+    ],
+    "마음 여행 안내소 · 도착": ["Journey complete", "旅の終わり", "旅程结束", "Fin del viaje"],
+    "전국 아파트 순위": ["Apartments in Korea", "韓国のマンション順位", "韩国公寓排名", "Apartamentos en Corea"],
+    "집계": ["as of", "集計", "统计", "a fecha de"],
+    "개 단지 중": ["complexes", "団地中", "个小区中", "complejos"],
+    "개 비교": ["compared", "件比較", "个参与比较", "comparados"],
+    "실거래 자료 중": ["Of available sales", "売買資料のうち", "成交数据中", "De las ventas"],
+    "개월은 일부 지역만 포함해요.": [
+        "months cover only some areas.",
+        "か月は一部地域のみ。",
+        "个月仅覆盖部分地区。",
+        "meses solo cubren algunas zonas."
+    ],
+    "매매 자료는 아직 준비 중이에요.": [
+        "Sales not yet available.",
+        "売買資料は準備中です。",
+        "暂无交易数据。",
+        "Aún no hay ventas disponibles."
+    ],
+    "어울리는 단지를 찾고 있어요…": ["Finding matches…", "検索中…", "匹配中…", "Buscando…"],
+    "검색 결과": ["Results", "検索結果", "搜索结果", "Resultados"],
+    "곳": ["places", "件", "处", "lugares"],
+    "다시 계산하기": ["Recalculate", "再計算", "重新计算", "Recalcular"],
+    "다시 시도하기": ["Retry", "再試行", "重试", "Reintentar"],
+    "조건에 맞는 단지가 없어요. 검색어를 줄이거나 조건을 초기화해 보세요.": [
+        "No matches. Try fewer filters.",
+        "該当なし。条件を減らしてください。",
+        "没有结果，请减少筛选条件。",
+        "Sin resultados. Reduce los filtros."
+    ],
+    "검색 조건 바꾸기": ["Change filters", "条件変更", "修改筛选", "Cambiar filtros"],
+    "순위 페이지": ["Results page", "結果ページ", "结果页", "Página de resultados"],
+    "궁합 계산과 자료 출처": ["Matching and sources", "相性と資料", "匹配和来源", "Afinidad y fuentes"],
+    "원하는 환경과 단지 주변의 차이를 중요도에 따라 반영했어요. 중요도를 기준으로 조건의 80% 이상을 확인할 수 있을 때만 순위를 매겨요. 그 외 단지는 이름이나 주소로 검색할 수 있어요. 궁합은 취향을 비교하는 재미용 점수예요.": [
+        "Ranking needs 80% weighted coverage. The score compares preferences for fun.",
+        "重要度の80%以上が確認できた場合のみ順位を出します。相性は娯楽用です。",
+        "加权数据完整率达80%才排名。分数仅供娱乐。",
+        "Solo se clasifica con un 80 % de cobertura ponderada. Es un juego de preferencias."
+    ],
+    "매매 계약월": ["Sale month", "契約月", "成交月", "Mes de venta"],
+    "중": ["of", "中", "中", "de"],
+    "개월 ·": ["months ·", "か月・", "个月 ·", "meses ·"],
+    "개 시군구 · 최근 수집": ["districts · updated", "市郡区・更新", "个市郡区 · 更新", "distritos · actualización"],
+    "국토교통부 아파트 매매 실거래가 상세 자료": [
+        "Korean Ministry of Land apartment sales",
+        "韓国国土交通部の売買資料",
+        "韩国国土交通部公寓成交数据",
+        "Ventas del Ministerio de Territorio de Corea"
+    ],
+    "공원 접근성": ["Park access", "公園への近さ", "公园便利度", "Parques"],
+    "버스 정류장": ["Bus stops", "バス停", "公交站", "Paradas de autobús"],
+    "상권의 활기": ["Lively streets", "街の活気", "街区活力", "Calles animadas"],
+    "업종 다양성": ["Variety of shops", "店舗の多様性", "商店多样性", "Comercios variados"],
+    "여가 활동": ["Leisure", "余暇", "休闲活动", "Ocio"],
+    "주점이 적은 환경": ["Fewer bars", "酒場の少なさ", "酒吧少", "Pocos bares"],
+    "계절을 모으는 산책가": ["Seasonal wanderer", "季節を集める散歩好き", "收集四季的漫步者", "Paseante de estaciones"],
+    "발길 따라 떠나는 여행자": ["Free traveler", "自由な旅人", "随心旅人", "Viajero libre"],
+    "사람 사이를 걷는 이야기꾼": ["Social storyteller", "人を結ぶ語り手", "社交故事家", "Narrador sociable"],
+    "골목마다 새로움을 찾는 탐험가": ["Curious explorer", "好奇心旺盛な探検家", "好奇探索家", "Explorador curioso"],
+    "가만히 있기 힘든 모험가": ["Active adventurer", "元気な冒険家", "活力冒险家", "Aventurero activo"],
+    "고요한 시간을 지키는 관찰자": ["Quiet observer", "静かな観察者", "安静观察者", "Observador tranquilo"],
+    "작은 풍경의 변화에 자주 마음이 움직였어요. 일상에서 초록을 만날 수 있게 공원과의 거리를 살폈어요.": [
+        "You notice small changes in nature. We checked how close parks are.",
+        "自然の変化に敏感なあなた。公園の近さを調べました。",
+        "你关注自然变化，我们参考了公园距离。",
+        "Aprecias la naturaleza. Miramos la distancia a los parques."
+    ],
+    "한곳에 오래 머무는 것보다 바로 움직일 수 있는 자유를 골랐어요. 가까운 버스 정류장이 얼마나 많은지 살폈어요.": [
+        "You like freedom of movement. We counted nearby bus stops.",
+        "身軽さを求めるあなた。近くのバス停を調べました。",
+        "你喜欢自由出行，我们统计了公交站。",
+        "Te gusta moverte. Contamos paradas cercanas."
+    ],
+    "여럿이 어울리는 장면에 끌렸어요. 사람을 만나기 좋은 상권이 가까운 곳을 찾았어요.": [
+        "You enjoy company. We looked for busy shopping areas.",
+        "人といるのが好きなあなた。にぎやかな商店街を探しました。",
+        "你喜欢热闹，我们寻找繁华商圈。",
+        "Te gusta la compañía. Buscamos calles animadas."
+    ],
+    "익숙한 길에서도 처음 보는 장면을 찾는 편이에요. 서로 다른 업종이 모인 곳을 눈여겨봤어요.": [
+        "You like discoveries. We checked the mix of businesses.",
+        "新しい発見を好むあなた。業種の多さを調べました。",
+        "你爱探索，我们考察了商店种类。",
+        "Te gusta descubrir. Miramos la variedad de comercios."
+    ],
+    "구경보다 직접 해 보는 즐거움을 골랐어요. 몸을 움직이고 취미를 즐길 시설을 살폈어요.": [
+        "You enjoy doing things. We checked places to exercise and explore hobbies.",
+        "体験を好むあなた。運動や趣味の施設を調べました。",
+        "你喜欢亲身体验，我们考察了休闲设施。",
+        "Prefieres participar. Buscamos instalaciones de ocio."
+    ],
+    "내 리듬을 방해받지 않는 순간을 좋아했어요. 밤의 분위기를 가늠할 단서로 주변 주점 수를 살폈어요.": [
+        "You like a quiet rhythm. We counted nearby bars for a clue about nightlife.",
+        "静かな時間が好きなあなた。夜の様子の目安に酒場を数えました。",
+        "你爱安静，我们以酒吧数量参考夜间环境。",
+        "Te gusta la calma. Contamos bares como pista de actividad nocturna."
+    ],
+    "나만의 균형을 찾는 여행자": ["Balanced traveler", "バランス派の旅人", "平衡旅人", "Viajero equilibrado"],
+    "서로 다른 장면을 고르게 골랐어요. 어느 한 가지보다 여러 조건의 균형을 살폈어요.": [
+        "Your choices were varied, so we considered all factors.",
+        "好みが多彩で、全体のバランスを見ました。",
+        "你的偏好均衡，因此综合考虑各条件。",
+        "Tus elecciones son variadas. Equilibramos todos los factores."
+    ],
+    "한적한 골목을 좋아하는 산책가": [
+        "Quiet lane walker",
+        "静かな路地の散歩好き",
+        "静巷漫步者",
+        "Paseante de calles tranquilas"
+    ],
+    "마음 맞는 몇 사람과 보내는 시간을 자주 골랐어요. 가게가 너무 빽빽하지 않은 곳을 찾았어요.": [
+        "You prefer a few good friends. We looked for less crowded streets.",
+        "気の合う少人数を好むあなた。店の少ない場所を探しました。",
+        "你喜欢知心小聚，我们寻找商店不太密集的地方。",
+        "Prefieres grupos pequeños. Buscamos menos comercios."
+    ],
+    "자료 미확인": ["Unknown", "不明", "未知", "Sin datos"],
+    "공원": ["Park", "公園", "公园", "Parque"],
+    "약": ["About", "約", "约", "Unos"],
+    "반경 600m 안에 정류장": ["Bus stops within 600 m", "600m以内のバス停", "600米内公交站", "Paradas a 600 m"],
+    "반경 350m 안에 상가": ["Shops within 350 m", "350m以内の店舗", "350米内商店", "Tiendas a 350 m"],
+    "800m 안에": ["Within 800 m", "800m以内", "800米内", "A 800 m"],
+    "개 업종": ["business types", "業種", "类商店", "tipos de negocio"],
+    "800m 안에 관련 시설": [
+        "Leisure facilities within 800 m",
+        "800m以内の施設",
+        "800米内设施",
+        "Instalaciones a 800 m"
+    ],
+    "350m 안에 주점": ["Bars within 350 m", "350m以内の酒場", "350米内酒吧", "Bares a 350 m"],
+    "기대한 것보다 번잡할 수 있어요": [
+        "It may be busier than you prefer",
+        "少しにぎやかかもしれません",
+        "可能比预期热闹",
+        "Quizá haya demasiado movimiento"
+    ],
+    "기대한 것보다 한산할 수 있어요": [
+        "It may be quieter than you prefer",
+        "少し静かかもしれません",
+        "可能比预期冷清",
+        "Quizá sea demasiado tranquilo"
+    ],
+    "공원까지 거리가 취향에 잘 맞아요": [
+        "The park is at a good distance",
+        "公園までちょうどいい距離です",
+        "公园距离合适",
+        "El parque está a buena distancia"
+    ],
+    "가까운 곳에서 버스를 탈 수 있어요": ["Bus stops nearby", "近くでバスに乗れます", "公交方便", "Hay paradas cerca"],
+    "동네의 활기가 취향에 잘 맞아요": [
+        "The neighborhood feels lively enough",
+        "街の活気が好みに合います",
+        "街区活力合适",
+        "Ambiente a tu gusto"
+    ],
+    "다양한 가게를 둘러보기 좋아요": [
+        "A good variety of shops",
+        "いろいろな店があります",
+        "商店种类丰富",
+        "Buena variedad de tiendas"
+    ],
+    "가까이에서 즐길 거리를 찾기 좋아요": [
+        "Many ways to spend free time nearby",
+        "近くで遊べます",
+        "附近娱乐选择多",
+        "Muchas opciones de ocio"
+    ],
+    "주변에 주점이 적은 편이에요": ["Few bars nearby", "酒場が少なめです", "附近酒吧少", "Pocos bares cerca"],
+    "산책할 공원이 조금 멀 수 있어요": [
+        "The park may be far",
+        "公園が遠いかもしれません",
+        "公园可能较远",
+        "El parque puede quedar lejos"
+    ],
+    "가까운 버스 정류장이 적을 수 있어요": [
+        "Few nearby bus stops",
+        "バス停が少なめです",
+        "公交站较少",
+        "Pocas paradas cerca"
+    ],
+    "가게 종류가 기대보다 적을 수 있어요": [
+        "Shops may lack variety",
+        "店の種類が少なめです",
+        "商店种类较少",
+        "Poca variedad de tiendas"
+    ],
+    "여가 시설이 조금 부족할 수 있어요": [
+        "Limited leisure facilities",
+        "余暇施設が少なめです",
+        "休闲设施较少",
+        "Pocas instalaciones de ocio"
+    ],
+    "근처에 주점이 생각보다 많을 수 있어요": [
+        "There may be more bars than expected",
+        "酒場が多いかもしれません",
+        "酒吧可能较多",
+        "Quizá haya más bares de lo esperado"
+    ],
+    "다른 탭에서 변경하거나 삭제한 기념일이에요. 목록을 확인하고 다시 선택하세요.": [
+        "Another tab changed this event. Select it again.",
+        "ほかのタブで変更された予定です。選び直してください。",
+        "此活动已被其他标签页修改，请重新选择。",
+        "Otra pestaña cambió el evento. Vuelve a seleccionarlo."
+    ],
+    "0 이상의 정수 금액을 입력해 주세요.": [
+        "Enter a nonnegative whole amount.",
+        "0以上の整数を入力してください。",
+        "请输入非负整数。",
+        "Introduce un entero no negativo."
+    ],
+    "최대 16자리까지 입력해 주세요.": ["Maximum 16 digits.", "16桁以内です。", "最多16位。", "Máximo 16 dígitos."],
+    "정수": ["Whole number", "整数", "整数", "Entero"],
+    "숫자": ["Number", "数値", "数字", "Número"],
+    "국가": ["Country", "国", "国家", "País"],
+    "지역": ["Region", "地域", "地区", "Región"],
+    "시간대": ["Time zone", "タイムゾーン", "时区", "Zona horaria"],
+    "공휴일 자료": ["Holiday data", "祝日資料", "节假日数据", "Datos de festivos"],
+    "주말 근무일": ["Working weekends", "週末出勤日", "周末调休上班", "Fines de semana laborables"],
+    "소수점 둘째 자리까지 입력해 주세요.": [
+        "Use at most two decimal places.",
+        "小数第2位まで入力します。",
+        "最多输入两位小数。",
+        "Usa hasta dos decimales."
+    ],
+    "금액 범위를 확인해 주세요.": [
+        "Check the amount.",
+        "金額を確認してください。",
+        "请检查金额。",
+        "Comprueba el importe."
+    ],
+    "넓이": ["Area", "面積", "面积", "Área"],
+    "부피": ["Volume", "体積", "体积", "Volumen"],
+    "속도": ["Speed", "速度", "速度", "Velocidad"],
+    "주": ["weeks", "週", "周", "semanas"],
+    "개월": ["months", "か月", "个月", "meses"],
+    "세": ["years", "歳", "岁", "años"],
+    "인치": ["in", "インチ", "英寸", "in"],
+    "피트": ["ft", "フィート", "英尺", "ft"],
+    "야드": ["yd", "ヤード", "码", "yd"],
+    "마일": ["mi", "マイル", "英里", "mi"],
+    "파운드": ["lb", "ポンド", "磅", "lb"],
+    "온스": ["oz", "オンス", "盎司", "oz"],
+    "평": ["pyeong", "坪", "坪", "pyeong"],
+    "에이커": ["acre", "エーカー", "英亩", "acre"],
+    "노트": ["kn", "ノット", "节", "kn"],
+    "원": ["KRW", "ウォン", "韩元", "KRW"],
+    "일과": ["day and", "日と", "天和", "día y"],
+    "원숭이띠": ["Monkey", "申", "猴", "Mono"],
+    "닭띠": ["Rooster", "酉", "鸡", "Gallo"],
+    "개띠": ["Dog", "戌", "狗", "Perro"],
+    "돼지띠": ["Pig", "亥", "猪", "Cerdo"],
+    "쥐띠": ["Rat", "子", "鼠", "Rata"],
+    "소띠": ["Ox", "丑", "牛", "Buey"],
+    "호랑이띠": ["Tiger", "寅", "虎", "Tigre"],
+    "토끼띠": ["Rabbit", "卯", "兔", "Conejo"],
+    "용띠": ["Dragon", "辰", "龙", "Dragón"],
+    "뱀띠": ["Snake", "巳", "蛇", "Serpiente"],
+    "말띠": ["Horse", "午", "马", "Caballo"],
+    "양띠": ["Sheep", "未", "羊", "Oveja"],
+    "염소자리": ["Capricorn", "山羊座", "摩羯座", "Capricornio"],
+    "물병자리": ["Aquarius", "水瓶座", "水瓶座", "Acuario"],
+    "물고기자리": ["Pisces", "魚座", "双鱼座", "Piscis"],
+    "양자리": ["Aries", "牡羊座", "白羊座", "Aries"],
+    "황소자리": ["Taurus", "牡牛座", "金牛座", "Tauro"],
+    "쌍둥이자리": ["Gemini", "双子座", "双子座", "Géminis"],
+    "게자리": ["Cancer", "蟹座", "巨蟹座", "Cáncer"],
+    "사자자리": ["Leo", "獅子座", "狮子座", "Leo"],
+    "처녀자리": ["Virgo", "乙女座", "处女座", "Virgo"],
+    "천칭자리": ["Libra", "天秤座", "天秤座", "Libra"],
+    "전갈자리": ["Scorpio", "蠍座", "天蝎座", "Escorpio"],
+    "사수자리": ["Sagittarius", "射手座", "射手座", "Sagitario"],
+    "일째 되는 날": ["day", "日目", "天", "día"],
+    "날짜": ["Date", "日付", "日期", "Fecha"],
+    "1인당 한 명": ["person · each", "人・1人あたり", "人 · 每人", "persona · por persona"],
+    "팀 이름": ["Team {0} ({1})", "チーム{0}（{1}人）", "第 {0} 组（{1} 人）", "Equipo {0} ({1})"],
+    "단위 가격": ["Price per {0}", "{0}あたりの価格", "每{0}价格", "Precio por {0}"],
+    "낱개": ["item", "1個", "件", "unidad"],
+    "묶음 요약": ["{0} packs ({1} free)", "{0}組（無料分{1}組）", "{0}包（含赠送{1}包）", "{0} paquetes ({1} gratis)"],
+    "근무 구간": ["Interval", "勤務区間", "时段", "Tramo"],
+    "기념일 순번": ["Day {0}", "{0}日目", "第{0}天", "Día {0}"],
+    "차수 번호": ["Round {0}", "第{0}回", "第{0}轮", "Ronda {0}"],
+    "캐나다 연방 공휴일이 주말이면 다음 빈 평일을 쉬는 날로 계산해요. 실제 대체일은 직장에 따라 달라요.": [
+        "For a Canadian federal holiday on a weekend we use the next free weekday. Your workplace may use a different day.",
+        "カナダ連邦の祝日が週末なら次の空いている平日を振替日とします。実際の日は職場により異なります。",
+        "加拿大联邦假日遇周末时按下一个非假日工作日补休。实际日期因单位而异。",
+        "Si un festivo federal canadiense cae en fin de semana, usamos el siguiente día hábil. La fecha puede variar según la empresa."
+    ],
+    "전국 달력을 적용해요. 지역이나 직장별 휴무일은 따로 반영하지 않아요.": [
+        "We use the national calendar. Regional and workplace closures are excluded.",
+        "全国共通のカレンダーを使います。地域や職場独自の休日は含みません。",
+        "按全国统一日历计算，不计入各地或单位另行安排的休息日。",
+        "Usamos el calendario nacional. No se incluyen los festivos regionales ni los cierres de cada empresa."
+    ],
+    "섬과 시·군의 추가 휴일은 제외해요. 직장에 따라 실제 휴무일이 다를 수 있어요.": [
+        "Additional island and municipal holidays are excluded. Your workplace may observe different days.",
+        "島や市町村独自の休日は含みません。実際の休日は職場によって異なる場合があります。",
+        "不计入各岛和市镇的额外假日。各单位的实际休息日可能有所不同。",
+        "No se incluyen los festivos adicionales de cada isla o municipio. Los días de descanso pueden variar según la empresa."
+    ],
+    "지역별 달력은 사업장이나 시·군의 별도 휴무일과 다를 수 있어요.": [
+        "Local and workplace closures may differ from the regional calendar.",
+        "自治体や職場独自の休日は地域のカレンダーと異なる場合があります。",
+        "市镇或单位另行安排的休息日可能与地区日历不同。",
+        "Los festivos locales y los cierres de cada empresa pueden variar."
+    ],
+    "캘리포니아 주 공무원 휴일을 적용해요.": [
+        "Uses the California state employee holiday calendar.",
+        "カリフォルニア州職員の休日を適用します。",
+        "按加州政府雇员假日历计算。",
+        "Se aplica el calendario del personal del estado de California."
+    ],
+    "전국 선택 시 모든 광역 지역의 공통 휴일만 반영해요.": [
+        "The national calendar includes only holidays shared by every region.",
+        "全国を選ぶと全地域に共通の休日のみを反映します。",
+        "全国日历只计入各地区共有的假日。",
+        "El calendario nacional solo incluye festivos comunes a todas las regiones."
+    ]
+}

@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { useState } from 'react';
 import ToolLayout from '../layouts/ToolLayout';
 import ToolPanel, { Choice, EditButton, Field, Option } from '../components/ToolPanel';
@@ -7,6 +8,8 @@ import type { ToolProps } from '../types/tools';
 
 const modes = ['출퇴근 시간', '시간 합산'];
 export default function TimeCalculator({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     const [mode, setMode] = useState(modes[0]);
     const [counts, setCounts] = useState([1, 1]);
     const current = modes.indexOf(mode);
@@ -38,7 +41,9 @@ export default function TimeCalculator({ tool }: ToolProps) {
                     >
                         {Array.from({ length: counts[index] }, (_, i) => (
                             <fieldset key={i} className={styles.item}>
-                                <legend>구간 {i + 1}</legend>
+                                <legend>
+                                    {t('구간')} {i + 1}
+                                </legend>
                                 <input type="hidden" name="period" value={i} />
                                 {index === 0 ? (
                                     <>
@@ -46,7 +51,7 @@ export default function TimeCalculator({ tool }: ToolProps) {
                                             <Field name={'start' + i} kind="time" label="출근" initial="09:00" />
                                             <Field name={'end' + i} kind="time" label="퇴근" initial="18:00" />
                                         </div>
-                                        <Option name={'next' + i}>다음 날 퇴근</Option>
+                                        <Option name={'next' + i}>{t('다음 날 퇴근')}</Option>
                                         <Field name={'break' + i} label="휴게시간(분)" kind="numeric" initial="0" />
                                     </>
                                 ) : (
@@ -60,9 +65,9 @@ export default function TimeCalculator({ tool }: ToolProps) {
                     </fieldset>
                 ))}
                 <div className={styles.controls}>
-                    <EditButton onPress={() => setCount(count + 1)}>구간 추가</EditButton>
+                    <EditButton onPress={() => setCount(count + 1)}>{t('구간 추가')}</EditButton>
                     <EditButton isDisabled={count === 1} onPress={() => setCount(count - 1)}>
-                        마지막 구간 삭제
+                        {t('마지막 구간 삭제')}
                     </EditButton>
                 </div>
             </ToolPanel>

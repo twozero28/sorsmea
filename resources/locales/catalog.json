@@ -1,0 +1,152 @@
+{
+    "home": {
+        "en": ["Everyday tools", "Calculators, learning and games without an account"],
+        "ja": ["暮らしの便利ツール", "登録なしで使える計算・学習ツールとゲーム"],
+        "zh": ["日常实用工具", "无需注册即可使用计算器、学习工具和游戏"],
+        "es": ["Herramientas cotidianas", "Calculadoras, aprendizaje y juegos sin registro"]
+    },
+    "date-calculator": {
+        "en": ["Date calculator", "Count days, business days and anniversaries"],
+        "ja": ["日付計算", "日数・営業日・記念日を調べる"],
+        "zh": ["日期计算器", "计算日期间隔、工作日与纪念日"],
+        "es": ["Calculadora de fechas", "Calcula días, días hábiles y aniversarios"]
+    },
+    "character-counter": {
+        "en": ["Character counter", "Count characters with or without spaces"],
+        "ja": ["文字数カウント", "空白を含む文字数と除いた文字数"],
+        "zh": ["字数统计", "统计含空格和不含空格的字符数"],
+        "es": ["Contador de caracteres", "Cuenta caracteres con y sin espacios"]
+    },
+    "apartment-match": {
+        "en": ["Find your Korean apartment", "Rank homes in Korea by your preferences"],
+        "ja": ["韓国のマンション診断", "好みに合う韓国のマンションを探す"],
+        "zh": ["韩国公寓匹配", "根据喜好为韩国公寓排名"],
+        "es": ["Tu piso ideal en Corea", "Descubre qué viviendas de Corea encajan contigo"]
+    },
+    "random-picker": {
+        "en": ["Random picker", "Pick a name or item at random"],
+        "ja": ["抽選ツール", "名前や候補をランダムに選ぶ"],
+        "zh": ["随机抽取", "从名单或选项中随机抽取"],
+        "es": ["Sorteo aleatorio", "Elige un nombre o una opción al azar"]
+    },
+    "discount-calculator": {
+        "en": ["Discount calculator", "Find your savings and final price"],
+        "ja": ["割引計算", "値引き額と支払額を計算"],
+        "zh": ["折扣计算器", "计算优惠金额与实付金额"],
+        "es": ["Calculadora de descuentos", "Calcula el ahorro y el precio final"]
+    },
+    "percent-calculator": {
+        "en": ["Percentage calculator", "Compare portions and changes"],
+        "ja": ["パーセント計算", "割合と増減率を計算"],
+        "zh": ["百分比计算器", "计算占比和变化幅度"],
+        "es": ["Porcentajes", "Calcula proporciones y variaciones"]
+    },
+    "timer": {
+        "en": ["Timer", "Run several countdowns at once"],
+        "ja": ["タイマー", "複数のタイマーを同時に使う"],
+        "zh": ["计时器", "同时运行多个倒计时"],
+        "es": ["Temporizador", "Usa varias cuentas atrás a la vez"]
+    },
+    "split-bill": {
+        "en": ["Split a bill", "Settle shared costs across multiple rounds"],
+        "ja": ["割り勘計算", "複数回の支払いをまとめて精算"],
+        "zh": ["分摊账单", "汇总多笔费用并计算分摊金额"],
+        "es": ["Dividir gastos", "Reparte gastos y calcula quién paga a quién"]
+    },
+    "unit-converter": {
+        "en": ["Unit converter", "Convert length, weight and temperature"],
+        "ja": ["単位換算", "長さ・重さ・温度などを換算"],
+        "zh": ["单位换算", "换算长度、重量和温度等"],
+        "es": ["Conversor de unidades", "Convierte longitud, peso y temperatura"]
+    },
+    "team-generator": {
+        "en": ["Team maker", "Divide names into random teams"],
+        "ja": ["チーム分け", "メンバーをランダムに分ける"],
+        "zh": ["随机分组", "把成员随机分成多组"],
+        "es": ["Formar equipos", "Reparte participantes al azar"]
+    },
+    "unit-price": {
+        "en": ["Compare unit prices", "Find the best value per unit"],
+        "ja": ["単価比較", "量あたりの価格を比較"],
+        "zh": ["单价比较", "比较每单位的价格"],
+        "es": ["Comparar precios", "Compara el precio por unidad"]
+    },
+    "average-calculator": {
+        "en": ["Average calculator", "Find the mean, sum and range"],
+        "ja": ["平均計算", "平均・合計・最小値・最大値"],
+        "zh": ["平均数计算器", "计算平均值、总和与范围"],
+        "es": ["Calculadora de media", "Obtén la media, la suma y el rango"]
+    },
+    "stopwatch": {
+        "en": ["Stopwatch", "Measure elapsed time and laps"],
+        "ja": ["ストップウォッチ", "経過時間とラップを記録"],
+        "zh": ["秒表", "记录总用时和分段时间"],
+        "es": ["Cronómetro", "Mide el tiempo y las vueltas"]
+    },
+    "number-picker": {
+        "en": ["Random numbers", "Draw numbers from a range"],
+        "ja": ["数字抽選", "範囲を指定して数字を抽選"],
+        "zh": ["随机数字", "从指定范围抽取数字"],
+        "es": ["Números al azar", "Sortea números dentro de un intervalo"]
+    },
+    "time-calculator": {
+        "en": ["Time calculator", "Find time differences and durations"],
+        "ja": ["時間計算", "時刻の差や所要時間を計算"],
+        "zh": ["时间计算器", "计算时间差和时长"],
+        "es": ["Calculadora de tiempo", "Calcula intervalos y duraciones"]
+    },
+    "d-day": {
+        "en": ["Day countdown", "Keep track of important dates"],
+        "ja": ["カウントダウン", "大切な日までの日数を記録"],
+        "zh": ["纪念日倒数", "记录距离重要日期的天数"],
+        "es": ["Cuenta atrás", "Guarda fechas y consulta los días que faltan"]
+    },
+    "age-calculator": {
+        "en": ["Age calculator", "Calculate age on a given date"],
+        "ja": ["年齢計算", "指定した日の満年齢を計算"],
+        "zh": ["年龄计算器", "计算指定日期的周岁"],
+        "es": ["Calculadora de edad", "Calcula la edad en una fecha"]
+    },
+    "lunar-calendar": {
+        "en": ["Korean lunar calendar", "Convert between Korean lunar and solar dates"],
+        "ja": ["韓国の旧暦変換", "韓国の旧暦と新暦を変換"],
+        "zh": ["韩国农历转换", "转换韩国农历与公历日期"],
+        "es": ["Calendario lunar coreano", "Convierte fechas lunares coreanas y solares"]
+    },
+    "ladder": {
+        "en": ["Ladder lottery", "Follow a path to a surprise result"],
+        "ja": ["あみだくじ", "線をたどって結果を見る"],
+        "zh": ["爬梯抽签", "沿线查看随机结果"],
+        "es": ["Sorteo de escalera", "Sigue el camino hasta el resultado"]
+    },
+    "qr-code": {
+        "en": ["QR code maker", "Create codes for text, links and Wi-Fi"],
+        "ja": ["QRコード作成", "テキスト・リンク・Wi-FiをQRコードに"],
+        "zh": ["二维码生成器", "为文字、链接和无线网络生成二维码"],
+        "es": ["Crear códigos QR", "Convierte texto, enlaces o datos wifi en un QR"]
+    },
+    "photo-resizer": {
+        "en": ["Resize photos", "Adjust size, quality and file format locally"],
+        "ja": ["画像サイズ変更", "端末内でサイズ・画質・形式を変更"],
+        "zh": ["调整图片大小", "在设备上更改尺寸、质量和格式"],
+        "es": ["Redimensionar fotos", "Ajusta tamaño, calidad y formato en el dispositivo"]
+    },
+    "korean-amount": {
+        "en": ["Won amounts in Korean", "Write a KRW amount in Korean words"],
+        "ja": ["韓国語の金額表記", "ウォンの金額をハングルで表示"],
+        "zh": ["韩文金额", "把韩元金额转换为韩文"],
+        "es": ["Importes en coreano", "Escribe una cantidad en wones con letras coreanas"]
+    },
+    "japanese-kana": {
+        "en": ["Learn Japanese kana", "Practice hiragana and katakana with sound"],
+        "ja": ["ひらがな・カタカナ", "文字と発音をクイズで練習"],
+        "zh": ["日语假名学习", "听读平假名与片假名"],
+        "es": ["Aprender kana", "Practica hiragana y katakana con audio"]
+    },
+    "dont-write-that-down": {
+        "en": ["Don't Write That Down", "Rule a kingdom and discover 200 endings"],
+        "ja": ["それは書くな", "王になって200の結末を見届ける"],
+        "zh": ["此事莫记", "扮演国王，探索200种结局"],
+        "es": ["No escribas eso", "Gobierna un reino y descubre 200 finales"]
+    }
+}

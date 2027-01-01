@@ -1048,3 +1048,34 @@
         grid-template-columns: 100%;
     }
 }
+.regional {
+    padding: 0.5rem 0;
+    font-size: 1rem;
+}
+.regional summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: list-item;
+    align-content: center;
+}
+.regional select {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    font: inherit;
+    color: var(--body);
+    background: var(--field);
+    border: 1px solid var(--field-border);
+}
+.regional label {
+    min-width: 0;
+    flex: 1;
+}
+.regional .group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.regional .group label {
+    flex-basis: 14rem;
+}

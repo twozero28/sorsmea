@@ -39,7 +39,7 @@ pub fn configure() -> ApplicationBuilder {
         })
         .with_head(|head, _| {
             head.errors(Head::new().robots([Robots::NoIndex, Robots::Follow]));
-            head.error(404, Head::new().exact_title("페이지를 찾을 수 없어요 · Sorsmea"));
+            head.error(404, Head::new().title("404"));
         })
         .with_middleware(|middleware, _| {
             middleware.trust_proxies(["127.0.0.1"]);

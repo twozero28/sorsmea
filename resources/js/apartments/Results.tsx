@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button } from 'react-aria-components';
 import {
@@ -63,9 +64,11 @@ interface Ranking {
 }
 
 function LatestPrice({ sales, today }: { sales: Sale[]; today: string }) {
+    const { t } = useLocale();
+
     // 서버가 필터에 맞는 면적별 최근 거래를 계약일 내림차순으로 보내 준다.
     const [latest] = sales;
-    if (!latest) return <small className={s.noPrice}>매매 실거래 기록 미확인</small>;
+    if (!latest) return <small className={s.noPrice}>{t('매매 실거래 기록 미확인')}</small>;
 
     const { area, date } = latest;
     const prices = sales.filter((sale) => sale.area === area && sale.date === date).map((sale) => sale.price);
@@ -78,24 +81,26 @@ function LatestPrice({ sales, today }: { sales: Sale[]; today: string }) {
                 {high !== low && <span>~ {money(high)}</span>}
             </strong>
             <div className={s.meta}>
-                전용 {area}㎡ · <time dateTime={date}>{date.replaceAll('-', '.')}</time> 매매 실거래
-                {prices.length > 1 && ' ' + prices.length + '건'}{' '}
-                {oldSale(date, today) && <span className={s.accent}>1년 이상 경과</span>}
+                {t('전용')} {area}㎡ · <time dateTime={date}>{date.replaceAll('-', '.')}</time> {t('매매 실거래')}
+                {prices.length > 1 && ' ' + prices.length + t('건')}{' '}
+                {oldSale(date, today) && <span className={s.accent}>{t('1년 이상 경과')}</span>}
             </div>
         </div>
     );
 }
 
 function Sales({ sales, today }: { sales: Sale[]; today: string }) {
+    const { t } = useLocale();
+
     return (
         <ul className={s.sales}>
             {sales.map(({ area, price, date }, i) => (
                 <li key={i}>
                     <span>
-                        전용 {area}㎡ · {date}
+                        {t('전용')} {area}㎡ · {date}
                     </span>
                     <strong>{money(price)}</strong>
-                    {oldSale(date, today) && <span className={s.accent}>1년 이상 지난 거래</span>}
+                    {oldSale(date, today) && <span className={s.accent}>{t('1년 이상 지난 거래')}</span>}
                 </li>
             ))}
         </ul>
@@ -110,6 +115,8 @@ interface HistoryProps {
 }
 
 function History({ code, revision, today, refresh }: HistoryProps) {
+    const { t } = useLocale();
+
     const [data, setData] = useState<Sale[]>();
     const [status, setStatus] = useState<'idle' | 'busy' | 'failed' | 'expired'>('idle');
     async function load() {
@@ -132,8 +139,8 @@ function History({ code, revision, today, refresh }: HistoryProps) {
     if (status === 'expired') {
         return (
             <>
-                <p role="alert">거래 자료가 바뀌었어요. 같은 검색 조건으로 순위를 다시 계산해 주세요.</p>
-                <Button onPress={refresh}>새 자료로 다시 계산하기</Button>
+                <p role="alert">{t('거래 자료가 바뀌었어요. 같은 검색 조건으로 순위를 다시 계산해 주세요.')}</p>
+                <Button onPress={refresh}>{t('새 자료로 다시 계산하기')}</Button>
             </>
         );
     }
@@ -142,21 +149,24 @@ function History({ code, revision, today, refresh }: HistoryProps) {
     ) : (
         <Button isDisabled={status === 'busy'} onPress={() => void load()}>
             {status === 'failed'
-                ? '거래 내역 다시 불러오기'
+                ? t('거래 내역 다시 불러오기')
                 : status === 'busy'
-                  ? '불러오는 중'
-                  : '전체 거래 내역 보기'}
+                  ? t('불러오는 중')
+                  : t('전체 거래 내역 보기')}
         </Button>
     );
 }
 
 function NationalRank({ rank }: { rank: number | null }) {
-    if (rank === null) return <strong className={s.rank}>순위 보류</strong>;
+    const { t } = useLocale();
+
+    if (rank === null) return <strong className={s.rank}>{t('순위 보류')}</strong>;
     const Icon = rank === 1 ? Crown : rank <= 3 ? Medal : null;
     return (
         <strong className={s.rank} data-rank={rank} data-top-ten={rank <= 10 || undefined}>
             {Icon && <Icon size="1.15em" aria-hidden />}
-            전국 {rank.toLocaleString('ko-KR')}위
+            {t('전국')} {rank.toLocaleString('ko-KR')}
+            {t('위')}
         </strong>
     );
 }
@@ -171,19 +181,21 @@ function Apartment({
     b: Building;
     preferences: Preference[];
 }) {
+    const { t } = useLocale();
+
     const known = b.fit.flatMap((fit, i) => (fit === null ? [] : [{ i, fit, weight: preferences[i].weight }]));
     const best = known.filter(({ fit }) => fit >= 75).sort((a, c) => c.fit * c.weight - a.fit * a.weight)[0];
     const weak = known.toSorted((a, c) => (100 - c.fit) * c.weight - (100 - a.fit) * a.weight)[0];
-    const reason = (i: number) => facts(i, b.facts[i], b.park);
+    const reason = (i: number) => facts(i, b.facts[i], b.park, t);
     function highlight(i: number, good: boolean) {
         const value = b.facts[i];
         if (value === null) return null;
         const Icon = good ? Check : Triangle;
         return (
             <p className={s.highlight} data-good={good}>
-                <Icon aria-label={good ? '잘 맞아요' : '참고하세요'} role="img" size={good ? 21 : 17} />
+                <Icon aria-label={t(good ? '잘 맞아요' : '참고하세요')} role="img" size={good ? 21 : 17} />
                 <span>
-                    {matchReason(i, value, preferences[i].target, good)}
+                    {t(matchReason(i, value, preferences[i].target, good))}
                     <small>{reason(i)}</small>
                 </span>
             </p>
@@ -199,16 +211,21 @@ function Apartment({
                 </div>
                 {b.score !== null && (
                     <div className={s.score}>
-                        <span>나와의 궁합</span>
+                        <span>{t('나와의 궁합')}</span>
                         <strong>
                             {b.score}
-                            <span>점</span>
+                            <span>{t('점')}</span>
                         </strong>
                     </div>
                 )}
                 <div className={s.pricing}>
                     <LatestPrice sales={b.latest} today={today} />
-                    {b.year && <div className={s.meta}>{b.year}년 사용승인</div>}
+                    {b.year && (
+                        <div className={s.meta}>
+                            {b.year}
+                            {t('년 사용승인')}
+                        </div>
+                    )}
                 </div>
             </div>
             <div className={s.details}>
@@ -217,38 +234,47 @@ function Apartment({
                 {!b.rank && (
                     <p>
                         {b.location
-                            ? '주변 환경을 충분히 확인할 수 없어 순위에서 제외했어요.'
-                            : '단지 위치를 확인할 수 없어 주변 환경을 비교하지 못했어요.'}
+                            ? t('주변 환경을 충분히 확인할 수 없어 순위에서 제외했어요.')
+                            : t('단지 위치를 확인할 수 없어 주변 환경을 비교하지 못했어요.')}
                     </p>
                 )}
                 {b.location && b.coverage < 100 && (
-                    <small>확인하지 못한 조건 · {dimensions.filter((_, i) => b.facts[i] === null).join(', ')}</small>
+                    <small>
+                        {t('확인하지 못한 조건 ·')}{' '}
+                        {dimensions
+                            .filter((_, i) => b.facts[i] === null)
+                            .map(t)
+                            .join(', ')}
+                    </small>
                 )}
                 <details>
                     <summary>
-                        {b.latest.length ? '주변 환경과 실거래 내역 보기' : '주변 환경 보기'}{' '}
+                        {b.latest.length ? t('주변 환경과 실거래 내역 보기') : t('주변 환경 보기')}{' '}
                         <ChevronDown size={20} aria-hidden />
                     </summary>
-                    <small>중요도를 기준으로 원하는 조건의 {b.coverage}%를 확인했어요.</small>
+                    <small>
+                        {t('중요도를 기준으로 원하는 조건의')} {b.coverage}
+                        {t('%를 확인했어요.')}
+                    </small>
                     <a
                         href={'https://map.naver.com/p/search/' + encodeURIComponent(b.address)}
                         target="_blank"
                         rel="noreferrer"
                     >
-                        <MapPin size={18} aria-hidden /> {b.road || b.address} 지도에서 보기
+                        <MapPin size={18} aria-hidden /> {b.road || b.address} {t('지도에서 보기')}
                     </a>
                     <dl>
                         {dimensions.map((label, i) => (
                             <div key={label}>
-                                <dt>{label}</dt>
+                                <dt>{t(label)}</dt>
                                 <dd>{reason(i)}</dd>
                             </div>
                         ))}
                     </dl>
-                    <small>단지 대표 지점에서 잰 직선거리예요. 주점 수는 소음 측정값과 다를 수 있어요.</small>
+                    <small>{t('단지 대표 지점에서 잰 직선거리예요. 주점 수는 소음 측정값과 다를 수 있어요.')}</small>
                     {b.latest.length > 0 && (
                         <>
-                            <h4>조건에 맞는 면적별 최근 매매</h4>
+                            <h4>{t('조건에 맞는 면적별 최근 매매')}</h4>
                             <Sales sales={b.latest} today={today} />
                             <History code={b.code} revision={revision} today={today} refresh={refresh} />
                         </>
@@ -265,6 +291,8 @@ interface RequestState {
     revision?: number;
 }
 export default function Results({ answers, children }: { answers: Answer[]; children: ReactNode }) {
+    const { t } = useLocale();
+
     const preferences = useMemo(() => profile(answers), [answers]);
     const [request, setRequest] = useState<RequestState>({ page: 1, filters: {} });
     const [result, setResult] = useState<Ranking>();
@@ -342,10 +370,10 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
                 <div>
                     <strong className={s.kicker}>
                         <Compass aria-hidden />
-                        마음 여행 안내소 · 도착
+                        {t('마음 여행 안내소 · 도착')}
                     </strong>
-                    <h2>{title}</h2>
-                    <p>{story}</p>
+                    <h2>{t(title)}</h2>
+                    <p>{t(story)}</p>
                 </div>
                 {first && (
                     <div className={s.destination}>
@@ -355,7 +383,11 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
                         <LatestPrice sales={first.latest} today={today} />
                         <span>{first.address}</span>
                         <strong>
-                            나와의 궁합 <b>{first.score}점</b>
+                            {t('나와의 궁합')}{' '}
+                            <b>
+                                {first.score}
+                                {t('점')}
+                            </b>
                         </strong>
                     </div>
                 )}
@@ -364,18 +396,23 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
             {result && (
                 <>
                     <div className={s.catalog}>
-                        <h2>전국 아파트 순위</h2>
-                        <span>{result.date} 집계</span>
+                        <h2>{t('전국 아파트 순위')}</h2>
+                        <span>
+                            {result.date} {t('집계')}
+                        </span>
                     </div>
                     <p className={s.meta}>
-                        전국 {result.sources.total.toLocaleString()}개 단지 중 {result.ranked.toLocaleString()}개 비교
+                        {t('전국')} {result.sources.total.toLocaleString()}
+                        {t('개 단지 중')} {result.ranked.toLocaleString()}
+                        {t('개 비교')}
                     </p>
                     {!!result.sources.sales?.partialMonths && (
                         <p className={s.meta}>
-                            실거래 자료 중 {result.sources.sales.partialMonths}개월은 일부 지역만 포함해요.
+                            {t('실거래 자료 중')} {result.sources.sales.partialMonths}
+                            {t('개월은 일부 지역만 포함해요.')}
                         </p>
                     )}
-                    {!result.sources.priced && <p className={s.notice}>매매 자료는 아직 준비 중이에요.</p>}
+                    {!result.sources.priced && <p className={s.notice}>{t('매매 자료는 아직 준비 중이에요.')}</p>}
                     <ApartmentSearch
                         filters={request.filters}
                         priced={!!result.sources.priced}
@@ -386,20 +423,28 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
             )}
             <div ref={heading} tabIndex={-1} className={s.heading} role="status" aria-live="polite">
                 {loading
-                    ? '어울리는 단지를 찾고 있어요…'
-                    : !error && result && <h3>검색 결과 {result.count.toLocaleString()}곳</h3>}
+                    ? t('어울리는 단지를 찾고 있어요…')
+                    : !error &&
+                      result && (
+                          <h3>
+                              {t('검색 결과')} {result.count.toLocaleString()}
+                              {t('곳')}
+                          </h3>
+                      )}
             </div>
             {error && (
                 <div role="alert">
-                    <p>{error}</p>
+                    <p>{t(error)}</p>
                     <Button onPress={expired ? refresh : () => run({ ...request })}>
-                        {expired || !result ? '다시 계산하기' : '다시 시도하기'}
+                        {expired || !result ? t('다시 계산하기') : t('다시 시도하기')}
                     </Button>
                 </div>
             )}
             {result && !error && !loading && (
                 <>
-                    {result.count === 0 && <p>조건에 맞는 단지가 없어요. 검색어를 줄이거나 조건을 초기화해 보세요.</p>}
+                    {result.count === 0 && (
+                        <p>{t('조건에 맞는 단지가 없어요. 검색어를 줄이거나 조건을 초기화해 보세요.')}</p>
+                    )}
                     <ol className={s.list}>
                         {result.items.map((b) => (
                             <Apartment
@@ -415,14 +460,14 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
                     {result.items.length > 0 && (
                         <a className={s.searchAgain} href="#apartment-search" onClick={jumpToSection}>
                             <Search size={20} aria-hidden />
-                            검색 조건 바꾸기
+                            {t('검색 조건 바꾸기')}
                         </a>
                     )}
                     {result.count > result.pageSize && (
-                        <nav className={s.row} aria-label="순위 페이지">
+                        <nav className={s.row} aria-label={t('순위 페이지')}>
                             <Button isDisabled={!result.offset} onPress={() => move(request.page - 1)}>
                                 <ArrowLeft aria-hidden />
-                                이전
+                                {t('이전')}
                             </Button>
                             <span>
                                 {request.page} / {Math.ceil(result.count / result.pageSize)}
@@ -431,7 +476,7 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
                                 isDisabled={result.offset + result.pageSize >= result.count}
                                 onPress={() => move(request.page + 1)}
                             >
-                                다음
+                                {t('다음')}
                                 <ArrowRight aria-hidden />
                             </Button>
                         </nav>
@@ -439,17 +484,18 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
                 </>
             )}
             <details className={s.sources}>
-                <summary>궁합 계산과 자료 출처</summary>
+                <summary>{t('궁합 계산과 자료 출처')}</summary>
                 <p>
-                    원하는 환경과 단지 주변의 차이를 중요도에 따라 반영했어요. 중요도를 기준으로 조건의 80% 이상을
-                    확인할 수 있을 때만 순위를 매겨요. 그 외 단지는 이름이나 주소로 검색할 수 있어요. 궁합은 취향을
-                    비교하는 재미용 점수예요.
+                    {t(
+                        '원하는 환경과 단지 주변의 차이를 중요도에 따라 반영했어요. 중요도를 기준으로 조건의 80% 이상을 확인할 수 있을 때만 순위를 매겨요. 그 외 단지는 이름이나 주소로 검색할 수 있어요. 궁합은 취향을 비교하는 재미용 점수예요.',
+                    )}
                 </p>
                 {result?.sources.sales && (
                     <p className={s.meta}>
-                        매매 계약월 {result.sources.sales.from}~{result.sources.sales.to} 중{' '}
-                        {result.sources.sales.months}개월 · {result.sources.sales.districts}개 시군구 · 최근 수집{' '}
-                        {result.sources.sales.checked}
+                        {t('매매 계약월')} {result.sources.sales.from}~{result.sources.sales.to} {t('중')}{' '}
+                        {result.sources.sales.months}
+                        {t('개월 ·')} {result.sources.sales.districts}
+                        {t('개 시군구 · 최근 수집')} {result.sources.sales.checked}
                     </p>
                 )}
                 {result?.sources.environment && (
@@ -476,7 +522,7 @@ export default function Results({ answers, children }: { answers: Answer[]; chil
                                     target="_blank"
                                     rel="noreferrer"
                                 >
-                                    국토교통부 아파트 매매 실거래가 상세 자료
+                                    {t('국토교통부 아파트 매매 실거래가 상세 자료')}
                                 </a>
                             </li>
                         )}

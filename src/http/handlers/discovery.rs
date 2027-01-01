@@ -13,7 +13,7 @@ pub async fn sitemap() -> Response {
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
     );
     let paths = std::iter::once(String::from("/")).chain(TOOLS.iter().map(|tool| tool.path()));
-    for path in paths {
+    for path in paths.flat_map(|path| crate::http::locale::LANGUAGES.map(|lang| lang.path(&path))) {
         let location = absolute(&path)
             .replace('&', "&amp;")
             .replace('<', "&lt;")

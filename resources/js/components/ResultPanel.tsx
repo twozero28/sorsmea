@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { Check, Copy, Share2 } from 'lucide-react';
 import { useEffect, useRef, useState, type Ref } from 'react';
 import { Button } from 'react-aria-components';
@@ -22,6 +23,19 @@ export default function ResultPanel({
     pending = '입력한 내용을 확인하고 계산하기를 눌러 주세요.',
     live = true,
 }: Props) {
+    const { t, lang } = useLocale();
+
+    heading = t(heading);
+    pending = t(pending);
+    const literal = result?.literal;
+    if (result && lang !== 'ko')
+        result = {
+            ...result,
+            label: t(result.label),
+            value: literal?.value ? result.value : t(result.value),
+            note: result.note && t(result.note),
+            rows: result.rows.map(([a, b]) => [literal?.rowNames ? a : t(a), literal?.rowValues ? b : t(b)]),
+        };
     return (
         <section className={styles.result} aria-label={heading} ref={ref}>
             <div className={styles.resultHead}>
@@ -78,6 +92,8 @@ export default function ResultPanel({
 }
 
 function CopyResult({ result, heading }: { result: Result; heading: string }) {
+    const { t } = useLocale();
+
     const [status, setStatus] = useState('');
     const timer = useRef<number | undefined>(undefined);
     useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -97,17 +113,19 @@ function CopyResult({ result, heading }: { result: Result; heading: string }) {
     }
 
     return (
-        <Button className={styles.copy} onPress={copy} aria-label={heading + ' 복사'}>
+        <Button className={styles.copy} onPress={copy} aria-label={heading + ' ' + t('복사')}>
             {status === '복사했어요' ? <Check aria-hidden /> : <Copy aria-hidden />}
-            <span>{status || '복사'}</span>
+            <span>{t(status || '복사')}</span>
             <span className={styles.sr} role="status">
-                {status}
+                {t(status)}
             </span>
         </Button>
     );
 }
 
 function ShareResult({ result, heading }: { result: Result; heading: string }) {
+    const { t } = useLocale();
+
     const [files, setFiles] = useState<File[]>([]);
     const [status, setStatus] = useState('');
     const [busy, setBusy] = useState(false);
@@ -147,22 +165,23 @@ function ShareResult({ result, heading }: { result: Result; heading: string }) {
                 <>
                     {navigator.canShare?.({ files }) && (
                         <Button isDisabled={busy} onPress={() => void share()}>
-                            다시 공유
+                            {t('다시 공유')}
                         </Button>
                     )}
                     {files.map((file, i) => (
                         <Button key={file.name} onPress={() => download(file, file.name)}>
-                            {i + 1}장 저장
+                            {i + 1}
+                            {t('장 저장')}
                         </Button>
                     ))}
                 </>
             ) : (
                 <Button isDisabled={busy} onPress={() => void share()}>
                     <Share2 aria-hidden />
-                    이미지 공유·저장
+                    {t('이미지 공유·저장')}
                 </Button>
             )}
-            {status && <span role="alert">{status}</span>}
+            {status && <span role="alert">{t(status)}</span>}
         </div>
     );
 }

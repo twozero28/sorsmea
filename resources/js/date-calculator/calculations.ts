@@ -40,7 +40,7 @@ export function initialInputs(mode: Mode, today: CalendarDate): Inputs {
     };
 }
 
-export function calculate(mode: Mode, inputs: Inputs, today: CalendarDate): Result | InputError {
+export function calculate(mode: Mode, inputs: Inputs, today: CalendarDate, region = 'KR'): Result | InputError {
     const { start, end, offset, direction, include } = inputs;
     if (!start) return { field: 'start', message: '연도, 월, 일을 모두 입력해 주세요.' };
 
@@ -98,7 +98,7 @@ export function calculate(mode: Mode, inputs: Inputs, today: CalendarDate): Resu
         };
     }
 
-    if (mode === 'business') return businessDays(start, end, include);
+    if (mode === 'business') return businessDays(start, end, include, region);
 
     if (mode === 'age') {
         const years = end.year - start.year;

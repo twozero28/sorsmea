@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { Flag, Pause, Play, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from 'react-aria-components';
@@ -9,6 +10,8 @@ import { clock } from '../tools/clock';
 import type { ToolProps } from '../types/tools';
 
 export default function Stopwatch({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     const [start, setStart] = useState<number | null>(null);
     const [elapsed, setElapsed] = useState(0);
     const [laps, setLaps] = useState<number[]>([]);
@@ -45,11 +48,11 @@ export default function Stopwatch({ tool }: ToolProps) {
                         <div className={styles.actions}>
                             <Button className={styles.go} onPress={toggle}>
                                 {running ? <Pause aria-hidden /> : <Play aria-hidden />}
-                                {running ? '일시정지' : elapsed ? '이어서 시작' : '시작'}
+                                {running ? t('일시정지') : elapsed ? t('이어서 시작') : t('시작')}
                             </Button>
                             <Button className={styles.reset} onPress={reset}>
                                 <RotateCcw aria-hidden />
-                                초기화
+                                {t('초기화')}
                             </Button>
                         </div>
                         <div className={styles.actions}>
@@ -61,11 +64,12 @@ export default function Stopwatch({ tool }: ToolProps) {
                                 }}
                             >
                                 <Flag aria-hidden />
-                                구간 기록
+                                {t('구간 기록')}
                             </Button>
                         </div>
                         <p role="status">
-                            {status} · 구간 기록 {laps.length}개
+                            {t(status)} {t('· 구간 기록')} {laps.length}
+                            {t('개')}
                         </p>
                     </div>
                     <ResultPanel

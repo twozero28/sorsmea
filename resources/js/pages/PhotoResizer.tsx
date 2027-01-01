@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { useEffect, useRef, useState } from 'react';
 import { Button, FileTrigger } from 'react-aria-components';
 import { Choice, Field, Guide } from '../components/ToolPanel';
@@ -19,6 +20,8 @@ interface Output {
 }
 
 export default function PhotoResizer({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     const [photo, setPhoto] = useState<Photo>();
     const [width, setWidth] = useState('');
     const [quality, setQuality] = useState('80');
@@ -102,13 +105,13 @@ export default function PhotoResizer({ tool }: ToolProps) {
                                     if (files?.[0]) void load(files[0]);
                                 }}
                             >
-                                <Button isDisabled={busy}>사진 선택</Button>
+                                <Button isDisabled={busy}>{t('사진 선택')}</Button>
                             </FileTrigger>
                         </div>
                         {photo && (
                             <>
                                 <p>
-                                    원본 {photo.source.width} × {photo.source.height}px · {size(photo.bytes)}
+                                    {t('원본')} {photo.source.width} × {photo.source.height}px · {size(photo.bytes)}
                                 </p>
                                 <Field
                                     name="width"
@@ -144,7 +147,7 @@ export default function PhotoResizer({ tool }: ToolProps) {
                                 )}
                                 <div className={styles.actions}>
                                     <Button isDisabled={busy} className={styles.go} onPress={() => void convert()}>
-                                        사진 변환하기
+                                        {t('사진 변환하기')}
                                     </Button>
                                     <Button
                                         className={styles.reset}
@@ -154,7 +157,7 @@ export default function PhotoResizer({ tool }: ToolProps) {
                                             setPhoto(undefined);
                                         }}
                                     >
-                                        초기화
+                                        {t('초기화')}
                                     </Button>
                                 </div>
                             </>
@@ -162,7 +165,7 @@ export default function PhotoResizer({ tool }: ToolProps) {
                         {error && <p role="alert">{error}</p>}
                     </div>
                     <section className={styles.result} aria-live="polite">
-                        <h2>변환 결과</h2>
+                        <h2>{t('변환 결과')}</h2>
                         {output && photo ? (
                             <>
                                 <Preview blob={output.blob} />
@@ -172,20 +175,20 @@ export default function PhotoResizer({ tool }: ToolProps) {
                                 <p>
                                     {output.blob.size < photo.bytes
                                         ? size(photo.bytes - output.blob.size) + ' 줄었어요.'
-                                        : '원본보다 작아지지 않았어요.'}
+                                        : t('원본보다 작아지지 않았어요.')}
                                 </p>
                                 <div className={styles.actions}>
                                     <Button
                                         className={styles.go}
                                         onPress={() => download(output.blob, 'sorsmea.' + format.toLowerCase())}
                                     >
-                                        {format} 저장
+                                        {format} {t('저장')}
                                     </Button>
                                 </div>
                             </>
                         ) : (
                             <p className={styles.pending}>
-                                {busy ? '사진을 처리하고 있어요.' : 'JPG, PNG, WebP 사진을 선택하세요.'}
+                                {busy ? t('사진을 처리하고 있어요.') : t('JPG, PNG, WebP 사진을 선택하세요.')}
                             </p>
                         )}
                     </section>
@@ -202,11 +205,13 @@ export default function PhotoResizer({ tool }: ToolProps) {
 }
 
 function Preview({ blob }: { blob: Blob }) {
+    const { t } = useLocale();
+
     const image = useRef<HTMLImageElement>(null);
     useEffect(() => {
         const url = URL.createObjectURL(blob);
         if (image.current) image.current.src = url;
         return () => URL.revokeObjectURL(url);
     }, [blob]);
-    return <img ref={image} alt="변환한 사진 미리보기" />;
+    return <img ref={image} alt={t('변환한 사진 미리보기')} />;
 }

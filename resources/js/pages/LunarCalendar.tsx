@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { useState } from 'react';
 import ToolPanel, { Choice, Field, Option } from '../components/ToolPanel';
 import styles from '../components/ToolPanel.module.css';
@@ -7,6 +8,8 @@ import type { ToolProps } from '../types/tools';
 
 const modes = ['양력 → 음력', '음력 → 양력'];
 export default function LunarCalendar({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     const [mode, setMode] = useState(modes[0]);
     return (
         <ToolLayout tool={tool}>
@@ -25,7 +28,7 @@ export default function LunarCalendar({ tool }: ToolProps) {
                     <Field name="month" label="월" kind="numeric" placeholder="7" />
                     <Field name="day" label="일" kind="numeric" placeholder="25" />
                 </div>
-                {mode === modes[1] && <Option name="leap">윤달</Option>}
+                {mode === modes[1] && <Option name="leap">{t('윤달')}</Option>}
             </ToolPanel>
         </ToolLayout>
     );

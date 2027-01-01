@@ -1,0 +1,134 @@
+.royal,
+.cover {
+    background: var(--field);
+    color: var(--body);
+    border: 1px solid var(--rule);
+    padding: clamp(0.6rem, 2vw, 1.5rem);
+    margin: 1rem auto;
+    max-width: 62rem;
+    border-radius: 1rem;
+}
+.cover,
+.menu {
+    text-align: center;
+    padding-block: 2rem;
+}
+.cover span {
+    display: block;
+    font-size: 4rem;
+    line-height: 1.25;
+    color: var(--rank-gold);
+}
+.menu h2 {
+    font:
+        800 clamp(2rem, 6vw, 4rem) 'Nanum Myeongjo',
+        serif;
+    margin: 0.5em 0;
+    color: var(--primary);
+}
+.royal small {
+    color: var(--rank-gold);
+    font-weight: bold;
+}
+.royal button,
+.cover button,
+.royal input,
+.royal select {
+    font: inherit;
+    max-width: 100%;
+    border: 1px solid var(--field-border);
+    background: var(--paper);
+    color: var(--primary);
+    border-radius: 0.45rem;
+    min-height: 48px;
+    padding: 0.42em 0.8em;
+    margin: 0.14rem;
+}
+.royal button:hover,
+.cover button,
+.menu button:first-of-type,
+.royal button[aria-pressed='true'] {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 1rem;
+}
+.bar select {
+    margin-inline-start: auto;
+}
+.royal details {
+    margin-block: 0.55rem;
+    border-top: 1px solid var(--rule);
+}
+.royal summary {
+    cursor: pointer;
+    min-height: 48px;
+    padding: 0.6em 0;
+}
+.royal details canvas {
+    width: 100%;
+    display: block;
+}
+.royal label {
+    display: block;
+    max-width: 100%;
+    cursor: pointer;
+    padding: 0.55rem;
+}
+.royal li {
+    margin-bottom: 1rem;
+}
+.stage {
+    height: clamp(180px, 40vh, 460px);
+    border-radius: 0.65rem;
+    overflow: hidden;
+    background: var(--result);
+    margin: 1rem auto;
+}
+.play p {
+    margin: 0.45rem 0 1.1rem;
+    line-height: 1.65;
+}
+.play strong {
+    color: var(--accent);
+}
+.choices {
+    display: grid;
+    gap: 0.3rem;
+}
+.choices button {
+    text-align: left;
+    white-space: normal;
+    line-height: 1.45;
+}
+.choices b {
+    font:
+        italic bold 1.25rem Georgia,
+        serif;
+    padding-inline-end: 0.6em;
+}
+@media (max-width: 600px) {
+    .stage {
+        height: 56vw;
+    }
+    .bar select {
+        margin-inline-start: 0;
+    }
+    .royal button {
+        padding: 0.45em;
+    }
+    .royal {
+        font-size: 1.1rem;
+    }
+}
+.capture {
+    position: fixed;
+    width: 480px;
+    height: 300px;
+    inset: auto auto 0 -500px;
+    pointer-events: none;
+}

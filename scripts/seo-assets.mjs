@@ -1,6 +1,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 
+import catalogText from '../resources/locales/catalog.json' with { type: 'json' };
+
 const home = {
     slug: 'home',
     name: '생활 계산기와 일상 도구',
@@ -20,28 +22,44 @@ async function catalog() {
     return [home, ...props.tools];
 }
 
-async function cards(page, tools) {
-    await mkdir('public/share', { recursive: true });
+async function cards(page, tools, lang) {
+    const directory = lang === 'ko' ? 'public/share' : 'public/share/' + lang;
+    await mkdir(directory, { recursive: true });
     await page.goto(new URL('./share.html', import.meta.url).href);
     for (const tool of tools) {
         if (!/^[a-z0-9-]+$/.test(tool.slug)) throw new Error('도구 주소를 확인하세요.');
         const picture = ['home', 'date-calculator'].includes(tool.slug) ? 'valley' : pictures[tool.category];
         await page.evaluate(
-            async ({ tool, picture }) => {
+            async ({ tool, picture, lang, translation }) => {
+                document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+                if (translation) {
+                    [tool.name, tool.description] = translation;
+                    tool.category = 'sorsmea.com/' + lang;
+                }
                 document.querySelector('span').textContent = tool.category;
                 document.querySelector('h1').textContent = tool.name;
                 document.querySelector('p').textContent = tool.description;
                 const image = document.querySelector('img');
                 image.src = '../resources/images/' + picture + '.webp';
                 await image.decode();
-                await document.fonts.ready;
+                const title = document.querySelector('h1');
+                const description = document.querySelector('p');
+                for (const { node, size } of [
+                    { node: title, size: 88 },
+                    { node: description, size: 36 },
+                ]) {
+                    node.style.fontSize = size + 'px';
+                    await document.fonts.ready;
+                    for (let scale = size; node.clientHeight > size * 1.5 && scale > 20; scale -= 2)
+                        node.style.fontSize = scale + 'px';
+                }
                 if (document.body.scrollWidth > innerWidth || image.getBoundingClientRect().bottom > innerHeight) {
                     throw new Error(tool.name + ' 공유 이미지에 글자가 넘칩니다.');
                 }
             },
-            { tool, picture },
+            { tool, picture, lang, translation: catalogText[tool.slug]?.[lang] },
         );
-        await page.screenshot({ path: 'public/share/' + tool.slug + '.jpg', quality: 91 });
+        await page.screenshot({ path: directory + '/' + tool.slug + '.jpg', quality: 91 });
     }
 }
 
@@ -84,9 +102,9 @@ const tools = await catalog();
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, locale: 'ko-KR' });
-    await cards(page, tools);
+    for (const lang of ['ko', 'en', 'ja', 'zh', 'es']) await cards(page, tools, lang);
     await icons(page);
-    console.log('공유 이미지 ' + tools.length + '개와 아이콘을 생성했습니다.');
+    console.log('공유 이미지 ' + tools.length * 5 + '개와 아이콘을 생성했습니다.');
 } finally {
     await browser.close();
 }

@@ -51,7 +51,7 @@ export function pickNames(data: FormData): Result {
 }
 
 function selection(values: string[]): Result {
-    return { label: values.length + '개 추첨', value: values.join(', '), rows: [] };
+    return { label: values.length + '개 추첨', value: values.join(', '), rows: [], literal: { value: true } };
 }
 
 export function pickNumbers(data: FormData): Result {
@@ -73,6 +73,7 @@ export function teams(data: FormData): Result {
     return {
         label: names.length + '명',
         value: count + '팀',
+        literal: { rowValues: true },
         rows: groups.map((group, i) => [i + 1 + '팀 (' + group.length + '명)', group.join(', ')]),
     };
 }

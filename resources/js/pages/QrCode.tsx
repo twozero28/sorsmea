@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { QRCodeCanvas } from 'qrcode.react';
 import { useRef, useState } from 'react';
 import { Button } from 'react-aria-components';
@@ -11,6 +12,8 @@ import type { ToolProps } from '../types/tools';
 const modes = ['URL', '텍스트', '와이파이'];
 const networks = ['WPA/WPA2', 'WEP', '암호 없음'];
 export default function QrCode({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     const canvas = useRef<HTMLCanvasElement>(null);
     const [mode, setMode] = useState(modes[0]);
     const [security, setSecurity] = useState(networks[0]);
@@ -88,15 +91,15 @@ export default function QrCode({ tool }: ToolProps) {
                                     setFailed(false);
                                 }}
                             >
-                                모두 지우기
+                                {t('모두 지우기')}
                             </Button>
                         </div>
                     </div>
-                    <section className={styles.result} aria-label="QR 코드">
-                        <h2>QR 코드</h2>
+                    <section className={styles.result} aria-label={t('QR 코드')}>
+                        <h2>{t('QR 코드')}</h2>
                         {message ? (
                             <p className={styles.pending} role="status">
-                                {message}
+                                {t(message)}
                             </p>
                         ) : (
                             <>
@@ -107,14 +110,14 @@ export default function QrCode({ tool }: ToolProps) {
                                     style={{ width: '100%', height: 'auto', display: 'block' }}
                                     marginSize={4}
                                     level="M"
-                                    title="생성한 QR 코드"
+                                    title={t('생성한 QR 코드')}
                                 />
                                 <div className={styles.actions}>
                                     <Button className={styles.go} onPress={() => void save()}>
-                                        PNG 저장
+                                        {t('PNG 저장')}
                                     </Button>
                                 </div>
-                                {failed && <p role="alert">저장할 수 없어요. 다시 시도해 주세요.</p>}
+                                {failed && <p role="alert">{t('저장할 수 없어요. 다시 시도해 주세요.')}</p>}
                             </>
                         )}
                     </section>

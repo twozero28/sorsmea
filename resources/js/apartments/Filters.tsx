@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { useRef, useState, type FormEvent } from 'react';
 import {
     Button,
@@ -51,6 +52,8 @@ function summary(filters: Filters) {
 }
 
 function Conditions({ filters, regions, priced, apply }: Props) {
+    const { t } = useLocale();
+
     const [error, setError] = useState<{ name: string; message: string }>();
     function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -80,9 +83,9 @@ function Conditions({ filters, regions, priced, apply }: Props) {
         <Form onSubmit={submit}>
             <div className={s.fields} onChange={() => setError(undefined)}>
                 <label>
-                    시도
+                    {t('시도')}
                     <select name="region" defaultValue={filters.region ?? ''}>
-                        <option value="">전국</option>
+                        <option value="">{t('전국')}</option>
                         {regions.map((region) => (
                             <option key={region}>{region}</option>
                         ))}
@@ -93,7 +96,7 @@ function Conditions({ filters, regions, priced, apply }: Props) {
                     .map(({ key, label, unit }) => (
                         <fieldset key={key}>
                             <legend>
-                                {label} ({unit})
+                                {t(label)} ({t(unit)})
                             </legend>
                             <div className={s.range}>
                                 {['min_', 'max_'].map((prefix, i) => {
@@ -102,34 +105,36 @@ function Conditions({ filters, regions, priced, apply }: Props) {
                                         <Input
                                             key={name}
                                             name={name}
-                                            aria-label={label + (i ? ' 최댓값' : ' 최솟값')}
+                                            aria-label={t(label) + ' ' + t(i ? '최댓값' : '최솟값')}
                                             aria-invalid={error?.name === name}
                                             aria-describedby={error?.name === name ? 'range-error' : undefined}
                                             inputMode={key === 'area' ? 'decimal' : 'numeric'}
                                             defaultValue={filters[name] ?? ''}
-                                            placeholder={i ? '최대' : '최소'}
+                                            placeholder={t(i ? '최대' : '최소')}
                                         />
                                     );
                                 })}
                             </div>
                             {error?.name.endsWith('_' + key) && (
                                 <p role="alert" id="range-error">
-                                    {error.message}
+                                    {t(error.message)}
                                 </p>
                             )}
                         </fieldset>
                     ))}
-                {priced && <p>전용면적별 최근 매매 중 가격과 면적이 모두 맞는 단지를 찾아요.</p>}
+                {priced && <p>{t('전용면적별 최근 매매 중 가격과 면적이 모두 맞는 단지를 찾아요.')}</p>}
             </div>
             <div className={s.actions}>
-                <Button onPress={() => apply({})}>필터 초기화</Button>
-                <Button type="submit">적용하기</Button>
+                <Button onPress={() => apply({})}>{t('필터 초기화')}</Button>
+                <Button type="submit">{t('적용하기')}</Button>
             </div>
         </Form>
     );
 }
 
 export default function ApartmentSearch(props: Props) {
+    const { t } = useLocale();
+
     const { filters, apply } = props;
     const [query, setQuery] = useState('');
     const [open, setOpen] = useState(false);
@@ -145,7 +150,7 @@ export default function ApartmentSearch(props: Props) {
     return (
         <div id="apartment-search" className={s.search} tabIndex={-1}>
             <Form
-                aria-label="단지 검색"
+                aria-label={t('단지 검색')}
                 onSubmit={(event) => {
                     event.preventDefault();
                     submit(filters);
@@ -153,14 +158,14 @@ export default function ApartmentSearch(props: Props) {
             >
                 <TextField
                     name="query"
-                    aria-label="아파트 이름 또는 주소"
+                    aria-label={t('아파트 이름 또는 주소')}
                     value={query}
                     onChange={setQuery}
                     maxLength={64}
                 >
                     <Input
                         ref={input}
-                        placeholder="단지명 또는 주소"
+                        placeholder={t('단지명 또는 주소')}
                         enterKeyHint="search"
                         onKeyDown={(event) => {
                             if (event.key === 'Enter' && event.nativeEvent.isComposing) event.preventDefault();
@@ -169,7 +174,7 @@ export default function ApartmentSearch(props: Props) {
                 </TextField>
                 {query && (
                     <Button
-                        aria-label="검색어 지우기"
+                        aria-label={t('검색어 지우기')}
                         onPress={() => {
                             setQuery('');
                             input.current?.focus();
@@ -179,21 +184,22 @@ export default function ApartmentSearch(props: Props) {
                         <X size={19} aria-hidden />
                     </Button>
                 )}
-                <Button type="submit" aria-label="검색하기">
+                <Button type="submit" aria-label={t('검색하기')}>
                     <Search size={22} aria-hidden />
                 </Button>
             </Form>
             <DialogTrigger isOpen={open} onOpenChange={setOpen}>
                 <Button className={s.trigger} data-active={!!labels.length}>
                     <SlidersHorizontal size={19} aria-hidden />
-                    필터{labels.length > 0 && ' ' + labels.length}
+                    {t('필터')}
+                    {labels.length > 0 && ' ' + labels.length}
                 </Button>
                 <ModalOverlay isDismissable className={s.overlay}>
                     <Modal className={s.sheet}>
                         <Dialog className={s.dialog}>
                             <div className={s.header}>
-                                <Heading slot="title">검색 필터</Heading>
-                                <Button slot="close" aria-label="필터 닫기">
+                                <Heading slot="title">{t('검색 필터')}</Heading>
+                                <Button slot="close" aria-label={t('필터 닫기')}>
                                     <X aria-hidden />
                                 </Button>
                             </div>
@@ -220,7 +226,7 @@ export default function ApartmentSearch(props: Props) {
                             apply({});
                         }}
                     >
-                        초기화
+                        {t('초기화')}
                     </Button>
                 </div>
             )}

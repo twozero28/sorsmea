@@ -6,6 +6,7 @@ pub struct HandleInertiaRequests;
 impl inertia::Middleware for HandleInertiaRequests {
     async fn share(&self, request: &Request) -> laravel::Result<Props> {
         Ok(props! {
+            locale => crate::http::locale::Locale::from_path(request.path()).tag(),
             name => laravel::config().app.name.clone(),
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
         })

@@ -1,5 +1,6 @@
+import { useLocale } from '../i18n/useLocale';
 import { ArrowLeft, Settings, Trash2, VolumeX } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button, ToggleButton } from 'react-aria-components';
 import ToolLayout from '../layouts/ToolLayout';
 import type { ToolProps } from '../types/tools';
@@ -32,6 +33,8 @@ interface BrowserView {
 }
 
 export default function JapaneseKana({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     const [progress, setProgress] = useState(fresh);
     const [temporary, setTemporary] = useState(false);
     const [browse, setBrowse] = useState<BrowserView>();
@@ -57,13 +60,17 @@ export default function JapaneseKana({ tool }: ToolProps) {
             setProgress(next);
         });
     }
+    const focusRequested = useRef(false);
+    useLayoutEffect(() => {
+        if (!focusRequested.current) return;
+        focusRequested.current = false;
+        panel.current?.focus({ preventScroll: true });
+        panel.current?.scrollIntoView({ block: 'start' });
+    });
     function focus() {
         voice.stop();
         setConfirm(false);
-        requestAnimationFrame(() => {
-            panel.current?.focus({ preventScroll: true });
-            panel.current?.scrollIntoView({ block: 'start' });
-        });
+        focusRequested.current = true;
     }
     function home() {
         setDeck(undefined);
@@ -114,11 +121,13 @@ export default function JapaneseKana({ tool }: ToolProps) {
                 {(browse || session || deck) && (
                     <Button className={s.back} onPress={back}>
                         <ArrowLeft />
-                        {deck ? '깜빡이 닫기' : session && browse ? '선택으로 돌아가기' : '학습 홈'}
+                        {deck ? t('깜빡이 닫기') : session && browse ? t('선택으로 돌아가기') : t('학습 홈')}
                     </Button>
                 )}
-                {temporary && <p role="status">이 기기에 저장할 수 없어 지금 화면에서만 기록이 유지돼요.</p>}
-                {voice.failed && <p role="status">소리를 재생할 수 없어요. 연결을 확인하거나 문자로 연습하세요.</p>}
+                {temporary && <p role="status">{t('이 기기에 저장할 수 없어 지금 화면에서만 기록이 유지돼요.')}</p>}
+                {voice.failed && (
+                    <p role="status">{t('소리를 재생할 수 없어요. 연결을 확인하거나 문자로 연습하세요.')}</p>
+                )}
                 {browse && (
                     <div hidden={!!session || !!deck}>
                         <Directory key={browse.initial.join()} {...actions} {...browse} {...sound} />
@@ -156,38 +165,39 @@ export default function JapaneseKana({ tool }: ToolProps) {
                                 }}
                             >
                                 <VolumeX />
-                                소리 없이 연습
+                                {t('소리 없이 연습')}
                             </ToggleButton>
-                            <span>한글은 발음에 가까운 힌트예요.</span>
+                            <span>{t('한글은 발음에 가까운 힌트예요.')}</span>
                         </div>
                         <details className={s.settings}>
                             <summary>
-                                <Settings size={20} /> 학습 기록과 발음 정보
+                                <Settings size={20} /> {t('학습 기록과 발음 정보')}
                             </summary>
-                            <p>학습 기록은 이 브라우저에만 저장돼요. 최근 사용 목록과는 별개예요.</p>
+                            <p>{t('학습 기록은 이 브라우저에만 저장돼요. 최근 사용 목록과는 별개예요.')}</p>
                             {confirm ? (
                                 <div className={s.buttons}>
-                                    <strong>두 문자의 진도와 복습 기록을 모두 지울까요?</strong>
-                                    <Button onPress={() => setConfirm(false)}>취소</Button>
+                                    <strong>{t('두 문자의 진도와 복습 기록을 모두 지울까요?')}</strong>
+                                    <Button onPress={() => setConfirm(false)}>{t('취소')}</Button>
                                     <Button
                                         onPress={() => {
                                             save();
                                             home();
                                         }}
                                     >
-                                        모두 지우기
+                                        {t('모두 지우기')}
                                     </Button>
                                 </div>
                             ) : (
                                 <Button onPress={() => setConfirm(true)}>
                                     <Trash2 />
-                                    학습 기록 초기화
+                                    {t('학습 기록 초기화')}
                                 </Button>
                             )}
                             <p>
                                 <small>
-                                    일본어 합성 음성 · <a href="/kana/NOTICE.txt">VOICEVOX Nemo</a> 여성 1 ·{' '}
-                                    <a href="https://voicevox.hiroshiba.jp/nemo/term/">음성 이용 약관</a>
+                                    {t('일본어 합성 음성 ·')} <a href="/kana/NOTICE.txt">VOICEVOX Nemo</a>{' '}
+                                    {t('여성 1 ·')}{' '}
+                                    <a href="https://voicevox.hiroshiba.jp/nemo/term/">{t('음성 이용 약관')}</a>
                                 </small>
                             </p>
                         </details>

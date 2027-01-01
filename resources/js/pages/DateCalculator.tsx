@@ -1,7 +1,9 @@
+import { useLocale } from '../i18n/useLocale';
 import { ArrowRightLeft, CakeSlice, CalendarRange, Flag, Heart, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Tab, TabList, TabPanel, Tabs } from 'react-aria-components';
 import { useToday } from '../date-calculator/useToday';
+import { useRegion } from '../regions/Region';
 import { coverage } from '../date-calculator/business';
 import type { ToolProps } from '../types/tools';
 import { formatDate, weekday, type Mode } from '../date-calculator/calculations';
@@ -44,11 +46,10 @@ const tools: Tool[] = [
         id: 'business',
         title: '영업일',
         icon: CalendarRange,
-        description: '주말과 국내 공휴일을 제외한 날짜를 세어 보세요.',
+        description: '선택한 지역의 공휴일과 주말 근무일을 반영해요.',
         start: '시작일',
         end: '종료일',
         guide: [
-            coverage,
             '종료일까지 세며 주말과 겹치는 공휴일은 한 번만 뺍니다. 공휴일 자료가 없는 기간이 섞이면 전체 기간의 월~금 일수만 표시해요.',
         ],
     },
@@ -101,9 +102,12 @@ const tools: Tool[] = [
 ];
 
 export default function DateCalculator({ today, tool: page }: Props) {
+    const { t } = useLocale();
+
     const [tool, select] = useState(tools[0]);
     const [opened, setOpened] = useState<Mode[]>([tools[0].id]);
     const date = useToday(today);
+    const { id: region } = useRegion();
 
     return (
         <ToolLayout tool={page} description={tool.description} dateLabel={formatDate(date) + ' ' + weekday(date)}>
@@ -117,12 +121,12 @@ export default function DateCalculator({ today, tool: page }: Props) {
                     if (!opened.includes(next.id)) setOpened([...opened, next.id]);
                 }}
             >
-                <TabList aria-label="계산할 항목" className={styles.tabs}>
+                <TabList aria-label={t('계산할 항목')} className={styles.tabs}>
                     {tools.map(({ id, title, shortTitle, icon: Icon }) => (
                         <Tab key={id} id={id}>
                             <Icon aria-hidden />
-                            <span className={styles.normalLabel}>{title}</span>
-                            <span className={styles.shortLabel}>{shortTitle ?? title}</span>
+                            <span className={styles.normalLabel}>{t(title)}</span>
+                            <span className={styles.shortLabel}>{t(shortTitle ?? title)}</span>
                         </Tab>
                     ))}
                 </TabList>
@@ -131,14 +135,33 @@ export default function DateCalculator({ today, tool: page }: Props) {
                         <CalculatorPanel
                             mode={id}
                             today={date}
-                            startLabel={start}
-                            endLabel={end}
-                            hint={hint}
-                            guide={guide}
+                            startLabel={t(start)}
+                            endLabel={t(end)}
+                            hint={hint && t(hint)}
+                            guide={id === 'business' ? businessGuide(region, guide) : guide}
                         />
                     </TabPanel>
                 ))}
             </Tabs>
         </ToolLayout>
     );
+}
+
+function businessGuide(region: string, guide: string[]) {
+    const lines = [region === 'KR' ? coverage : region + ' · 2018–2027', ...guide];
+    if (region === 'CA') {
+        lines.push(
+            '캐나다 연방 공휴일이 주말이면 다음 빈 평일을 쉬는 날로 계산해요. 실제 대체일은 직장에 따라 달라요.',
+        );
+    } else if (region === 'US-CA') {
+        lines.push('캘리포니아 주 공무원 휴일을 적용해요.');
+    } else if (['KR', 'JP', 'CN', 'MX'].includes(region)) {
+        lines.push('전국 달력을 적용해요. 지역이나 직장별 휴무일은 따로 반영하지 않아요.');
+    } else if (region === 'ES' || region.startsWith('ES-')) {
+        lines.push('섬과 시·군의 추가 휴일은 제외해요. 직장에 따라 실제 휴무일이 다를 수 있어요.');
+    } else {
+        lines.push('지역별 달력은 사업장이나 시·군의 별도 휴무일과 다를 수 있어요.');
+    }
+    if (region === 'ES' || region === 'GB') lines.push('전국 선택 시 모든 광역 지역의 공통 휴일만 반영해요.');
+    return lines;
 }

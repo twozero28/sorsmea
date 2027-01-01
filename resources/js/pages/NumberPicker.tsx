@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { Hash } from 'lucide-react';
 import ToolPanel, { Field, Option } from '../components/ToolPanel';
 import styles from '../components/ToolPanel.module.css';
@@ -6,6 +7,8 @@ import { pickNumbers } from '../tools/draw';
 import type { ToolProps } from '../types/tools';
 
 export default function NumberPicker({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     return (
         <ToolLayout tool={tool}>
             <ToolPanel
@@ -24,8 +27,8 @@ export default function NumberPicker({ tool }: ToolProps) {
                 </div>
                 <Field name="count" label="뽑을 개수" kind="numeric" initial="6" />
                 <div className={styles.controls}>
-                    <Option name="repeat">중복 허용</Option>
-                    <Option name="sort">오름차순 정렬</Option>
+                    <Option name="repeat">{t('중복 허용')}</Option>
+                    <Option name="sort">{t('오름차순 정렬')}</Option>
                 </div>
             </ToolPanel>
         </ToolLayout>

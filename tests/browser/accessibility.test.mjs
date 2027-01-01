@@ -18,7 +18,7 @@ void test('홈과 모든 도구의 두 테마에서 대비와 접근성, 큰 글
     await page.goto('/');
     await page.waitForSelector('html[data-text-size]');
     const urls = await page.locator('main li a').evaluateAll((nodes) => nodes.map((node) => node.pathname));
-    assert.equal(urls.length, 23);
+    assert.equal(urls.length, 24);
     const failures = [];
     for (const path of ['/', ...urls]) {
         await page.goto(path);

@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { useRef, useState } from 'react';
 import { Button } from 'react-aria-components';
 import { Field, Guide, showResult } from '../components/ToolPanel';
@@ -13,6 +14,8 @@ function entries(input: string) {
         .filter(Boolean);
 }
 export default function Ladder({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     const [names, setNames] = useState('');
     const [prizes, setPrizes] = useState('');
     const [rungs, setRungs] = useState<number[]>([]);
@@ -45,7 +48,7 @@ export default function Ladder({ tool }: ToolProps) {
                             name="names"
                             label="참가자"
                             kind="textarea"
-                            placeholder="민지, 준호, 수아"
+                            placeholder={t('민지, 준호, 수아')}
                             value={names}
                             onChange={(v) => {
                                 clear();
@@ -56,7 +59,7 @@ export default function Ladder({ tool }: ToolProps) {
                             name="prizes"
                             label="결과"
                             kind="textarea"
-                            placeholder="당첨, 다음 기회에, 다음 기회에"
+                            placeholder={t('당첨, 다음 기회에, 다음 기회에')}
                             value={prizes}
                             onChange={(v) => {
                                 clear();
@@ -66,7 +69,7 @@ export default function Ladder({ tool }: ToolProps) {
                         {error && <p role="alert">{error}</p>}
                         <div className={styles.actions}>
                             <Button className={styles.go} onPress={start}>
-                                {rungs.length ? '다시 섞기' : '사다리 만들기'}
+                                {rungs.length ? t('다시 섞기') : t('사다리 만들기')}
                             </Button>
                             <Button
                                 className={styles.reset}
@@ -76,14 +79,14 @@ export default function Ladder({ tool }: ToolProps) {
                                     setPrizes('');
                                 }}
                             >
-                                초기화
+                                {t('초기화')}
                             </Button>
                         </div>
                     </div>
-                    <section className={styles.result} ref={panel} aria-label="사다리 결과">
-                        <h2>사다리 결과</h2>
+                    <section className={styles.result} ref={panel} aria-label={t('사다리 결과')}>
+                        <h2>{t('사다리 결과')}</h2>
                         {!rungs.length ? (
-                            <p className={styles.pending}>참가자와 결과를 입력한 뒤 사다리를 만들어 보세요.</p>
+                            <p className={styles.pending}>{t('참가자와 결과를 입력한 뒤 사다리를 만들어 보세요.')}</p>
                         ) : (
                             <>
                                 <div className={styles.controls}>
@@ -146,7 +149,7 @@ export default function Ladder({ tool }: ToolProps) {
                                     )}
                                 </svg>
                                 <div className={styles.controls}>
-                                    <Button onPress={() => setSelected(-1)}>전체 결과 보기</Button>
+                                    <Button onPress={() => setSelected(-1)}>{t('전체 결과 보기')}</Button>
                                 </div>
                                 <dl aria-live="polite">
                                     {players.map(

@@ -9,13 +9,14 @@ export default function DiscountCalculator({ tool }: ToolProps) {
     return (
         <ToolLayout tool={tool}>
             <ToolPanel
+                usesCurrency
                 action={mode === discountModes[1] ? '할인율 계산하기' : '할인가 계산하기'}
                 calculate={discount}
                 onReset={() => setMode(discountModes[0])}
                 guide={[
                     '정가와 할인율을 입력하세요. 결제 금액을 알면 할인율 계산을 선택하세요.',
-                    '25,000원에서 20%를 할인하면 20,000원이에요. 여기서 10%를 더 할인하면 18,000원이에요.',
-                    '할인율은 소수점 둘째 자리까지 입력할 수 있고 마지막 결제 금액을 원 단위로 반올림해요.',
+                    '정가가 25,000이면 20% 할인한 금액은 20,000이에요. 여기서 10%를 더 할인하면 18,000이에요.',
+                    '할인율은 소수점 둘째 자리까지 입력할 수 있어요. 마지막 결제 금액은 선택한 통화의 최소 단위로 반올림해요.',
                 ]}
             >
                 <Choice label="계산 방법" name="mode" options={discountModes} value={mode} onChange={setMode} />

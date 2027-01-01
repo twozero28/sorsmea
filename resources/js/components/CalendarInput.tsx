@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { useContext } from 'react';
 import { ErrorContext } from './ToolPanel';
 import styles from './ToolPanel.module.css';
@@ -15,10 +16,11 @@ export default function CalendarInput({
     value?: string;
     onChange?: (value: string) => void;
 }) {
+    const { t } = useLocale();
     const error = useContext(ErrorContext);
     return (
         <label className={styles.field}>
-            <span className={styles.caption}>{label}</span>
+            <span className={styles.caption}>{t(label)}</span>
             <span className={styles.picker}>
                 <input
                     type="date"
@@ -34,7 +36,7 @@ export default function CalendarInput({
             </span>
             {error?.field === name && (
                 <span className={styles.error} role="alert">
-                    {error.message}
+                    {t(error.message)}
                 </span>
             )}
         </label>

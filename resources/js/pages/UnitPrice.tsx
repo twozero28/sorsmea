@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { useRef, useState } from 'react';
 import ToolPanel, { Choice, EditButton, Field } from '../components/ToolPanel';
 import styles from '../components/ToolPanel.module.css';
@@ -6,6 +7,8 @@ import { comparePrices, measures } from '../tools/calculators';
 import type { ToolProps } from '../types/tools';
 
 export default function UnitPrice({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     const [group, setGroup] = useState<keyof typeof measures>('무게');
     const [ids, setIds] = useState([1, 2]);
     const next = useRef(3);
@@ -13,6 +16,7 @@ export default function UnitPrice({ tool }: ToolProps) {
     return (
         <ToolLayout tool={tool}>
             <ToolPanel
+                usesCurrency
                 action="단가 비교하기"
                 calculate={comparePrices}
                 heading="비교 결과"
@@ -34,19 +38,24 @@ export default function UnitPrice({ tool }: ToolProps) {
                 />
                 {ids.map((id, index) => (
                     <fieldset key={id} className={styles.item}>
-                        <legend>상품 {index + 1}</legend>
+                        <legend>
+                            {t('상품')} {index + 1}
+                        </legend>
                         <input type="hidden" name="product" value={id} />
                         <div className={styles.group}>
                             <Field
                                 name={'name' + id}
                                 label="상품명(선택)"
                                 kind="text"
-                                placeholder={'상품 ' + (index + 1)}
+                                placeholder={t('상품') + ' ' + (index + 1)}
                             />
                             <Field name={'price' + id} label="한 묶음 가격(원)" kind="numeric" />
                         </div>
                         <div className={styles.group}>
-                            <Field name={'amount' + id} label={group === '수량' ? '묶음당 수량' : '한 개 ' + group} />
+                            <Field
+                                name={'amount' + id}
+                                label={group === '수량' ? '묶음당 수량' : t('한 개') + ' ' + t(group)}
+                            />
                             <Choice key={group} name={'unit' + id} label="단위" options={units} />
                         </div>
                         <div className={styles.group}>
@@ -61,10 +70,10 @@ export default function UnitPrice({ tool }: ToolProps) {
                 ))}
                 <div className={styles.controls}>
                     <EditButton isDisabled={ids.length >= 10} onPress={() => setIds([...ids, next.current++])}>
-                        상품 추가
+                        {t('상품 추가')}
                     </EditButton>
                     <EditButton isDisabled={ids.length <= 2} onPress={() => setIds(ids.slice(0, -1))}>
-                        마지막 상품 삭제
+                        {t('마지막 상품 삭제')}
                     </EditButton>
                 </div>
             </ToolPanel>

@@ -1,0 +1,260 @@
+{
+    "AK": {
+        "2026": "01-01 01-19 02-16 03-30 05-25 06-19 07-03 09-07 10-19 11-11 11-26 12-25",
+        "2027": "01-01 01-18 02-15 03-29 05-31 06-18 07-05 09-06 10-18 11-11 11-25 12-24 12-31",
+        "sources": [
+            "https://doa.alaska.gov/calendars.html",
+            "https://education.alaska.gov/State_Board/minutes/Approved%20SBOE%20Minutes%2010.9.2024.pdf#page=5"
+        ],
+        "firstJuneteenth": 2025
+    },
+    "AL": {
+        "2026": "01-01 01-19 02-16 04-27 05-25 06-01 06-19 07-03 09-07 10-12 11-11 11-26 12-25",
+        "2027": "01-01 01-18 02-15 04-26 05-31 06-07 06-18 07-05 09-06 10-11 11-11 11-25 12-24 12-31",
+        "sources": ["https://personnel.alabama.gov/state-holidays/"]
+    },
+    "AR": {
+        "sources": ["https://transform.ar.gov/wp-content/uploads/TSS-Handbook-Revised-03.13.2025.pdf#page=24"]
+    },
+    "AZ": {
+        "2026": "01-01 01-19 02-16 05-25 07-03 09-07 10-12 11-11 11-26 12-25",
+        "2027": "01-01 01-18 02-15 05-31 07-05 09-06 10-11 11-11 11-25 12-24 12-31",
+        "sources": ["https://hr.az.gov/2026-holiday-calendar", "https://hr.az.gov/2027-holiday-calendar"]
+    },
+    "CO": {
+        "2026": "01-01 01-19 02-16 05-25 06-19 07-03 09-07 10-05 11-11 11-26 12-25",
+        "sources": [
+            "https://dhr.colorado.gov/sites/dhr/files/documents/Calendar%20Year%202026%20Holiday%20Schedule.pdf#page=1"
+        ]
+    },
+    "CT": {
+        "2026": "01-01 01-19 02-12 02-16 04-03 05-25 06-19 07-03 09-07 10-12 11-11 11-26 12-25",
+        "sources": [
+            "https://portal.ct.gov/dob/administration/administration/2026-state-holidays",
+            "https://portal.ct.gov/scsb/-/media/opm/olr/notices/2023-04-juneteenth-holiday.pdf"
+        ],
+        "firstJuneteenth": 2023
+    },
+    "DC": {
+        "2026": "01-01 01-19 02-16 04-16 05-25 06-19 07-03 09-07 10-12 11-11 11-26 12-25",
+        "sources": ["https://dchr.dc.gov/vi/node/1630311"]
+    },
+    "DE": {
+        "2026": "01-01 01-19 04-03 05-25 06-19 07-03 09-07 11-03 11-11 11-26 11-27 12-25",
+        "sources": ["https://dhr.delaware.gov/holidays/2026.shtml"]
+    },
+    "FL": {
+        "sources": ["https://flsenate.gov/Laws/Statutes/2026/110.117"]
+    },
+    "GA": {
+        "2025": "01-01 01-20 04-18 05-26 06-19 07-04 09-01 10-13 11-11 11-27 11-28 12-25 12-26",
+        "2026": "01-01 01-19 04-03 05-25 06-19 07-03 09-07 10-12 11-11 11-26 11-27 12-24 12-25",
+        "2027": "01-01 01-18 03-26 05-31 06-18 07-05 09-06 10-11 11-11 11-25 11-26 12-23 12-24",
+        "sources": [
+            "https://sbwc.georgia.gov/state-holidays",
+            "https://sao.georgia.gov/document/document/2025-state-holidays-memo-080124pdf/download#page=1"
+        ]
+    },
+    "HI": {
+        "2026": "01-01 01-19 02-16 03-26 04-03 05-25 06-11 07-03 08-21 09-07 11-03 11-11 11-26 12-25",
+        "2027": "01-01 01-18 02-15 03-26 05-31 06-11 07-05 08-20 09-06 11-11 11-25 12-24 12-31",
+        "sources": ["https://dhrd.hawaii.gov/wp-content/uploads/2026/06/State-Holidays-2026-2027.pdf#page=1"]
+    },
+    "IA": {
+        "2026": "01-01 01-19 05-25 07-03 09-07 11-11 11-25 11-26 11-27 12-24 12-25",
+        "2027": "01-01 01-18 05-31 07-05 09-06 11-11 11-25 11-26 12-24 12-31",
+        "sources": ["https://das.iowa.gov/state-employees/state-accounting/centralized-payroll/state-holidays"]
+    },
+    "ID": {
+        "sources": ["https://idaho.gov/about-idaho/state-holidays/"]
+    },
+    "IL": {
+        "2026": "01-01 01-19 02-12 02-16 05-25 06-19 07-03 09-07 10-12 11-03 11-11 11-26 11-27 12-25",
+        "2027": "01-01 01-18 02-12 02-15 05-31 06-18 07-05 09-06 10-11 11-11 11-25 11-26 12-24 12-31",
+        "sources": [
+            "https://cms.illinois.gov/content/dam/soi/en/web/cms/personnel/employeeresources/documents/state-holidays.pdf#page=1"
+        ]
+    },
+    "IN": {
+        "2026": "01-01 01-19 04-03 05-05 05-25 07-03 09-07 10-12 11-03 11-11 11-26 11-27 12-24 12-25",
+        "sources": ["https://www.in.gov/spd/benefits/state-holidays/"]
+    },
+    "KS": {
+        "2026": "01-01 01-19 05-25 06-19 07-03 09-07 11-11 11-26 11-27 12-24 12-25",
+        "sources": [
+            "https://admin.ks.gov/offices/personnel-services/agency-information/holidays-for-state-of-kansas-executive-branch-employees/holidays-for-2026"
+        ]
+    },
+    "KY": {
+        "2026": "01-01 01-19 05-25 06-19 07-03 09-07 11-11 11-26 11-27 12-24 12-25 12-31",
+        "2027": "01-01 01-18 05-31 06-18 07-05 09-06 11-11 11-25 11-26 12-23 12-24 12-30 12-31",
+        "sources": [
+            "https://extranet.personnel.ky.gov/pages/Leave.aspx",
+            "https://web.sos.ky.gov/execjournalimages/2024-MISC-2024-0155-291392.pdf#page=2"
+        ],
+        "firstJuneteenth": 2024
+    },
+    "LA": {
+        "2026": "01-01 01-02 01-19 02-16 02-17 04-03 05-25 06-19 07-03 09-07 11-03 11-11 11-26 11-27 12-24 12-25 12-31",
+        "sources": ["https://www.doa.la.gov/doa/hr/state-holiday-calendar/"]
+    },
+    "MA": {
+        "sources": [
+            "https://www.mass.gov/doc/calendar-year-2026-legal-holidays-and-dates-of-observance/download#page=1"
+        ]
+    },
+    "MD": {
+        "2026": "01-01 01-19 02-16 05-25 06-19 07-03 09-07 10-12 11-03 11-11 11-26 11-27 12-25",
+        "sources": ["https://dbm.maryland.gov/employees/Pages/StateHolidays2026.aspx"]
+    },
+    "ME": {
+        "sources": ["https://www.maine.gov/bhr/state-hr-professionals/rules-policies/policy-practices-manual/Holidays"]
+    },
+    "MI": {
+        "2026": "01-01 01-19 02-16 05-25 06-19 07-03 09-07 11-03 11-11 11-26 11-27 12-24 12-25 12-31",
+        "2027": "01-01 01-18 02-15 05-31 06-18 07-05 09-06 11-11 11-25 11-26 12-23 12-24 12-30 12-31",
+        "sources": ["https://www.michigan.gov/government/state-holidays"]
+    },
+    "MN": {
+        "2026": "01-01 01-19 02-16 05-25 06-19 07-03 09-07 11-11 11-26 11-27 12-25",
+        "2027": "01-01 01-18 02-15 05-31 06-18 07-05 09-06 11-11 11-25 11-26 12-24 12-31",
+        "sources": [
+            "https://ui.mn.gov/employers/employer-account/news-updates/legal-holiday.jsp",
+            "https://www.house.mn.gov/newlaws/consolidated/2023"
+        ],
+        "firstJuneteenth": 2023
+    },
+    "MO": {
+        "2027": "01-01 01-18 02-12 02-15 05-07 05-31 06-18 07-05 09-06 10-11 11-11 11-25 12-24 12-31",
+        "sources": ["https://oa.mo.gov/commissioner/state-holidays"]
+    },
+    "MS": {
+        "sources": ["https://www.sos.ms.gov/adminsearch/ACCode/00000196c.pdf#page=10"]
+    },
+    "MT": {
+        "sources": [
+            "https://eld.mt.gov/_docs/shrd/Policies/Holiday_Policy.pdf#page=1",
+            "https://archive.legmt.gov/content/Sessions/69th/Contractor_index/CH0561.pdf#page=1"
+        ]
+    },
+    "NC": {
+        "2026": "01-01 01-19 04-03 05-25 07-03 09-07 11-11 11-26 11-27 12-24 12-25 12-28",
+        "2027": "01-01 01-18 03-26 05-31 07-05 09-06 11-11 11-25 11-26 12-23 12-24 12-27",
+        "sources": ["https://oshr.nc.gov/state-employee-resources/benefits/leave/holidays"]
+    },
+    "ND": {
+        "sources": ["https://www.insurance.nd.gov/about-us/contact-us"]
+    },
+    "NE": {
+        "sources": ["https://das.nebraska.gov/personnel/holiday.html"]
+    },
+    "NH": {
+        "sources": ["https://gc.nh.gov/rsa/html/XXV/288/288-mrg.htm"]
+    },
+    "NJ": {
+        "2025": "01-01 01-20 02-17 04-18 05-26 06-20 07-04 09-01 10-13 11-04 11-11 11-27 12-25",
+        "2026": "01-01 01-19 02-16 04-03 05-25 06-19 07-03 09-07 10-12 11-03 11-11 11-26 12-25",
+        "2027": "01-01 01-18 02-15 03-26 05-31 06-18 07-05 09-06 10-11 11-02 11-11 11-25 12-24 12-31",
+        "sources": [
+            "https://nj.gov/nj/about/facts/holidays.shtml",
+            "https://pub.njleg.state.nj.us/Bills/2020/S0500/19_S1.PDF#page=1"
+        ]
+    },
+    "NM": {
+        "2026": "01-01 01-19 05-25 06-19 07-03 09-07 10-12 11-11 11-26 11-27 12-25",
+        "sources": [
+            "https://www.spo.state.nm.us/wp-content/uploads/15.-General-Memorandum-2025-015-2026-Paid-Holiday-Schedule.pdf#page=1"
+        ]
+    },
+    "NV": {
+        "sources": [
+            "https://www.hr.nv.gov/siteassets/about/State_Holidays.pdf#page=1",
+            "https://www.gov.nv.gov/proclamations/juneteenth-independence-day-in-nevada/"
+        ],
+        "firstJuneteenth": 2023
+    },
+    "NY": {
+        "2026": "01-01 01-19 02-12 02-16 05-25 06-19 09-07 10-12 11-03 11-11 11-26 12-25",
+        "sources": ["https://www.cs.ny.gov/attendance_leave/2026_legal_holidays.cfm"]
+    },
+    "OH": {
+        "sources": ["https://codes.ohio.gov/ohio-revised-code/section-1.14"]
+    },
+    "OK": {
+        "2026": "01-01 01-19 02-16 05-25 07-03 09-07 11-11 11-26 11-27 12-24 12-25",
+        "sources": ["https://conservation.ok.gov/wp-content/uploads/2025/08/2026-Holidays.pdf#page=1"]
+    },
+    "OR": {
+        "2026": "01-01 01-19 02-16 05-25 06-19 07-03 09-07 11-11 11-26 11-27 12-25",
+        "sources": ["https://www.oregon.gov/das/HR/Documents/2026%20Holiday%20Memo.pdf#page=1"]
+    },
+    "PA": {
+        "2026": "01-01 01-19 02-16 05-25 06-19 07-03 09-07 10-12 11-11 11-26 11-27 12-25",
+        "2027": "01-01 01-18 02-15 05-31 06-18 07-05 09-06 10-11 11-11 11-25 11-26 12-24 12-31",
+        "sources": [
+            "https://www.pa.gov/content/dam/copapwp-pagov/en/oa/documents/policies/ac/25-13.pdf#page=1",
+            "https://www.pa.gov/content/dam/copapwp-pagov/en/oa/documents/policies/ac/26-14.pdf#page=1"
+        ]
+    },
+    "RI": {
+        "2026": "01-01 01-19 05-25 06-19 07-06 08-10 09-07 10-12 11-03 11-11 11-26 12-25",
+        "2027": "01-01 01-18 05-31 06-21 08-09 09-06 10-11 11-11 11-25 12-27",
+        "sources": [
+            "https://hr.ri.gov/documents/Calendars/HR%20Calendar%202026.pdf#page=1",
+            "https://www.courts.ri.gov/Public-Resources/Documents/StateHolidays2.pdf#page=1",
+            "https://dlt.ri.gov/regulation-and-safety/labor-standards/legal-holidays"
+        ],
+        "firstJuneteenth": 2024
+    },
+    "SC": {
+        "2026": "01-01 01-19 02-16 05-11 05-25 07-03 09-07 11-11 11-26 11-27 12-24 12-25 12-28",
+        "2027": "01-01 01-18 02-15 05-10 05-31 07-05 09-06 11-11 11-25 11-26 12-24 12-27 12-28",
+        "sources": ["https://www.admin.sc.gov/services/state-human-resources/benefits-and-leave/holiday-leave"]
+    },
+    "SD": {
+        "sources": ["https://dlr.sd.gov/holiday_closures.aspx"]
+    },
+    "TN": {
+        "2026": "01-01 01-02 01-19 02-16 04-03 05-25 06-19 07-03 09-07 11-11 11-26 11-27 12-24 12-25 12-31",
+        "sources": ["https://www.tn.gov/about-tn/state-holidays.html"]
+    },
+    "TX": {
+        "2026": "01-01 01-19 02-16 05-25 09-07 11-11 11-26 11-27 12-24 12-25",
+        "sources": [
+            "https://comptroller.texas.gov/about/holidays-fy26.php",
+            "https://comptroller.texas.gov/about/holidays.php",
+            "https://hr.sao.texas.gov/Holidays"
+        ]
+    },
+    "UT": {
+        "sources": [
+            "https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1_1800010118000101.pdf#page=2",
+            "https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1-P3_1800010118000101.pdf#page=2"
+        ]
+    },
+    "VA": {
+        "sources": ["https://dhrm.virginia.gov/stateemployeeresources/holiday-schedule-and-observances"]
+    },
+    "VT": {
+        "2027": "01-01 01-18 02-15 03-02 05-31 06-18 07-05 09-06 10-11 11-11 11-25 12-24 12-31",
+        "sources": [
+            "https://humanresources.vermont.gov/benefits-wellness/holiday-schedule",
+            "https://legislature.vermont.gov/statutes/section/01/007/00371"
+        ]
+    },
+    "WA": {
+        "2026": "01-01 01-19 02-16 05-25 06-19 07-03 09-07 11-11 11-26 11-27 12-25",
+        "2027": "01-01 01-18 02-15 05-31 06-18 07-05 09-06 11-11 11-25 11-26 12-24 12-31",
+        "sources": ["https://dor.wa.gov/contact/state-holiday-schedule", "https://wsp.wa.gov/event/juneteenth-2/"],
+        "firstJuneteenth": 2022
+    },
+    "WI": {
+        "sources": ["https://dpm.wi.gov/Pages/Employees/BnLeave.aspx"]
+    },
+    "WV": {
+        "sources": ["https://personnel.wv.gov/employee-benefits", "https://sos.wv.gov/media/467/download#page=2"]
+    },
+    "WY": {
+        "sources": ["https://ai.wyo.gov/about-us/state-holidays-and-office-closures"]
+    }
+}

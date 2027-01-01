@@ -1,5 +1,6 @@
+import { useLocale } from '../i18n/useLocale';
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Layers, Pause, Play, Shuffle, Volume2 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button, ToggleButton } from 'react-aria-components';
 import { beats, course, guide, items, label, type Lesson } from './catalog';
 import { answer, shuffled, score, switchToReading, type Session } from './practice';
@@ -12,21 +13,28 @@ interface SoundProps {
 }
 
 function Sound({ glyph, voice, silent }: SoundProps & { glyph: string }) {
+    const { t } = useLocale();
+
     return silent ? null : (
         <Button aria-label={glyph + ' 발음 듣기'} onPress={() => void voice.play(glyph)}>
             <Volume2 />
-            발음 듣기
+            {t('발음 듣기')}
         </Button>
     );
 }
 
 function Rhythm({ glyph }: { glyph: string }) {
+    const { t } = useLocale();
+
     const [pick, setPick] = useState<number>();
     const target = beats[glyph];
     const stop = items[glyph].stage === '촉음';
     return (
         <div>
-            <p>{stop ? '한 박자 멈추는 곳' : '앞 소리를 길게 늘이는 곳'}을 눌러 보세요.</p>
+            <p>
+                {stop ? t('한 박자 멈추는 곳') : t('앞 소리를 길게 늘이는 곳')}
+                {t('을 눌러 보세요.')}
+            </p>
             <div className={s.options}>
                 {Array.from(glyph, (c, i) => (
                     <Button
@@ -56,10 +64,12 @@ interface StudyProps extends SoundProps {
 }
 
 export function Study({ session, voice, silent, update, flash }: StudyProps) {
+    const { t, lang } = useLocale();
+
     const { steps, index } = session;
     const step = steps[index];
     const item = items[step.key];
-    const [ko, setKo] = useState(true);
+    const [ko, setKo] = useState(lang === 'ko');
     const [roman, setRoman] = useState(true);
     const compare = step.kind === 'compare';
     const [shown, setShown] = useState(-1);
@@ -68,7 +78,7 @@ export function Study({ session, voice, silent, update, flash }: StudyProps) {
     const last = index === steps.length - 1;
     const lesson = course(item.script).find((l) => l.id === session.lesson);
     const heading = useRef<HTMLHeadingElement>(null);
-    useEffect(() => {
+    useLayoutEffect(() => {
         heading.current?.focus({ preventScroll: true });
         heading.current?.scrollIntoView({ block: 'nearest' });
     }, [index]);
@@ -79,15 +89,15 @@ export function Study({ session, voice, silent, update, flash }: StudyProps) {
     return (
         <section className={s.study}>
             <h2 ref={heading} tabIndex={-1}>
-                {lesson ? lesson.script + ' · ' + lesson.title : '자유 학습'}{' '}
+                {lesson ? t(lesson.script) + ' · ' + t(lesson.title) : t('자유 학습')}{' '}
                 <small>
                     {step.kind === 'quiz'
                         ? step.extra
-                            ? '재도전'
-                            : '문제 ' + number + ' / ' + total
+                            ? t('재도전')
+                            : t('문제') + ' ' + number + ' / ' + total
                         : compare
-                          ? '스스로 확인'
-                          : '새 글자 ' + step.range.length + ' / ' + session.keys.length}
+                          ? t('스스로 확인')
+                          : t('새 글자') + ' ' + step.range.length + ' / ' + session.keys.length}
                 </small>
             </h2>
             <div className={s.track}>
@@ -110,7 +120,7 @@ export function Study({ session, voice, silent, update, flash }: StudyProps) {
                             {item.glyph}
                         </div>
                         {compare && shown !== index ? (
-                            <Button onPress={() => setShown(index)}>읽기 확인</Button>
+                            <Button onPress={() => setShown(index)}>{t('읽기 확인')}</Button>
                         ) : (
                             <>
                                 <div className={s.reading}>
@@ -123,26 +133,30 @@ export function Study({ session, voice, silent, update, flash }: StudyProps) {
                         {!compare && (
                             <div className={s.options}>
                                 <ToggleButton isSelected={ko} onChange={setKo}>
-                                    한글 힌트
+                                    {t('한글 힌트')}
                                 </ToggleButton>
                                 <ToggleButton isSelected={roman} onChange={setRoman}>
-                                    로마자
+                                    {t('로마자')}
                                 </ToggleButton>
                             </div>
                         )}
                     </div>
                     <p className={s.tip}>
                         {item.stage === '기본 문자' && !['を', 'ん', 'ヲ', 'ン'].includes(item.glyph)
-                            ? '발음을 듣고 따라 읽어 보세요. 익숙해지면 힌트를 끄고 읽어 보세요.'
-                            : guide[item.stage]}
+                            ? t('발음을 듣고 따라 읽어 보세요. 익숙해지면 힌트를 끄고 읽어 보세요.')
+                            : t(guide[item.stage])}
                     </p>
                     <div className={s.buttons}>
                         <Button onPress={() => flash(step.range)}>
                             <Layers />
-                            깜빡이
+                            {t('깜빡이')}
                         </Button>
                         <Button className={s.primary} onPress={next}>
-                            {last ? '결과 보기' : steps[index + 1].kind === 'learn' ? '다음 글자' : '퀴즈 시작'}
+                            {last
+                                ? t('결과 보기')
+                                : steps[index + 1].kind === 'learn'
+                                  ? t('다음 글자')
+                                  : t('퀴즈 시작')}
                             <ArrowRight />
                         </Button>
                     </div>
@@ -157,6 +171,8 @@ interface QuestionProps extends Omit<StudyProps, 'flash'> {
     last: boolean;
 }
 function Question({ session, voice, silent, update, next, last }: QuestionProps) {
+    const { t } = useLocale();
+
     const step = session.steps[session.index];
     const { key, mode, choices, answer: chosen } = step;
     const [heard, setHeard] = useState(false);
@@ -165,7 +181,7 @@ function Question({ session, voice, silent, update, next, last }: QuestionProps)
     const listening = mode === '듣기';
     const answered = chosen !== undefined;
     const button = useRef<HTMLButtonElement>(null);
-    useEffect(() => {
+    useLayoutEffect(() => {
         if (answered) button.current?.focus();
     }, [answered]);
     function listen() {
@@ -194,15 +210,15 @@ function Question({ session, voice, silent, update, next, last }: QuestionProps)
             <div className={s.center}>
                 <p>
                     {listening
-                        ? '발음을 듣고 글자를 고르세요.'
+                        ? t('발음을 듣고 글자를 고르세요.')
                         : mode === '읽기'
-                          ? '어떻게 읽을까요?'
-                          : '어떤 글자일까요?'}
+                          ? t('어떻게 읽을까요?')
+                          : t('어떤 글자일까요?')}
                 </p>
                 {listening ? (
                     <Button onPress={listen} isDisabled={playing || answered}>
                         <Volume2 />
-                        {heard ? '다시 듣기' : '문제 듣기'}
+                        {heard ? t('다시 듣기') : t('문제 듣기')}
                     </Button>
                 ) : mode === '읽기' ? (
                     <div className={s.glyph} data-long={key.length > 2 || undefined} lang="ja">
@@ -212,7 +228,7 @@ function Question({ session, voice, silent, update, next, last }: QuestionProps)
                     <div className={s.reading}>{label(key)}</div>
                 )}
                 {listening && broken && (
-                    <Button onPress={() => update(switchToReading(session, true))}>문자 연습으로 전환</Button>
+                    <Button onPress={() => update(switchToReading(session, true))}>{t('문자 연습으로 전환')}</Button>
                 )}
             </div>
             <div className={s.choices}>
@@ -223,28 +239,28 @@ function Question({ session, voice, silent, update, next, last }: QuestionProps)
                         onPress={() => respond(k)}
                         className={answered && k === key ? s.right : k === chosen ? s.wrong : undefined}
                     >
-                        {answered && k === key && <Check aria-label="정답" />}
+                        {answered && k === key && <Check aria-label={t('정답')} />}
                         {mode === '읽기' ? label(k) : <span lang="ja">{k}</span>}
                     </Button>
                 ))}
             </div>
             {!answered ? (
                 <Button className={s.skip} isDisabled={listening && !heard} onPress={() => respond('')}>
-                    모르겠어요
+                    {t('모르겠어요')}
                 </Button>
             ) : (
                 <div className={s.feedback}>
-                    <strong role="status">{chosen === key ? '정답이에요!' : '다시 확인해 보세요.'}</strong>
+                    <strong role="status">{chosen === key ? t('정답이에요!') : t('다시 확인해 보세요.')}</strong>
                     {[key, ...(chosen && chosen !== key ? [chosen] : [])].map((k) => (
                         <div key={k} className={s.pairs}>
-                            <b>{k === key ? '정답' : '내 선택'}</b>
+                            <b>{k === key ? t('정답') : t('내 선택')}</b>
                             <span lang="ja">{k}</span>
                             {label(k)}
                             <Sound glyph={k} silent={silent} voice={voice} />
                         </div>
                     ))}
                     <Button ref={button} className={s.primary} onPress={next}>
-                        {last ? '결과 보기' : '계속하기'} <ArrowRight />
+                        {last ? t('결과 보기') : t('계속하기')} <ArrowRight />
                     </Button>
                 </div>
             )}
@@ -260,48 +276,52 @@ interface ResultProps {
     exit: () => void;
 }
 export function Result({ session, begin, continueQuiz, review, exit }: ResultProps) {
+    const { t } = useLocale();
+
     const { correct, total, missed, recovered } = score(session);
     const rows = course(items[session.keys[0]].script);
     const index = rows.findIndex((l) => l.id === session.lesson);
     const lesson = rows[index];
     const next = lesson && rows[index + 1];
     const heading = useRef<HTMLHeadingElement>(null);
-    useEffect(() => heading.current?.focus(), []);
+    useLayoutEffect(() => heading.current?.focus(), []);
     return (
         <section className={s.study}>
             <h2 tabIndex={-1} ref={heading}>
-                {lesson ? lesson.title : '자유 학습'} 결과
+                {lesson ? t(lesson.title) : t('자유 학습')} {t('결과')}
             </h2>
             <div className={s.center}>
-                <strong className={s.reading}>{total ? '정답 ' + correct + ' / ' + total : '카드 확인 완료'}</strong>
+                <strong className={s.reading}>{total ? '정답 ' + correct + ' / ' + total : t('카드 확인 완료')}</strong>
                 {!!recovered.length && (
                     <p>
-                        다시 맞힌 글자　<span lang="ja">{recovered.join(' · ')}</span>
+                        {t('다시 맞힌 글자')}　<span lang="ja">{recovered.join(' · ')}</span>
                     </p>
                 )}
                 {!!missed.length && (
                     <p>
-                        복습할 글자　<span lang="ja">{missed.join(' · ')}</span>
+                        {t('복습할 글자')}　<span lang="ja">{missed.join(' · ')}</span>
                     </p>
                 )}
             </div>
             <div className={s.buttons}>
-                {!!missed.length && <Button onPress={() => review(missed)}>틀린 글자 복습</Button>}
-                <Button onPress={() => (lesson ? begin(lesson) : continueQuiz('repeat'))}>다시 하기</Button>
+                {!!missed.length && <Button onPress={() => review(missed)}>{t('틀린 글자 복습')}</Button>}
+                <Button onPress={() => (lesson ? begin(lesson) : continueQuiz('repeat'))}>{t('다시 하기')}</Button>
                 {next && (
                     <Button className={s.primary} onPress={() => begin(next)}>
-                        다음 · {next.title}
+                        {t('다음 ·')} {t(next.title)}
                         <ArrowRight />
                     </Button>
                 )}
                 {!!session.rest.length && (
                     <Button className={s.primary} onPress={() => continueQuiz('next')}>
-                        다음 {Math.min(10, session.rest.length)}개<ArrowRight />
+                        {t('다음')} {Math.min(10, session.rest.length)}
+                        {t('개')}
+                        <ArrowRight />
                     </Button>
                 )}
                 {!next && !session.rest.length && (
                     <Button className={s.primary} onPress={exit}>
-                        학습 홈으로
+                        {t('학습 홈으로')}
                     </Button>
                 )}
             </div>
@@ -310,6 +330,8 @@ export function Result({ session, begin, continueQuiz, review, exit }: ResultPro
 }
 
 export function Flash({ keys, voice, silent, exit }: SoundProps & { keys: string[]; exit: () => void }) {
+    const { t } = useLocale();
+
     const [deck, setDeck] = useState(keys);
     const [index, setIndex] = useState(0);
     const [revealed, setRevealed] = useState(false);
@@ -351,7 +373,7 @@ export function Flash({ keys, voice, silent, exit }: SoundProps & { keys: string
     return (
         <section className={s.study}>
             <h2>
-                깜빡이{' '}
+                {t('깜빡이')}{' '}
                 <small>
                     {index + 1} / {deck.length}
                 </small>
@@ -360,12 +382,16 @@ export function Flash({ keys, voice, silent, exit }: SoundProps & { keys: string
                 <div lang="ja" className={s.glyph} data-long={key.length > 2 || undefined}>
                     {key}
                 </div>
-                {revealed ? <div className={s.reading}>{label(key)}</div> : <Button onPress={reveal}>읽기 확인</Button>}
+                {revealed ? (
+                    <div className={s.reading}>{label(key)}</div>
+                ) : (
+                    <Button onPress={reveal}>{t('읽기 확인')}</Button>
+                )}
             </div>
             <div className={s.transport}>
                 <Button onPress={() => move(-1)}>
                     <ChevronLeft />
-                    이전
+                    {t('이전')}
                 </Button>
                 <Button
                     className={s.primary}
@@ -377,27 +403,28 @@ export function Flash({ keys, voice, silent, exit }: SoundProps & { keys: string
                     {running ? (
                         <>
                             <Pause />
-                            일시 정지
+                            {t('일시 정지')}
                         </>
                     ) : (
                         <>
                             <Play />
-                            자동 재생
+                            {t('자동 재생')}
                         </>
                     )}
                 </Button>
                 <Button onPress={() => move(1)}>
-                    다음
+                    {t('다음')}
                     <ChevronRight />
                 </Button>
             </div>
             <div className={s.options}>
                 <label>
-                    대기 시간{' '}
+                    {t('대기 시간')}{' '}
                     <select value={seconds} onChange={(e) => setSeconds(Number(e.target.value))}>
                         {[1, 2, 3, 5].map((n) => (
                             <option key={n} value={n}>
-                                {n}초
+                                {n}
+                                {t('초')}
                             </option>
                         ))}
                     </select>
@@ -411,7 +438,7 @@ export function Flash({ keys, voice, silent, exit }: SoundProps & { keys: string
                     }}
                 >
                     <Shuffle />
-                    섞기
+                    {t('섞기')}
                 </Button>
                 {!silent && (
                     <ToggleButton
@@ -421,10 +448,10 @@ export function Flash({ keys, voice, silent, exit }: SoundProps & { keys: string
                             setMute(v);
                         }}
                     >
-                        음소거
+                        {t('음소거')}
                     </ToggleButton>
                 )}
-                <Button onPress={exit}>깜빡이 종료</Button>
+                <Button onPress={exit}>{t('깜빡이 종료')}</Button>
             </div>
         </section>
     );

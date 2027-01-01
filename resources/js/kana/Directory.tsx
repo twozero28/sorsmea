@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { ArrowRight, BookOpen, Check, ChevronRight, Headphones, Layers, ListChecks, Volume2 } from 'lucide-react';
 import { useState } from 'react';
 import { Button, ToggleButton } from 'react-aria-components';
@@ -16,6 +17,8 @@ interface Actions {
 }
 
 export function Home({ progress, begin, resume, open, review }: Actions & { review: (keys: string[]) => void }) {
+    const { t } = useLocale();
+
     const pending = progress.resume;
     const current = pending && course(items[pending.keys[0]].script).find((l) => l.id === pending.lesson);
     const missed = progress.misses;
@@ -24,14 +27,14 @@ export function Home({ progress, begin, resume, open, review }: Actions & { revi
             {current && (
                 <div className={s.resume}>
                     <strong>
-                        {current.script} · {current.title}
+                        {t(current.script)} · {t(current.title)}
                     </strong>
                     <Button className={s.primary} onPress={resume}>
-                        이어서 학습하기 <ArrowRight />
+                        {t('이어서 학습하기')} <ArrowRight />
                     </Button>
                 </div>
             )}
-            <h2>어떤 문자를 배울까요?</h2>
+            <h2>{t('어떤 문자를 배울까요?')}</h2>
             <div className={s.courses}>
                 {scripts.map((script) => {
                     const rows = course(script);
@@ -46,8 +49,10 @@ export function Home({ progress, begin, resume, open, review }: Actions & { revi
                                     {basic[0]}
                                 </span>
                                 <div>
-                                    <h3>{script}</h3>
-                                    <p>기본 문자 {count} / 46자 익힘</p>
+                                    <h3>{t(script)}</h3>
+                                    <p>
+                                        {t('기본 문자')} {count} {t('/ 46자 익힘')}
+                                    </p>
                                 </div>
                             </div>
                             <div className={s.track}>
@@ -57,28 +62,33 @@ export function Home({ progress, begin, resume, open, review }: Actions & { revi
                                 <Button
                                     className={s.primary}
                                     onPress={() => (continuing ? resume() : begin(next))}
-                                    aria-label={script + (continuing ? ' 이어하기' : ' ' + next.title + ' 시작')}
+                                    aria-label={
+                                        t(script) + ' ' + (continuing ? t('이어하기') : t(next.title) + ' ' + t('시작'))
+                                    }
                                 >
-                                    {continuing ? '이어하기' : next.title + ' 시작'} <ArrowRight />
+                                    {continuing ? t('이어하기') : t(next.title) + ' ' + t('시작')} <ArrowRight />
                                 </Button>
-                                <Button onPress={() => open(script, false)} aria-label={script + ' 전체 과정'}>
-                                    전체 과정
+                                <Button
+                                    onPress={() => open(script, false)}
+                                    aria-label={t(script) + ' ' + t('전체 과정')}
+                                >
+                                    {t('전체 과정')}
                                 </Button>
                             </div>
                         </section>
                     );
                 })}
             </div>
-            <h2>자유 학습</h2>
+            <h2>{t('자유 학습')}</h2>
             <div className={s.launch}>
                 <Button onPress={() => open('히라가나', true)}>
                     <BookOpen />
-                    문자표 · 깜빡이
+                    {t('문자표 · 깜빡이')}
                     <ChevronRight />
                 </Button>
                 <Button onPress={() => open('가타카나', true, pairs[0])}>
                     <Layers />
-                    헷갈리는 글자
+                    {t('헷갈리는 글자')}
                     <ChevronRight />
                 </Button>
                 <Button
@@ -93,14 +103,17 @@ export function Home({ progress, begin, resume, open, review }: Actions & { revi
                     }
                 >
                     <ListChecks />
-                    실력 확인
+                    {t('실력 확인')}
                     <ChevronRight />
                 </Button>
             </div>
             {missed.length > 0 && (
                 <div className={s.resume}>
-                    <strong>복습할 글자 · {missed.length}개</strong>
-                    <Button onPress={() => review(missed)}>오답 복습하기</Button>
+                    <strong>
+                        {t('복습할 글자 ·')} {missed.length}
+                        {t('개')}
+                    </strong>
+                    <Button onPress={() => review(missed)}>{t('오답 복습하기')}</Button>
                 </div>
             )}
         </>
@@ -127,6 +140,8 @@ export function Directory({
     practice,
     flash,
 }: BrowseProps) {
+    const { t } = useLocale();
+
     const [stage, setStage] = useState<Stage>(initial.length ? items[initial[0]].stage : '기본 문자');
     const [selection, setSelection] = useState(initial);
     const preview = selection[selection.length - 1];
@@ -146,11 +161,11 @@ export function Directory({
     }
     return (
         <>
-            <h2>{free ? '자유 학습' : '전체 과정'}</h2>
+            <h2>{free ? t('자유 학습') : t('전체 과정')}</h2>
             <div className={s.buttons}>
                 {scripts.map((name) => (
                     <ToggleButton
-                        key={name}
+                        key={t(name)}
                         isSelected={script === name}
                         onPress={() => {
                             setStage('기본 문자');
@@ -158,16 +173,16 @@ export function Directory({
                             open(name, free);
                         }}
                     >
-                        {name}
+                        {t(name)}
                     </ToggleButton>
                 ))}
                 <Button onPress={() => open(script, !free, initial)}>
-                    {free ? '과정으로' : '자유 학습으로'} <ArrowRight />
+                    {free ? t('과정으로') : t('자유 학습으로')} <ArrowRight />
                 </Button>
             </div>
             {free && (
                 <div className={s.pairs}>
-                    <strong>헷갈리는 글자</strong>
+                    <strong>{t('헷갈리는 글자')}</strong>
                     {pairs.map((pair) => (
                         <ToggleButton
                             key={pair[0]}
@@ -184,31 +199,31 @@ export function Directory({
                     .filter((name) => rows.some((l) => l.stage === name))
                     .map((name) => (
                         <ToggleButton
-                            key={name}
+                            key={t(name)}
                             isSelected={stage === name}
                             onPress={() => {
                                 setStage(name);
                                 setSelection([]);
                             }}
                         >
-                            {name}
+                            {t(name)}
                         </ToggleButton>
                     ))}
             </div>
             <p className={s.tip}>
                 {free && stage === '기본 문자'
-                    ? '행을 고르거나 글자를 하나씩 선택하세요. 여러 행을 함께 연습할 수 있어요.'
-                    : guide[stage]}
+                    ? t('행을 고르거나 글자를 하나씩 선택하세요. 여러 행을 함께 연습할 수 있어요.')
+                    : t(guide[stage])}
             </p>
             {free && (
                 <div className={s.pairs}>
                     <Button onPress={() => toggle(keys)}>
-                        {selection.length === keys.length ? '전체 해제' : '전체 선택'}
+                        {selection.length === keys.length ? t('전체 해제') : t('전체 선택')}
                     </Button>
                     <span>
                         {selection.length === 1
-                            ? '글자를 하나 더 고르면 퀴즈를 풀 수 있어요.'
-                            : '행이나 글자를 골라 보세요.'}
+                            ? t('글자를 하나 더 고르면 퀴즈를 풀 수 있어요.')
+                            : t('행이나 글자를 골라 보세요.')}
                     </span>
                 </div>
             )}
@@ -219,10 +234,10 @@ export function Directory({
                             isSelected={row.keys.every((k) => selection.includes(k))}
                             onPress={() => toggle(row.keys)}
                         >
-                            {row.title}
+                            {t(row.title)}
                         </ToggleButton>
                     ) : (
-                        <strong>{row.title}</strong>
+                        <strong>{t(row.title)}</strong>
                     )}
                     <div className={s.letters}>
                         {row.keys.map((key) => {
@@ -250,7 +265,7 @@ export function Directory({
                             onPress={() => begin(row)}
                             aria-label={row.title + (progress.done.includes(row.id) ? ' 다시 배우기' : ' 배우기')}
                         >
-                            {progress.done.includes(row.id) ? '다시 배우기' : '배우기'} <ChevronRight />
+                            {progress.done.includes(row.id) ? t('다시 배우기') : t('배우기')} <ChevronRight />
                         </Button>
                     )}
                 </div>
@@ -258,19 +273,22 @@ export function Directory({
             {free && (
                 <div className={s.tray} data-active={selection.length > 0 || undefined}>
                     <div className={s.buttons}>
-                        <strong aria-live="polite">{selection.length}개 선택</strong>
+                        <strong aria-live="polite">
+                            {selection.length}
+                            {t('개 선택')}
+                        </strong>
                         <Button isDisabled={!selection.length} onPress={() => flash(selection)}>
                             <Layers />
-                            깜빡이
+                            {t('깜빡이')}
                         </Button>
                         {!silent && (
                             <Button isDisabled={!preview} onPress={() => void voice.play(preview)}>
                                 <Volume2 />
-                                {preview && <span lang="ja">{preview}</span>} 듣기
+                                {preview && <span lang="ja">{preview}</span>} {t('듣기')}
                             </Button>
                         )}
                         <label>
-                            유형{' '}
+                            {t('유형')}{' '}
                             <select
                                 value={silent && direction === '듣기' ? '읽기' : direction}
                                 onChange={(e) => setDirection(e.target.value as Direction)}
@@ -286,7 +304,7 @@ export function Directory({
                             onPress={() => practice(selection, silent && direction === '듣기' ? '읽기' : direction)}
                         >
                             {direction === '듣기' && !silent ? <Headphones /> : <ListChecks />}
-                            {selection.length === 1 ? '카드 확인' : '퀴즈 시작'}
+                            {selection.length === 1 ? t('카드 확인') : t('퀴즈 시작')}
                         </Button>
                     </div>
                 </div>

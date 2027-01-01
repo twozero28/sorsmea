@@ -1,3 +1,6 @@
+import Region from '../regions/Region';
+import { useLocale } from '../i18n/useLocale';
+import { localized, type Language } from '../i18n/languages';
 import { Link, router } from '@inertiajs/react';
 import { ArrowLeft, ArrowUp, Bookmark, Sunrise } from 'lucide-react';
 import { useEffect, type FocusEvent, type ReactNode } from 'react';
@@ -18,9 +21,14 @@ interface Props extends ToolProps {
     children: ReactNode;
 }
 
-function returnToList() {
-    // 목록에서 열었던 도구만 그 방문 기록으로 돌아간다. 직접 접속한 경우에는 홈으로 이동한다.
+function returnToList(lang: Language) {
     if (!router.restore<boolean>('fromDirectory')) return;
+    // 목록의 필터와 위치를 복원한 뒤 도구에서 선택한 언어만 바꾼다.
+    const stop = router.on('navigate', ({ detail: { page } }) => {
+        stop();
+        if (page.component !== 'Welcome' || page.props.locale === lang) return;
+        router.get(localized(page.url, lang), {}, { replace: true, preserveState: true, preserveScroll: true });
+    });
     window.history.back();
     return false;
 }
@@ -36,20 +44,22 @@ function preserveActionFocus({ currentTarget, relatedTarget }: FocusEvent<Elemen
 }
 
 export default function ToolLayout({ tool, dateLabel, description, children }: Props) {
+    const { t, path, lang } = useLocale();
+
     const { saved, toggle, volatile } = useBookmarks();
     useEffect(() => rememberTool(tool.slug), [tool.slug]);
     const bookmarked = saved.includes(tool.slug);
     const back = (
         <Link
-            href="/"
-            onBefore={returnToList}
+            href={path('/')}
+            onBefore={() => returnToList(lang)}
             data-tool-action="back"
             onBlur={preserveActionFocus}
-            aria-label="목록으로"
-            title="목록으로"
+            aria-label={t('목록으로')}
+            title={t('목록으로')}
         >
             <ArrowLeft aria-hidden />
-            <span>목록으로</span>
+            <span>{t('목록으로')}</span>
         </Link>
     );
     const action = bookmarked ? '보관 중' : '보관함에 저장';
@@ -59,10 +69,10 @@ export default function ToolLayout({ tool, dateLabel, description, children }: P
             onChange={() => toggle(tool.slug)}
             data-tool-action="bookmark"
             onBlur={preserveActionFocus}
-            aria-label={action}
+            aria-label={t(action)}
         >
             <Bookmark aria-hidden fill={bookmarked ? 'currentColor' : 'none'} />
-            <span>{action}</span>
+            <span>{t(action)}</span>
         </ToggleButton>
     );
     return (
@@ -71,24 +81,26 @@ export default function ToolLayout({ tool, dateLabel, description, children }: P
                 <div className={styles.intro}>
                     <div className={styles.category}>
                         <Sunrise aria-hidden />
-                        {tool.category}
+                        {t(tool.category)}
                     </div>
                     <h1>{tool.name}</h1>
-                    <p>{description ?? tool.description}</p>
+                    <p>{description ? t(description) : tool.description}</p>
                 </div>
                 <img src={tool.slug === 'date-calculator' ? valley : pictures[tool.category]} alt="" />
             </div>
             <div className={styles.bar}>
                 {back}
-                {dateLabel && <span>{dateLabel}</span>}
+                {dateLabel && <span>{t(dateLabel)}</span>}
                 {bookmark}
             </div>
-            {volatile && <p role="status">이 기기에 저장할 수 없어 새로고침하기 전까지만 보관해요.</p>}
+            {volatile && <p role="status">{t('이 기기에 저장할 수 없어 새로고침하기 전까지만 보관해요.')}</p>}
+            {['date-calculator', 'age-calculator', 'd-day'].includes(tool.slug) && <Region date />}
+            {['split-bill', 'discount-calculator', 'unit-price'].includes(tool.slug) && <Region date={false} />}
             {children}
             <footer className={styles.footer}>
                 <span>Sorsmea · {tool.name}</span>
                 <a href="#page-top" onClick={jumpToSection}>
-                    맨 위로 <ArrowUp aria-hidden />
+                    {t('맨 위로')} <ArrowUp aria-hidden />
                 </a>
             </footer>
         </SiteLayout>

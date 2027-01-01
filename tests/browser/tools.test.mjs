@@ -237,7 +237,10 @@ void test('날짜 일부를 지우고 화면을 좁혀도 이전 값으로 계�
     await page.setViewportSize({ width: 1280, height: 800 });
     const end = page.getByRole('group', { name: '종료일', exact: true });
     const day = end.getByRole('spinbutton').last();
-    await day.press('Backspace');
+    // 일자가 두 자리면 첫 삭제 후에도 유효한 한 자리가 남는다.
+    const digits = (await day.innerText()).trim().length;
+    for (let i = 0; i < digits; i++) await day.press('Backspace');
+    await day.locator('xpath=self::*[@data-placeholder]').waitFor();
     await page.getByText(/계산하기를 눌러 주세요/).waitFor();
 
     await page.setViewportSize({ width: 390, height: 800 });
@@ -318,4 +321,76 @@ void test('직접 연 도구의 목록 링크는 홈으로 이동한다', async 
     await link(page, '목록으로').click();
     await page.waitForURL('/');
     await page.getByRole('searchbox').waitFor();
+});
+
+void test('스페인어 평균 목록을 영어로 전환하고 숫자를 추가해도 기존 소수를 보존한다', async (t) => {
+    const page = await open(t, '/es/tools/average-calculator');
+    const numbers = field(page, 'numbers');
+    await numbers.fill('1,5 2,5');
+    await page.locator('header select').last().selectOption('en');
+    await page.waitForSelector('html[lang=en]');
+    assert.equal(await numbers.inputValue(), '1.5 2.5');
+    await numbers.press('End');
+    await numbers.pressSequentially(' 3');
+    await page.locator('form button[type=submit]').click();
+    await page.getByText('3 items', { exact: true }).waitFor();
+    await page.getByText('2.333333333333', { exact: true }).waitFor();
+    await page.locator('header select').last().selectOption('es');
+    await page.waitForSelector('html[lang=es]');
+    assert.equal(await numbers.inputValue(), '1,5 2,5 3');
+    await page.locator('form button[type=button]').last().click();
+    assert.equal(await numbers.inputValue(), '');
+});
+
+void test('계산 후 언어를 바꾸면 기존 금액을 새 언어로 표시한다', async (t) => {
+    const page = await open(t, '/tools/split-bill');
+    await field(page, 'total').fill('10,000');
+    await field(page, 'people').fill('3');
+    await page.locator('form button[type=submit]').click();
+    await page.getByText('10,000원', { exact: true }).waitFor();
+    await page.locator('header select').last().selectOption('en');
+    await page.waitForSelector('html[lang=en]');
+    await page.getByText('₩10,000', { exact: true }).waitFor();
+    await page.locator('header select').last().selectOption('es');
+    await page.waitForSelector('html[lang=es]');
+    assert.equal(await field(page, 'total').inputValue(), '10.000');
+    await page.locator('form button[type=submit]').click();
+    await page.getByText('10.000 KRW', { exact: true }).waitFor();
+});
+
+void test('목록으로 돌아갈 때 도구에서 바꾼 언어와 기존 분류·검색어를 함께 유지한다', async (t) => {
+    const page = await open(t, '/en?category=daily');
+    const search = page.getByRole('searchbox');
+    await search.fill('timer');
+    await page.locator('#timer').click();
+    await page.waitForURL('/en/tools/timer');
+    await page.locator('header select').last().selectOption('es');
+    await page.waitForSelector('html[lang=es]');
+    await page.locator('[data-tool-action=back]:visible').click();
+    await page.waitForURL('/es?category=daily');
+    await page.waitForSelector('html[lang=es]');
+    assert.equal(await search.inputValue(), 'timer');
+    await page.locator('#timer:focus').waitFor();
+    assert.equal(await page.locator('#timer').getAttribute('href'), '/es/tools/timer');
+});
+
+void test('브라우저의 국가 이름과 시간대 목록이 서버와 달라도 초기 화면을 유지한다', async (t) => {
+    const page = await open(t, '/');
+    await page.addInitScript(() => {
+        // 서로 다른 ICU 자료를 쓰는 브라우저에서 렌더링을 재현한다.
+        const supported = Intl.supportedValuesOf;
+        Intl.supportedValuesOf = (key) => (key === 'timeZone' ? ['America/Toronto', 'Asia/Seoul'] : supported(key));
+        Intl.DisplayNames = class extends Intl.DisplayNames {
+            of(code) {
+                return code === 'KR' ? 'Korea' : super.of(code);
+            }
+        };
+    });
+    await page.goto('/en/tools/age-calculator');
+    await page.waitForSelector('html[data-text-size]');
+    await page.locator('main summary').click();
+    const select = page.locator('main details select').last();
+    await select.selectOption('America/Toronto');
+    assert.equal(await select.inputValue(), 'America/Toronto');
+    assert.match(await page.locator('main summary').innerText(), /South Korea/);
 });

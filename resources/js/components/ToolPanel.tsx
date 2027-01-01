@@ -1,5 +1,8 @@
+import { changeNotation, prepare, factors } from '../regions/amount';
+import { useRegion } from '../regions/Region';
+import { useLocale } from '../i18n/useLocale';
 import { BookOpen, Calculator, Check, RotateCcw, TriangleAlert, type LucideIcon } from 'lucide-react';
-import { createContext, useContext, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { createContext, useContext, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Button, Checkbox, Form, Input, Label, TextArea, TextField } from 'react-aria-components';
 import { InputError } from '../tools/input';
 import type { Result } from '../types/tools';
@@ -25,6 +28,7 @@ interface FormProps {
     heading?: string;
     icon?: LucideIcon;
     onReset?: () => void;
+    usesCurrency?: boolean;
 }
 
 export default function ToolPanel({
@@ -35,21 +39,39 @@ export default function ToolPanel({
     heading = '계산 결과',
     icon,
     onReset,
+    usesCurrency = false,
 }: FormProps) {
+    const { t, lang } = useLocale();
+    const { unit } = useRegion();
+
     const form = useRef<HTMLFormElement>(null);
     const panel = useRef<HTMLElement>(null);
-    const [result, setResult] = useState<Result | null>(null);
+    const [submitted, setSubmitted] = useState<{ result: Result; amounts?: FormData } | null>(null);
+    const result = useMemo(() => {
+        if (!submitted) return null;
+        const { amounts, result } = submitted;
+        if (!amounts) return result;
+        if (amounts.get('_currency') !== unit) return null;
+        if (amounts.get('_lang') === lang) return result;
+
+        // 금액과 참석자 정보는 유지하고, 추첨 등 다른 계산은 다시 실행하지 않는다.
+        const data = new FormData();
+        amounts.forEach((value, key) => data.append(key, value));
+        data.set('_lang', lang);
+        return calculate(data);
+    }, [submitted, unit, lang, calculate]);
     const [error, setError] = useState<InputError | null>(null);
     function invalidate() {
         setError(null);
-        setResult(null);
+        setSubmitted(null);
     }
 
     function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         invalidate();
         try {
-            setResult(calculate(new FormData(event.currentTarget)));
+            const data = prepare(event.currentTarget, unit, lang);
+            setSubmitted({ result: calculate(data), amounts: usesCurrency ? data : undefined });
             requestAnimationFrame(() => showResult(panel.current));
         } catch (reason) {
             if (!(reason instanceof InputError)) throw reason;
@@ -78,7 +100,7 @@ export default function ToolPanel({
                         <ErrorContext.Provider value={error}>{children}</ErrorContext.Provider>
                     </InvalidateContext.Provider>
                     <Actions
-                        action={action}
+                        action={t(action)}
                         icon={icon}
                         onReset={() => {
                             form.current?.reset();
@@ -91,7 +113,7 @@ export default function ToolPanel({
                     ref={panel}
                     result={result}
                     heading={heading}
-                    pending={'입력한 뒤 ‘' + action + '’를 눌러 주세요.'}
+                    pending={lang === 'ko' ? '입력한 뒤 ‘' + action + '’를 눌러 주세요.' : '→ ' + t(action)}
                 />
             </div>
             <Guide lines={guide} />
@@ -111,9 +133,17 @@ interface FieldProps {
 }
 
 export function Field({ name, label, initial, placeholder, kind = 'decimal', value, onChange, disabled }: FieldProps) {
+    const { t, lang } = useLocale();
+    const { unit } = useRegion();
+    const price = label.endsWith('(원)') && name !== 'amount';
+    const caption = price && unit !== 'KRW' ? t(label).replace(/KRW|원/g, unit) : t(label);
+    if (price && factors(unit) > 1) kind = 'decimal';
     const error = useContext(ErrorContext);
     const invalid = error?.field === name;
     const id = useId();
+    const [entry, setEntry] = useState({ raw: initial ?? '', lang });
+    const numeric = name === 'numbers' || (name !== 'amount' && (kind === 'decimal' || kind === 'numeric'));
+    const localized = numeric && value === undefined && !onChange;
     return (
         <TextField
             className={styles.field}
@@ -121,26 +151,26 @@ export function Field({ name, label, initial, placeholder, kind = 'decimal', val
             isDisabled={disabled}
             isInvalid={invalid}
             aria-errormessage={invalid ? id : undefined}
-            defaultValue={initial}
-            value={value}
-            onChange={onChange}
+            defaultValue={localized ? undefined : initial}
+            value={localized ? changeNotation(entry.raw, entry.lang, lang, name === 'numbers') : value}
+            onChange={localized ? (raw) => setEntry({ raw, lang }) : onChange}
         >
-            <Label className={styles.caption}>{label}</Label>
+            <Label className={styles.caption}>{caption}</Label>
             {kind === 'textarea' ? (
-                <TextArea className={styles.area} rows={5} placeholder={placeholder} />
+                <TextArea className={styles.area} rows={5} placeholder={placeholder && t(placeholder)} />
             ) : (
                 <div className={styles.picker}>
                     <Input
                         type={kind === 'time' || kind === 'password' ? kind : 'text'}
                         inputMode={kind === 'time' || kind === 'password' ? undefined : kind}
-                        placeholder={placeholder}
+                        placeholder={name === 'amount' ? placeholder : placeholder && t(placeholder)}
                     />
                 </div>
             )}
             {invalid && (
                 <div className={styles.error} role="alert" id={id}>
                     <TriangleAlert aria-hidden />
-                    {error.message}
+                    {t(error.message)}
                 </div>
             )}
         </TextField>
@@ -160,12 +190,16 @@ export function Choice({
     value?: string;
     onChange?: (value: string) => void;
 }) {
+    const { t } = useLocale();
+
     return (
         <label className={styles.field}>
-            <span className={styles.caption}>{label}</span>
+            <span className={styles.caption}>{t(label)}</span>
             <select name={name} value={value} onChange={(event) => onChange?.(event.target.value)}>
                 {options.map((option) => (
-                    <option key={option}>{option}</option>
+                    <option key={option} value={option}>
+                        {t(option)}
+                    </option>
                 ))}
             </select>
         </label>
@@ -241,36 +275,40 @@ export function Actions({
     onReset: () => void;
     icon?: LucideIcon;
 }) {
+    const { t } = useLocale();
+
     return (
         <div className={styles.actions}>
             <Button type="submit" className={styles.go}>
                 <Icon aria-hidden />
-                {action}
+                {t(action)}
             </Button>
             <Button type="button" className={styles.reset} onPress={onReset}>
                 <RotateCcw aria-hidden />
-                초기화
+                {t('초기화')}
             </Button>
         </div>
     );
 }
 
 export function Guide({ lines, title = '사용 방법' }: { lines: string[]; title?: string }) {
+    const { t } = useLocale();
+
     return (
         <>
             {import.meta.env.DEV && (
-                <aside aria-label="광고 예시">
-                    <span>광고</span>
-                    <span>광고 영역 미리보기</span>
+                <aside aria-label={t('광고 예시')}>
+                    <span>{t('광고')}</span>
+                    <span>{t('광고 영역 미리보기')}</span>
                 </aside>
             )}
             <section className={styles.guide}>
                 <h2>
                     <BookOpen aria-hidden />
-                    {title}
+                    {t(title)}
                 </h2>
                 {lines.map((line) => (
-                    <p key={line}>{line}</p>
+                    <p key={line}>{t(line)}</p>
                 ))}
             </section>
         </>

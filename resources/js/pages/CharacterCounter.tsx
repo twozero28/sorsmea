@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { useMemo, useState } from 'react';
 import { Button } from 'react-aria-components';
 import { RotateCcw } from 'lucide-react';
@@ -9,6 +10,8 @@ import { characters } from '../tools/characters';
 import type { ToolProps } from '../types/tools';
 
 export default function CharacterCounter({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     const [value, setValue] = useState('');
     const [target, setTarget] = useState('');
     const [exclude, setExclude] = useState(false);
@@ -20,11 +23,14 @@ export default function CharacterCounter({ tool }: ToolProps) {
         label: stats.label,
         value: stats.value,
         rows: [...stats.rows],
-        note: '목표·읽기 시간은 공백 ' + (exclude ? '제외' : '포함') + ' · 분당 500자 기준',
+        note: t('목표·읽기 시간은 공백') + ' ' + t(exclude ? '제외' : '포함') + ' ' + t('· 분당 500자 기준'),
     };
     result.rows.push(['예상 읽기 시간', Math.floor(reading / 60) + '분 ' + (reading % 60) + '초']);
     if (valid)
-        result.rows.push(['목표 ' + target + '자', Math.abs(count - goal) + '자 ' + (count > goal ? '초과' : '남음')]);
+        result.rows.push([
+            t('목표') + ' ' + t(target + '자'),
+            Math.abs(count - goal) + '자 ' + (count > goal ? '초과' : '남음'),
+        ]);
     return (
         <ToolLayout tool={tool}>
             <div className={styles.calculator}>
@@ -34,7 +40,7 @@ export default function CharacterCounter({ tool }: ToolProps) {
                             name="content"
                             label="글 입력"
                             kind="textarea"
-                            placeholder="여기에 글을 쓰거나 붙여 넣으세요."
+                            placeholder={t('여기에 글을 쓰거나 붙여 넣으세요.')}
                             value={value}
                             onChange={setValue}
                         />
@@ -45,12 +51,12 @@ export default function CharacterCounter({ tool }: ToolProps) {
                             value={target}
                             onChange={setTarget}
                         />
-                        {target && !valid && <p role="alert">목표는 1~999,999,999 사이의 정수로 입력하세요.</p>}
+                        {target && !valid && <p role="alert">{t('목표는 1~999,999,999 사이의 정수로 입력하세요.')}</p>}
                         <Option name="exclude" selected={exclude} onChange={setExclude}>
-                            목표와 읽기 시간에서 공백 제외
+                            {t('목표와 읽기 시간에서 공백 제외')}
                         </Option>
                         {valid && count > goal && (
-                            <div className={styles.preview} aria-label="초과 부분">
+                            <div className={styles.preview} aria-label={t('초과 부분')}>
                                 {value.slice(0, boundary)}
                                 <mark>{value.slice(boundary)}</mark>
                             </div>
@@ -65,7 +71,7 @@ export default function CharacterCounter({ tool }: ToolProps) {
                                 }}
                             >
                                 <RotateCcw aria-hidden />
-                                모두 지우기
+                                {t('모두 지우기')}
                             </Button>
                         </div>
                     </div>

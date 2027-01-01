@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { type CalendarDate, parseDate, toCalendarDate, toZoned } from '@internationalized/date';
 import { CalendarDays, ChevronLeft, ChevronRight, TriangleAlert } from 'lucide-react';
 import { type ComponentProps, useContext, useEffect, useId, useState, useSyncExternalStore } from 'react';
@@ -17,7 +18,8 @@ import {
     Popover,
     Text,
 } from 'react-aria-components';
-import { timeZone, weekday } from './calculations';
+import { useRegion } from '../regions/Region';
+import { weekday } from './calculations';
 import styles from '../components/ToolPanel.module.css';
 
 interface Props {
@@ -62,6 +64,8 @@ function NativeDateField({
     error,
     onEditingChange,
 }: Props & { onEditingChange: (editing: boolean) => void }) {
+    const { t, lang } = useLocale();
+
     const id = useId();
     return (
         <div className={styles.field} data-invalid={!!error || undefined}>
@@ -69,13 +73,13 @@ function NativeDateField({
                 <label htmlFor={id}>{label}</label>
                 <Button
                     className={styles.todayButton}
-                    aria-label={'오늘 (' + label + ')'}
+                    aria-label={t('오늘 (') + label + ')'}
                     onPress={() => {
                         onChange(today);
                         onEditingChange(false);
                     }}
                 >
-                    오늘
+                    {t('오늘')}
                 </Button>
             </div>
             <div className={`${styles.picker} ${styles.nativeDate}`} data-date-input={name}>
@@ -98,7 +102,7 @@ function NativeDateField({
                 />
                 {value && (
                     <span aria-hidden className={styles.weekday}>
-                        ({weekday(value)[0]})
+                        ({lang === 'ko' ? weekday(value)[0] : t(weekday(value))})
                     </span>
                 )}
                 <CalendarDays aria-hidden />
@@ -106,7 +110,7 @@ function NativeDateField({
             {error && (
                 <div id={id + '-error'} className={styles.error} role="alert">
                     <TriangleAlert aria-hidden />
-                    {error}
+                    {t(error)}
                 </div>
             )}
         </div>
@@ -129,8 +133,11 @@ function DesktopDateField({
     onFocusChange,
     error,
 }: DesktopProps) {
+    const { t, lang } = useLocale();
+
     const [revision, setRevision] = useState(0);
 
+    const { timezone: timeZone } = useRegion();
     function selectToday() {
         onChange(today);
         setRevision((previous) => previous + 1);
@@ -151,10 +158,10 @@ function DesktopDateField({
                 <Button
                     slot={null}
                     className={styles.todayButton}
-                    aria-label={'오늘 (' + label + ')'}
+                    aria-label={t('오늘 (') + label + ')'}
                     onPress={selectToday}
                 >
-                    오늘
+                    {t('오늘')}
                 </Button>
             </div>
             <Group data-date-input={name} className={styles.picker}>
@@ -167,27 +174,29 @@ function DesktopDateField({
                         )
                     }
                 </DateInput>
-                {value && <span className={styles.weekday}>({weekday(value)[0]})</span>}
-                <Button className={styles.open} aria-label="달력 열기">
+                {value && (
+                    <span className={styles.weekday}>({lang === 'ko' ? weekday(value)[0] : t(weekday(value))})</span>
+                )}
+                <Button className={styles.open} aria-label={t('달력 열기')}>
                     <CalendarDays aria-hidden />
                 </Button>
             </Group>
             {error && (
                 <Text slot="errorMessage" className={styles.error} role="alert">
                     <TriangleAlert aria-hidden />
-                    {error}
+                    {t(error)}
                 </Text>
             )}
             <Popover className={styles.pop} placement="bottom start" offset={7} containerPadding={2}>
                 <Dialog>
-                    {/* 달력에 한국 시간대를 전달하고 선택된 값은 날짜로만 계산한다. */}
+                    {/* 달력의 오늘 표시는 선택한 시간대를 따르고 날짜 차이는 시각 없이 계산한다. */}
                     <Calendar value={toZoned(value ?? today, timeZone)}>
                         <div className={styles.month}>
-                            <Button slot="previous" aria-label="이전 달">
+                            <Button slot="previous" aria-label={t('이전 달')}>
                                 <ChevronLeft aria-hidden />
                             </Button>
                             <Heading />
-                            <Button slot="next" aria-label="다음 달">
+                            <Button slot="next" aria-label={t('다음 달')}>
                                 <ChevronRight aria-hidden />
                             </Button>
                         </div>

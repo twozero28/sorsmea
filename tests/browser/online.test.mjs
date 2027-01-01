@@ -62,7 +62,7 @@ const cases = [
 void test('계산과 추첨 12종을 실행하고 이미지를 저장한다', async (t) => {
     const page = await open(t);
     await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: () => false }));
-    assert.equal(await page.locator('main li a').count(), 23);
+    assert.equal(await page.locator('main li a').count(), 24);
     for (const [slug, values, action, expected] of cases) {
         await t.test(slug, async () => {
             await visit(page, slug);
@@ -317,16 +317,18 @@ void test('두 탭에 완료를 표시해도 타이머 소리는 한 번만 요�
     await page.clock.install();
     const second = await context.newPage();
     await visit(page, 'timer');
-    await visit(second, 'timer');
+    await second.goto('/en/tools/timer');
+    await second.waitForSelector('html[data-text-size]');
     await button(page, '뽀모도로 25분').click();
     await field(page, 'sound').press('Space');
     await button(page, '시작').click();
-    await button(second, '이 탭에서 소리 켜기').click();
+    await button(second, 'Enable sound here').click();
     await page.clock.fastForward(25 * 60000);
-    for (const tab of [page, second]) await tab.getByText('시간이 다 됐어요!').waitFor();
+    await page.getByText('시간이 다 됐어요!').waitFor();
+    await second.getByText('Time’s up!').waitFor();
     const tones = await Promise.all([page, second].map((tab) => tab.evaluate(() => window.tones)));
     assert.equal(tones[0] + tones[1], 1);
-    await button(second, '초기화').click();
+    await button(second, 'Reset').click();
     await page.locator('article').waitFor({ state: 'detached' });
 });
 

@@ -1,5 +1,7 @@
+import { forForm } from '../i18n/translate.ts';
+import { amount as readAmount, money } from '../regions/amount.ts';
 import type { Result } from '../types/tools.ts';
-import { format, formatInput, InputError, readNumber, text, won } from './input.ts';
+import { format, formatInput, InputError, readNumber, text } from './input.ts';
 
 export const discountModes = ['할인가 계산', '할인율 계산', '추가 할인 적용'];
 function discountFactor(data: FormData, key: string) {
@@ -10,10 +12,11 @@ function discountFactor(data: FormData, key: string) {
 }
 
 export function discount(data: FormData): Result {
-    const price = readNumber(data, 'price', 1, 1e12, true);
+    const won = money(data);
+    const price = readAmount(data, 'price', 1, 1e12);
     const mode = text(data, 'mode');
     if (mode === discountModes[1]) {
-        const sale = readNumber(data, 'sale', 0, price, true);
+        const sale = readAmount(data, 'sale', 0, price);
         return {
             label: '할인율',
             value: format(((price - sale) * 100) / price) + '%',
@@ -66,7 +69,8 @@ export function percent(data: FormData): Result {
 }
 
 export function splitBill(data: FormData): Result {
-    const total = readNumber(data, 'total', 1, 1e12, true);
+    const won = money(data);
+    const total = readAmount(data, 'total', 1, 1e12);
     const people = readNumber(data, 'people', 2, 100000, true);
     const base = Math.floor(total / people);
     const extra = total % people;
@@ -127,6 +131,9 @@ export const measures = {
     수량: { 개: 1 },
 };
 export function comparePrices(data: FormData): Result {
+    const won = money(data);
+    const perUnit = money(data, true);
+    const t = forForm(data);
     const group = text(data, 'group') as keyof typeof measures;
     const units: Record<string, number> = measures[group];
     const basis = group === '수량' ? 1 : 100;
@@ -134,10 +141,10 @@ export function comparePrices(data: FormData): Result {
         .getAll('product')
         .filter((id) => typeof id === 'string')
         .map((id, index) => {
-            const unitPrice = readNumber(data, 'price' + id, 0, 1e12, true);
+            const unitPrice = readAmount(data, 'price' + id, 0, 1e12);
             const count = data.has('count' + id) ? readNumber(data, 'count' + id, 1, 1000, true) : 1;
             const pack = data.has('pack' + id) ? readNumber(data, 'pack' + id, 1, 1000, true) : 1;
-            const shipping = data.has('shipping' + id) ? readNumber(data, 'shipping' + id, 0, 1e12, true) : 0;
+            const shipping = data.has('shipping' + id) ? readAmount(data, 'shipping' + id, 0, 1e12) : 0;
             const event = text(data, 'event' + id);
             const extra = event === '1+1' ? count : event === '2+1' ? Math.floor(count / 2) : 0;
             const price = unitPrice * count + shipping;
@@ -146,7 +153,7 @@ export function comparePrices(data: FormData): Result {
                 throw new InputError('amount' + id, '소수점 셋째 자리까지 입력해 주세요.');
             const unit = text(data, 'unit' + id);
             const amount = BigInt(Math.round(quantity * 1000)) * BigInt(units[unit]) * BigInt(pack * (count + extra));
-            const item = '상품 ' + (index + 1);
+            const item = t('상품 ' + (index + 1));
             const name = text(data, 'name' + id).normalize('NFC') || item;
             return { item, name, price, amount, extra, count, pack, shipping };
         });
@@ -159,6 +166,7 @@ export function comparePrices(data: FormData): Result {
     const best = sorted.filter((p) => BigInt(p.price) * first.amount === BigInt(first.price) * p.amount);
     return {
         label: best.length > 1 ? '공동 최저가' : '최저가 상품',
+        literal: { value: true, rowNames: true },
         value: best.map(displayName).join(', '),
         note: basis + Object.keys(units)[0] + '당 가격',
         rows: sorted.map((p) => {
@@ -166,7 +174,7 @@ export function comparePrices(data: FormData): Result {
                 p.extra || p.shipping || p.count > 1 || p.pack > 1
                     ? ' · ' + (p.count + p.extra) + '묶음(' + p.extra + '묶음 증정) · 총 ' + won(p.price)
                     : '';
-            return [displayName(p), won((p.price * basis * 1000) / Number(p.amount)) + detail];
+            return [displayName(p), perUnit((p.price * basis * 1000) / Number(p.amount)) + detail];
         }),
     };
 }

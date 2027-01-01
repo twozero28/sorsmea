@@ -2,6 +2,7 @@ use laravel::head::schema::{Breadcrumbs, Thing, WebSite};
 use laravel::head::{self, Head, OgImage, OgType, TwitterCard};
 use serde_json::json;
 
+use super::locale::{LANGUAGES, Locale};
 use crate::config::services::SiteVerification;
 use crate::tools::Tool;
 
@@ -13,27 +14,48 @@ pub fn absolute(path: &str) -> String {
     format!("{}{path}", laravel::config().app.url)
 }
 
-fn page(title: &str, description: &str, url: &str, image: &str) -> Head {
-    Head::new()
+pub fn not_found(lang: Locale) {
+    let message = match lang.0 {
+        "en" => "Page not found",
+        "ja" => "ページが見つかりません",
+        "zh" => "找不到页面",
+        "es" => "Página no encontrada",
+        _ => "페이지를 찾을 수 없어요",
+    };
+    // 오류 계층에서 정한 상태 코드에 요청 언어별 설명을 붙인다.
+    head::merge(Head::new().title_template(format!("%s · {message} · Sorsmea")));
+}
+
+fn page(lang: Locale, path: &str, title: &str, description: &str, url: &str, image: &str) -> Head {
+    let mut tags = Head::new()
         .exact_title(title)
         .description(description)
         .canonical_url(url)
         .og_type(OgType::Website)
         .og_site_name("Sorsmea")
-        .og_locale("ko_KR")
+        .og_locale(lang.og())
         .meta("og:url", url)
         .og_image(OgImage::new(image).alt(title).size(1200, 630))
-        .twitter_card(TwitterCard::SummaryLargeImage)
+        .twitter_card(TwitterCard::SummaryLargeImage);
+    for other in LANGUAGES {
+        tags = tags.alternate(other.tag(), absolute(&other.path(path)));
+    }
+    tags
 }
 
-pub fn home() {
-    let url = absolute("/");
-    let mut tags = page(HOME_TITLE, HOME_DESCRIPTION, &url, &absolute("/share/home.jpg")).schema(
+pub fn home(lang: Locale) {
+    let url = absolute(&lang.path("/"));
+    let (title, description) = if lang.0 == "ko" {
+        (HOME_TITLE.to_owned(), HOME_DESCRIPTION)
+    } else {
+        (format!("Sorsmea · {}", lang.copy("home", 0)), lang.copy("home", 1))
+    };
+    let mut tags = page(lang, "/", &title, description, &url, &absolute(&lang.image("home"))).schema(
         WebSite::new()
             .name("Sorsmea")
             .url(&url)
-            .set("inLanguage", "ko-KR")
-            .set("description", HOME_DESCRIPTION),
+            .set("inLanguage", lang.tag())
+            .set("description", description),
     );
 
     let config = laravel::config();
@@ -49,9 +71,9 @@ pub fn home() {
     head::merge(tags);
 }
 
-pub fn tool(tool: &Tool) {
-    let url = absolute(&tool.path());
-    let image = absolute(&format!("/share/{}.jpg", tool.slug));
+pub fn tool(tool: &Tool, lang: Locale) {
+    let url = absolute(&lang.path(&tool.path()));
+    let image = absolute(&lang.image(tool.slug));
     let title = format!("{} · Sorsmea", tool.name);
     let category = match tool.category {
         "재미" => "EntertainmentApplication",
@@ -63,15 +85,20 @@ pub fn tool(tool: &Tool) {
         .set("url", &url)
         .set("description", tool.summary)
         .set("image", &image)
-        .set("inLanguage", "ko-KR")
+        .set("inLanguage", lang.tag())
         .set("applicationCategory", category)
         .set("operatingSystem", "Any")
         .set("isAccessibleForFree", true)
         .set("offers", json!({"@type":"Offer","price":0,"priceCurrency":"KRW"}));
-    let breadcrumbs = Breadcrumbs::new().item("홈", absolute("/")).item(tool.name, &url);
+    let breadcrumbs = Breadcrumbs::new()
+        .item(
+            if lang.0 == "ko" { "홈" } else { lang.copy("home", 0) },
+            absolute(&lang.path("/")),
+        )
+        .item(tool.name, &url);
 
     head::merge(
-        page(&title, tool.summary, &url, &image)
+        page(lang, &tool.path(), &title, tool.summary, &url, &image)
             .schema(application)
             .schema(breadcrumbs),
     );

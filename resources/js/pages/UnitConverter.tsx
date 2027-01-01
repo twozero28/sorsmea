@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { useState } from 'react';
 import { ArrowRightLeft } from 'lucide-react';
 import ToolPanel, { Choice, EditButton, Field } from '../components/ToolPanel';
@@ -7,6 +8,8 @@ import { convert, units } from '../tools/conversion';
 import type { ToolProps } from '../types/tools';
 
 export default function UnitConverter({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     const [category, setCategory] = useState('길이');
     const options = Object.keys(units[category]);
     const [from, setFrom] = useState(options[0]);
@@ -37,7 +40,7 @@ export default function UnitConverter({ tool }: ToolProps) {
                     value={category}
                     onChange={changeCategory}
                 />
-                <Field name="value" label={'변환할 값 (' + from + ')'} />
+                <Field name="value" label={t('변환할 값 (') + t(from) + ')'} />
                 <div className={styles.group}>
                     <Choice name="from" label="현재 단위" options={options} value={from} onChange={setFrom} />
                     <Choice name="to" label="바꿀 단위" options={options} value={to} onChange={setTo} />
@@ -50,7 +53,7 @@ export default function UnitConverter({ tool }: ToolProps) {
                         }}
                     >
                         <ArrowRightLeft aria-hidden />
-                        단위 맞바꾸기
+                        {t('단위 맞바꾸기')}
                     </EditButton>
                 </div>
             </ToolPanel>

@@ -37,21 +37,21 @@ export function describe(preferences: Preference[], answers: Answer[]) {
     }
     return { title: titles[main], story: stories[main] };
 }
-export function facts(index: number, value: number | null, park?: string) {
-    if (value === null) return '자료 미확인';
+export function facts(index: number, value: number | null, park?: string, t: (s: string) => string = (s) => s) {
+    if (value === null) return t('자료 미확인');
     switch (index) {
         case 0:
-            return (park ?? '공원') + ' 약 ' + value.toLocaleString('ko-KR') + 'm';
+            return (park ?? t('공원')) + ' ' + t('약') + ' ' + value.toLocaleString('ko-KR') + 'm';
         case 1:
-            return '반경 600m 안에 정류장 ' + value + '곳';
+            return t('반경 600m 안에 정류장') + ' ' + value + t('곳');
         case 2:
-            return '반경 350m 안에 상가 ' + value + '곳';
+            return t('반경 350m 안에 상가') + ' ' + value + t('곳');
         case 3:
-            return '800m 안에 ' + value + '개 업종';
+            return t('800m 안에') + ' ' + value + t('개 업종');
         case 4:
-            return '800m 안에 관련 시설 ' + value + '곳';
+            return t('800m 안에 관련 시설') + ' ' + value + t('곳');
         default:
-            return '350m 안에 주점 ' + value + '곳';
+            return t('350m 안에 주점') + ' ' + value + t('곳');
     }
 }
 export function money(amount: number) {

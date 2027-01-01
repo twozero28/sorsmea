@@ -105,6 +105,18 @@ async fn crawlers_find_exactly_the_public_directory_and_its_tools(app: Applicati
         );
         assert!(expected.insert(url));
     }
+    for locale in ["en", "ja", "zh", "es"] {
+        let prefix = format!("https://sorsmea.test/{locale}");
+        expected.insert(prefix.clone());
+        for tool in catalog {
+            let slug = tool["slug"].as_str().unwrap();
+            let path = format!("/{locale}/tools/{slug}");
+            let url = format!("{prefix}/tools/{slug}");
+            app.get(path).await.assert_ok().assert_head().link("canonical", &url);
+            expected.insert(url);
+        }
+    }
+    assert_eq!(urls.len(), 125);
     assert_eq!(urls.len(), expected.len());
     assert_eq!(urls.into_iter().map(String::from).collect::<BTreeSet<_>>(), expected);
 }
@@ -121,12 +133,43 @@ async fn inertia_reload_uses_the_https_origin_forwarded_by_caddy(app: Applicatio
 }
 
 #[laravel::test(app = site)]
+async fn localized_missing_pages_preserve_language_and_do_not_advertise_a_canonical_url(app: Application) {
+    for (prefix, language, message) in [
+        ("", "ko", "페이지를 찾을 수 없어요"),
+        ("/en", "en", "Page not found"),
+        ("/ja", "ja", "ページが見つかりません"),
+        ("/zh", "zh-Hans", "找不到页面"),
+        ("/es", "es", "Página no encontrada"),
+    ] {
+        for suffix in ["/tools/unknown", "/missing"] {
+            let response = app.get(format!("{prefix}{suffix}")).await;
+            response.assert_not_found();
+            response
+                .assert_inertia()
+                .component("Error")
+                .equals("locale", language)
+                .etc();
+            response
+                .assert_head()
+                .title(&format!("404 · {message} · Sorsmea"))
+                .meta("robots", "noindex, follow")
+                .missing("canonical")
+                .missing("og:image");
+        }
+    }
+}
+
+#[laravel::test(app = site)]
 async fn former_homepages_redirect_but_removed_content_stays_not_found(app: Application) {
-    for locale in ["ko", "en", "ja", "es", "zh"] {
+    app.get("/ko").await.assert_status(301).assert_redirect_to("/");
+    for locale in ["en", "ja", "zh", "es"] {
         app.get(format!("/{locale}"))
             .await
-            .assert_status(301)
-            .assert_redirect_to("/");
+            .assert_ok()
+            .assert_inertia()
+            .component("Welcome")
+            .equals("locale", if locale == "zh" { "zh-Hans" } else { locale })
+            .etc();
     }
     for path in ["/ko/fortune/zodiac", "/ko/policy/privacy", "/tools/unknown"] {
         let response = app.get(path).await;

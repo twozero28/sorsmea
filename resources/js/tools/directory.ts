@@ -17,7 +17,13 @@ export interface Filters {
 }
 
 function normalize(text: string) {
-    return text.normalize('NFKC').toLowerCase().replace(/\s/g, '');
+    return text
+        .normalize('NFKC')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .normalize('NFC')
+        .replace(/[\s-]/g, '');
 }
 
 export function matches(tool: Tool, filters: Filters, saved: string[]) {

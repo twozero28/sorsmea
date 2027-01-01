@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { Play } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
 import { Button, Form } from 'react-aria-components';
@@ -17,6 +18,8 @@ const presets = [
 ] as const;
 
 export default function Timer({ tool }: ToolProps) {
+    const { t } = useLocale();
+
     const panel = useRef<HTMLElement>(null);
     const { timers, now, temporary } = useTimers();
     const [title, setTitle] = useState('');
@@ -82,15 +85,17 @@ export default function Timer({ tool }: ToolProps) {
                     <Form method="dialog" onSubmit={start} validationBehavior="aria" autoComplete="off">
                         <div className={styles.controls + ' ' + styles.presets}>
                             {presets.map(([name, min]) => (
-                                <Button key={name} onPress={() => edit(min, name)}>
-                                    {name} {min}분
+                                <Button key={name} onPress={() => edit(min, t(name))}>
+                                    {t(name)} {min}
+                                    {t('분')}
                                 </Button>
                             ))}
                         </div>
                         <div className={styles.controls}>
                             {[1, 3, 5, 10, 25].map((n) => (
                                 <Button key={n} onPress={() => edit(n)}>
-                                    {n}분
+                                    {n}
+                                    {t('분')}
                                 </Button>
                             ))}
                         </div>
@@ -113,14 +118,16 @@ export default function Timer({ tool }: ToolProps) {
                             </ErrorContext.Provider>
                         </div>
                         <Option name="sound" selected={sound} onChange={setSound}>
-                            소리로도 알리기
+                            {t('소리로도 알리기')}
                         </Option>
-                        {silent && <p role="alert">소리를 재생할 수 없어 화면으로만 알려 드려요.</p>}
-                        {temporary && <p role="alert">이 기기에 저장할 수 없어 앱을 닫으면 타이머가 사라져요.</p>}
+                        {silent && <p role="alert">{t('소리를 재생할 수 없어 화면으로만 알려 드려요.')}</p>}
+                        {temporary && (
+                            <p role="alert">{t('이 기기에 저장할 수 없어 앱을 닫으면 타이머가 사라져요.')}</p>
+                        )}
                         <div className={styles.actions}>
                             <Button type="submit" className={styles.go}>
                                 <Play aria-hidden />
-                                시작
+                                {t('시작')}
                             </Button>
                             <Button
                                 className={styles.reset}
@@ -129,14 +136,16 @@ export default function Timer({ tool }: ToolProps) {
                                     setSound(false);
                                 }}
                             >
-                                입력 초기화
+                                {t('입력 초기화')}
                             </Button>
                         </div>
                     </Form>
-                    <section ref={panel} className={styles.result} aria-label="남은 시간">
-                        <h2>남은 시간</h2>
+                    <section ref={panel} className={styles.result} aria-label={t('남은 시간')}>
+                        <h2>{t('남은 시간')}</h2>
                         {!timers.length && (
-                            <p className={styles.pending}>시간을 정하고 시작하세요. 여러 개를 함께 쓸 수 있어요.</p>
+                            <p className={styles.pending}>
+                                {t('시간을 정하고 시작하세요. 여러 개를 함께 쓸 수 있어요.')}
+                            </p>
                         )}
                         {timers.map((item) => {
                             const left = timeLeft(item, now);
@@ -148,18 +157,18 @@ export default function Timer({ tool }: ToolProps) {
                                         {clock(left)}
                                     </div>
                                     <p role="status">
-                                        {!left ? '시간이 다 됐어요!' : running ? '작동 중' : '일시정지'}
+                                        {!left ? t('시간이 다 됐어요!') : running ? t('작동 중') : t('일시정지')}
                                     </p>
                                     <div className={styles.controls}>
                                         {left > 0 && (
                                             <Button onPress={() => toggle(item)}>
-                                                {running ? '일시정지' : '이어서 시작'}
+                                                {running ? t('일시정지') : t('이어서 시작')}
                                             </Button>
                                         )}
                                         <Button
                                             onPress={() => update((list) => list.filter((row) => row.id !== item.id))}
                                         >
-                                            초기화
+                                            {t('초기화')}
                                         </Button>
                                     </div>
                                 </article>
@@ -168,7 +177,7 @@ export default function Timer({ tool }: ToolProps) {
                         {!unlocked &&
                             timers.some((item) => item.sound && timeLeft(item, now) > 0 && item.deadline !== null) && (
                                 <div className={styles.controls}>
-                                    <Button onPress={unlock}>이 탭에서 소리 켜기</Button>
+                                    <Button onPress={unlock}>{t('이 탭에서 소리 켜기')}</Button>
                                 </div>
                             )}
                     </section>

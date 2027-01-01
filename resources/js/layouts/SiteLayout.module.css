@@ -270,3 +270,22 @@
     min-height: 48px;
     line-height: 1.8;
 }
+.suggestion {
+    display: flex;
+    flex-wrap: wrap;
+}
+.suggestion button {
+    min-height: 44px;
+    min-width: 44px;
+    background: var(--field);
+    border: 1px solid var(--rule);
+    color: var(--primary);
+    font: inherit;
+    font-size: 1rem;
+}
+.header nav {
+    gap: 0.25rem;
+}
+.header nav a {
+    text-align: center;
+}

@@ -1,3 +1,5 @@
+import { useRegion } from '../regions/Region';
+import { useLocale } from '../i18n/useLocale';
 import type { CalendarDate } from '@internationalized/date';
 import { Check, TriangleAlert } from 'lucide-react';
 import { useCallback, useId, useRef, useState, type FormEvent } from 'react';
@@ -18,6 +20,9 @@ interface Props {
 }
 
 export default function CalculatorPanel({ mode, today, startLabel, endLabel, guide, hint }: Props) {
+    const { t } = useLocale();
+
+    const { id: region } = useRegion();
     const [draft, setDraft] = useState(() => initialInputs(mode, today));
     const [submitted, setSubmitted] = useState<Inputs | null>(draft);
     const [fixedDate, setFixedDate] = useState(false);
@@ -33,7 +38,7 @@ export default function CalculatorPanel({ mode, today, startLabel, endLabel, gui
     }
 
     const inputs = resolveDates(draft);
-    const answer = submitted && calculate(mode, resolveDates(submitted), today);
+    const answer = submitted && calculate(mode, resolveDates(submitted), today, region);
     const error = answer && 'message' in answer ? answer : null;
     const result = answer && 'value' in answer ? answer : null;
     const needsNumber = mode === 'offset' || mode === 'anniversary';
@@ -61,16 +66,15 @@ export default function CalculatorPanel({ mode, today, startLabel, endLabel, gui
             if (form.querySelector(`[data-date-input="${name}"] [data-placeholder]`)) values[name] = null;
         }
 
-        const response = calculate(mode, values, today);
+        const response = calculate(mode, values, today, region);
         setSubmitted(values);
 
-        requestAnimationFrame(() => {
-            if ('message' in response) {
-                focusError(form, response.field);
-                return;
-            }
-            showResult(resultRef.current);
-        });
+        if ('message' in response) {
+            // 다음 프레임까지 미루면 입력을 재개한 뒤 비어 있던 날짜 칸이 바뀔 수 있다.
+            focusError(form, response.field);
+            return;
+        }
+        requestAnimationFrame(() => showResult(resultRef.current));
     }
 
     return (
@@ -105,12 +109,12 @@ export default function CalculatorPanel({ mode, today, startLabel, endLabel, gui
                                     value={inputs.offset}
                                     onChange={(e) => change({ offset: e.target.value })}
                                 />
-                                <span>{mode === 'anniversary' ? '일째' : '일'}</span>
+                                <span>{mode === 'anniversary' ? t('일째') : t('일')}</span>
                             </div>
                             {error?.field === 'offset' && (
                                 <div id={countErrorId} className={styles.error} role="alert">
                                     <TriangleAlert aria-hidden />
-                                    {error.message}
+                                    {t(error.message)}
                                 </div>
                             )}
                         </div>
@@ -135,18 +139,18 @@ export default function CalculatorPanel({ mode, today, startLabel, endLabel, gui
                             <span>
                                 <Check aria-hidden />
                             </span>
-                            시작일 포함
+                            {t('시작일 포함')}
                         </Checkbox>
                     ) : mode === 'offset' ? (
                         <RadioGroup
                             className={styles.choices}
-                            aria-label="계산 방향"
+                            aria-label={t('계산 방향')}
                             orientation="horizontal"
                             value={inputs.direction}
                             onChange={(key) => change({ direction: key === 'add' ? 'add' : 'subtract' })}
                         >
-                            <Radio value="add">더하기</Radio>
-                            <Radio value="subtract">빼기</Radio>
+                            <Radio value="add">{t('더하기')}</Radio>
+                            <Radio value="subtract">{t('빼기')}</Radio>
                         </RadioGroup>
                     ) : (
                         <p className={styles.hint}>{hint}</p>
@@ -155,7 +159,7 @@ export default function CalculatorPanel({ mode, today, startLabel, endLabel, gui
                 </Form>
                 <ResultPanel ref={resultRef} result={result} isDate={needsNumber} />
             </div>
-            <Guide title="계산 방법" lines={guide} />
+            <Guide title={t('계산 방법')} lines={guide} />
         </>
     );
 }

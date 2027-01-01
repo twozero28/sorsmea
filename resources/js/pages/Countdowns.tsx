@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n/useLocale';
 import { parseDate } from '@internationalized/date';
 import { useState, type FormEvent } from 'react';
 import { Button, Form } from 'react-aria-components';
@@ -36,6 +37,8 @@ function isEntry(item: unknown): item is Entry {
     }
 }
 export default function Countdowns({ tool, today }: ToolProps & { today: string }) {
+    const { t } = useLocale();
+
     const now = useToday(today);
     const { list, update, temporary } = useLocalList('sorsmea.countdowns', isEntry);
     const [name, setName] = useState('');
@@ -84,7 +87,7 @@ export default function Countdowns({ tool, today }: ToolProps & { today: string 
         }
     }
     return (
-        <ToolLayout tool={tool} dateLabel={'오늘 ' + now.toString()}>
+        <ToolLayout tool={tool} dateLabel={t('오늘') + ' ' + now.toString()}>
             <div className={styles.calculator}>
                 <div className={styles.split}>
                     <Form method="dialog" onSubmit={submit} validationBehavior="aria" autoComplete="off">
@@ -98,7 +101,7 @@ export default function Countdowns({ tool, today }: ToolProps & { today: string 
                                     setName(v);
                                     setError(null);
                                 }}
-                                placeholder="가족 여행"
+                                placeholder={t('가족 여행')}
                             />
                             <CalendarInput
                                 name="date"
@@ -112,24 +115,24 @@ export default function Countdowns({ tool, today }: ToolProps & { today: string 
                         </ErrorContext.Provider>
                         <div className={styles.actions}>
                             <Button type="submit" className={styles.go}>
-                                {id ? '수정 저장' : '디데이 추가'}
+                                {id ? t('수정 저장') : t('디데이 추가')}
                             </Button>
                             {id && (
                                 <Button className={styles.reset} onPress={() => edit()}>
-                                    취소
+                                    {t('취소')}
                                 </Button>
                             )}
                         </div>
                         {conflict && (
                             <p role="alert">
-                                다른 탭에서 변경하거나 삭제한 기념일이에요. 목록을 확인하고 다시 선택하세요.
+                                {t('다른 탭에서 변경하거나 삭제한 기념일이에요. 목록을 확인하고 다시 선택하세요.')}
                             </p>
                         )}
-                        {temporary && <p role="alert">저장할 수 없어 새로고침하면 기록이 사라져요.</p>}
+                        {temporary && <p role="alert">{t('저장할 수 없어 새로고침하면 기록이 사라져요.')}</p>}
                     </Form>
                     <section className={styles.result} aria-live="polite">
-                        <h2>내 디데이</h2>
-                        {!list.length && <p className={styles.pending}>첫 기념일을 추가해 보세요.</p>}
+                        <h2>{t('내 디데이')}</h2>
+                        {!list.length && <p className={styles.pending}>{t('첫 기념일을 추가해 보세요.')}</p>}
                         {list
                             .toSorted((a, b) => a.date.localeCompare(b.date))
                             .map((item) => {
@@ -146,7 +149,7 @@ export default function Countdowns({ tool, today }: ToolProps & { today: string 
                                         <p>{item.date}</p>
                                         <div className={styles.controls}>
                                             <Button
-                                                aria-label={item.name + ' 수정'}
+                                                aria-label={item.name + ' ' + t('수정')}
                                                 onPress={() => {
                                                     edit(item);
                                                     document
@@ -154,10 +157,13 @@ export default function Countdowns({ tool, today }: ToolProps & { today: string 
                                                         ?.focus();
                                                 }}
                                             >
-                                                수정
+                                                {t('수정')}
                                             </Button>
-                                            <Button aria-label={item.name + ' 삭제'} onPress={() => remove(item)}>
-                                                삭제
+                                            <Button
+                                                aria-label={item.name + ' ' + t('삭제')}
+                                                onPress={() => remove(item)}
+                                            >
+                                                {t('삭제')}
                                             </Button>
                                         </div>
                                     </article>
@@ -167,7 +173,7 @@ export default function Countdowns({ tool, today }: ToolProps & { today: string 
                 </div>
                 <Guide
                     lines={[
-                        '한국 시간으로 목표일까지 남은 날은 D−, 지난 날은 D+로 표시해요.',
+                        '선택한 시간대로 목표일까지 남은 날은 D−, 지난 날은 D+로 표시해요.',
                         '이 브라우저에만 저장돼요. 사이트 데이터를 지우면 기념일도 사라져요.',
                     ]}
                 />

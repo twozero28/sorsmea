@@ -1,12 +1,12 @@
 use serde::Serialize;
 
-#[derive(Serialize)]
+#[derive(Serialize, Clone, Copy)]
 pub(crate) struct Tool {
     pub slug: &'static str,
     pub name: &'static str,
     pub category: &'static str,
-    description: &'static str,
-    keywords: &'static str,
+    pub description: &'static str,
+    pub keywords: &'static str,
     #[serde(skip)]
     pub summary: &'static str,
     pub component: &'static str,
@@ -219,6 +219,15 @@ pub(crate) const TOOLS: &[Tool] = &[
         description: "일본어 글자와 발음 익히기",
         summary: "히라가나와 가타카나 오십음도부터 촉음, 장음, 외래어 표기까지 무료로 연습하세요. 일본어 발음 듣기, 깜빡이, 읽기 퀴즈와 오답 복습을 제공합니다.",
         keywords: "퀴즈 복습 일본어 기초 카타카나 오십음도 문자표 탁음 요음 깜빡이 듣기 ひらがな カタカナ kana",
+    },
+    Tool {
+        slug: "dont-write-that-down",
+        name: "그건 적지 마라",
+        category: "재미",
+        component: "DontWriteThatDown",
+        description: "왕이 되어 200개의 결말을 만나는 미니게임",
+        summary: "스물두 살의 왕이 되어 한 생을 살아 보세요. 오늘 내린 명령이 훗날 어떻게 돌아올까요?",
+        keywords: "게임 미니게임 왕 시뮬레이션 역사서",
     },
 ];
 

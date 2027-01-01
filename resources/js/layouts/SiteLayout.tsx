@@ -1,3 +1,5 @@
+import { useLocale } from '../i18n/useLocale';
+import LanguageMenu from '../i18n/LanguageMenu';
 import { Link, usePage } from '@inertiajs/react';
 import { Minus, Plus, Sun, Moon, Monitor } from 'lucide-react';
 import { type MouseEvent, type ReactNode, useEffect, useState } from 'react';
@@ -28,6 +30,8 @@ interface Props {
 }
 
 export default function SiteLayout({ children, active, toolActions, centered = false }: Props) {
+    const { t, path, lang } = useLocale();
+
     const timerPage = usePage().component === 'Timer';
     const [level, setLevel] = useState(0);
     const [wide, setWide] = useState(false);
@@ -39,39 +43,40 @@ export default function SiteLayout({ children, active, toolActions, centered = f
         return () => media.removeEventListener('change', sync);
     }, []);
 
-    const singleRow = wide && level === 0;
+    const singleRow = wide && level === 0 && lang === 'ko';
     const logo = (
-        <Link className={styles.logo} href="/" aria-label="Sorsmea 홈">
+        <Link className={styles.logo} href={path('/')} aria-label={t('Sorsmea 홈')}>
             Sorsmea
         </Link>
     );
     const navigation = (
-        <nav key="categories" aria-label="도구 분류" data-tool={!!toolActions || undefined}>
+        <nav key="categories" aria-label={t('도구 분류')} data-tool={!!toolActions || undefined}>
             {toolActions && <div className={styles.shortcut}>{toolActions.back}</div>}
             {(Object.keys(categories) as Category[]).map((key) => (
                 <Link
                     className={key === 'home' ? styles.home : undefined}
                     key={key}
-                    href={directoryUrl(key)}
+                    href={path(directoryUrl(key))}
                     aria-current={key === active ? 'page' : undefined}
                 >
-                    {categories[key]}
+                    {t(categories[key])}
                 </Link>
             ))}
             {toolActions && <div className={styles.shortcut}>{toolActions.bookmark}</div>}
         </nav>
     );
     return (
-        <I18nProvider locale="ko-KR">
+        <I18nProvider locale={lang === 'ko' ? 'ko-KR' : lang}>
             <div className={styles.page}>
                 <a className={styles.skip} href="#main" onClick={jumpToSection}>
-                    본문으로 건너뛰기
+                    {t('본문으로 건너뛰기')}
                 </a>
                 <header id="page-top" tabIndex={-1} className={styles.header}>
-                    {active === 'home' ? <h1 aria-label="Sorsmea · 생활 계산기와 일상 도구">{logo}</h1> : logo}
+                    {active === 'home' ? <h1 aria-label={t('Sorsmea · 생활 계산기와 일상 도구')}>{logo}</h1> : logo}
                     {singleRow && navigation}
                     <div className={styles.settings}>
                         <Theme />
+                        <LanguageMenu />
                         <TextSize level={level} setLevel={setLevel} />
                     </div>
                     {!singleRow && navigation}
@@ -86,6 +91,8 @@ export default function SiteLayout({ children, active, toolActions, centered = f
 }
 
 function TextSize({ level, setLevel }: { level: number; setLevel: (level: number) => void }) {
+    const { t } = useLocale();
+
     useEffect(() => {
         try {
             const saved = Number(localStorage.getItem(storageKey));
@@ -113,20 +120,26 @@ function TextSize({ level, setLevel }: { level: number; setLevel: (level: number
     }
 
     return (
-        <div className={styles.controls} role="group" aria-label="글자 크기">
-            <span>글자 크기</span>
-            <Button aria-label="글자 작게" aria-disabled={level === 0} onPress={() => change(-1)}>
-                가<Minus size={18} aria-hidden />
+        <div className={styles.controls} role="group" aria-label={t('글자 크기')}>
+            <span>{t('글자 크기')}</span>
+            <Button aria-label={t('글자 작게')} aria-disabled={level === 0} onPress={() => change(-1)}>
+                {t('가')}
+                <Minus size={18} aria-hidden />
             </Button>
-            <Button aria-label="글자 크게" aria-disabled={level === sizes.length - 1} onPress={() => change(1)}>
-                가<Plus size={18} aria-hidden />
+            <Button aria-label={t('글자 크게')} aria-disabled={level === sizes.length - 1} onPress={() => change(1)}>
+                {t('가')}
+                <Plus size={18} aria-hidden />
             </Button>
-            <output>글자 크기 {sizes[level]}%</output>
+            <output>
+                {t('글자 크기')} {sizes[level]}%
+            </output>
         </div>
     );
 }
 
 function Theme() {
+    const { t } = useLocale();
+
     const [theme, setTheme] = useState('system');
     useEffect(() => {
         const media = matchMedia('(prefers-color-scheme: dark)');
@@ -160,16 +173,16 @@ function Theme() {
             )}
             <select
                 className={styles.theme}
-                aria-label="화면 테마"
+                aria-label={t('화면 테마')}
                 value={theme}
                 onChange={(event) => {
                     writeLocal('sorsmea.theme', event.target.value);
                     window.dispatchEvent(new Event('sorsmea-theme'));
                 }}
             >
-                <option value="system">기기 테마</option>
-                <option value="light">밝게</option>
-                <option value="dark">어둡게</option>
+                <option value="system">{t('기기 테마')}</option>
+                <option value="light">{t('밝게')}</option>
+                <option value="dark">{t('어둡게')}</option>
             </select>
         </div>
     );

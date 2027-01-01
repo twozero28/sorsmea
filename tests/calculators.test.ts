@@ -176,3 +176,67 @@ void test('같은 상품명은 입력 순서로 구분하고 정렬과 공동 �
     data.set('price4', '3000');
     assert.equal(comparePrices(data).value, '우유 (상품 1), 우유 (상품 2)');
 });
+
+void test('큰 원화 금액에서 Number 변환으로 사라지는 소수점도 거절한다', () => {
+    assert.throws(() => splitBill(inputs({ total: '999999999999.000001', people: '3' })), { field: 'total' });
+    assert.equal(splitBill(inputs({ total: '10000.00', people: '2' })).value, '5,000원');
+});
+
+void test('비교용 단가는 결제 통화의 최소 단위보다 작은 가격 차이도 표시한다', () => {
+    const data = inputs({
+        group: '무게',
+        _currency: 'KRW',
+        _lang: 'en',
+        price1: '1000',
+        amount1: '1000',
+        unit1: 'g',
+        price2: '1001',
+        amount2: '1000',
+        unit2: 'g',
+    });
+    data.append('product', '1');
+    data.append('product', '2');
+    assert.deepEqual(comparePrices(data).rows, [
+        ['Product 1', '₩100'],
+        ['Product 2', '₩100.1'],
+    ]);
+    data.set('_currency', 'USD');
+    data.set('price1', '10');
+    data.set('price2', '10.01');
+    assert.deepEqual(comparePrices(data).rows, [
+        ['Product 1', '$1.00'],
+        ['Product 2', '$1.001'],
+    ]);
+    data.set('_lang', 'ko');
+    data.set('_currency', 'KRW');
+    data.set('price1', '100000000');
+    data.set('price2', '100000001');
+    data.set('amount1', '1000000000');
+    data.set('amount2', '1000000000');
+    assert.deepEqual(comparePrices(data).rows, [
+        ['상품 1', '10원'],
+        ['상품 2', '10.0000001원'],
+    ]);
+    data.set('_lang', 'en');
+    data.set('_currency', 'USD');
+    data.set('price1', '0.01');
+    data.set('unit1', 'kg');
+    data.set('pack1', '1000');
+    assert.equal(comparePrices(data).rows[0][1].split(' · ')[0], '$0.000000000000001');
+});
+
+void test('숫자와 평균 목록은 언어를 바꿔 편집하기 전에 구분자를 맞춘다', async () => {
+    const { changeNotation } = await import('../resources/js/regions/amount.ts');
+    assert.equal(changeNotation('1,500.50', 'en', 'es'), '1.500,50');
+    assert.equal(changeNotation('1.500,50', 'es', 'en'), '1500.50');
+    assert.equal(changeNotation('10.00', 'en', 'es'), '10.00');
+    assert.equal(changeNotation('1,5 2,5', 'es', 'en', true), '1.5 2.5');
+    assert.equal(changeNotation('1.5, 2.5', 'en', 'es', true), '1,5 2,5');
+    assert.equal(changeNotation('0.001', 'en', 'es'), '0,001');
+    assert.equal(changeNotation('1.500', 'es', 'en'), '1500');
+});
+
+void test('스페인어 오류에도 소수점과 천 단위 구분자를 적용한다', async () => {
+    const { translate } = await import('../resources/js/i18n/translate.ts');
+    assert.match(translate('es', '0.001부터 1,000,000 사이의 숫자를 입력해 주세요.'), /0,001 – 1\.000\.000$/);
+});

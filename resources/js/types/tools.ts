@@ -25,4 +25,6 @@ export interface Result {
     note?: string;
     rows: [string, string][];
     dividers?: number[];
+    // 사용자가 직접 쓴 이름과 미리 현지화한 항목은 사전에서 다시 찾지 않는다.
+    literal?: { value?: boolean; rowNames?: boolean; rowValues?: boolean };
 }
